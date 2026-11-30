@@ -2,6 +2,14 @@
 
 ## 🗓️ November 2026: Headless MTG Forge 4-AI Pod Simulation Cluster (`forgesim.chayde.lab`) & 100-Game Pod Gauntlets
 
+### 2026-11-30: Valgavoth, Harrower of Souls — Phase 2 Physical Integration Complete (Manapool Order #802297 Sleeved In)
+*   **Manapool Order `#802297` Received & Integrated (13 Cards, `$229.80`):**
+    *   Confirmed physical delivery of both packages (`#802297-2807635` UnholySavior Gaming & `#802297-2807636` Spellfinder) and executed the 12-card Phase 2 swap matrix via `scripts/swap_matrix.py ... --apply`.
+    *   **In (12 Swaps + 1 Art Upgrade):** **Plaza of Heroes**, **Bloodthirsty Conqueror**, **Ankh of Mishra**, **No Mercy**, **Deadly Rollick**, **Deflecting Swat**, **Mithril Coat**, **Champion's Helm**, **Untimely Malfunction**, **Revenge of Ravens**, **Kaya's Ghostform**, **Terminate**, plus **Zo-Zu the Punisher** (`[SLC #26]` Borderless Secret Lair) swapped in for the existing regular copy.
+    *   **Out (12 Cuts):** *Temple of the False God*, *Spiked Corridor // Torture Pit*, *Blood Pact*, *Enchanter's Bane*, *Sadistic Shell Game*, *Stormfist Crusader*, *Suspended Sentence*, *Persistent Constrictor*, *Grab the Prize*, *Light Up the Stage*, *Theater of Horrors*, *Infernal Grasp*.
+    *   **Triple-Update, Legality & Forge Sync:** Validated 100-card Rakdos legality via `validate_deck`, updated `valgavoth_endless_punishment.md`, `moxfield_import.txt`, `order_tracking.md`, and synced `Valgavoth.dck` to `%APPDATA%\Forge\decks\commander\`.
+    *   **Remaining Open Need:** **Spellshock** ({2}{R}) remains the sole pending acquisition (scheduled to replace **Harsh Mentor**).
+
 ### 2026-11-27: The Borg Queen — 30-Card Phase 2 Bracket 3 Overhaul, Buy List & Full Validation (`TheBorgQueen`)
 *   **EDHREC 50-Deck Bracket 3 Benchmark & Roadmap Audit:**
     *   Pulled and aggregated 50 Bracket 3 **The Borg Queen** decks from EDHREC (`/upgraded/decks`) and audited the Phase 2 roadmap against post-Phase 1 telemetry, trimming redundant blink/colorless-rock slots while retaining **The Mind Stone** and adding **Uthros, Titanic Godcore**, **The Unicomplex**, **Inventors' Fair**, **Sink into Stupor**, **Shuri, Wakandan Inventor**, **Foundry Inspector**, **Simulacrum Synthesizer**, **Panharmonicon**, **Displacer Kitten**, **Urza, Chief Artificer**, and **Krang, Utrom Warlord**.

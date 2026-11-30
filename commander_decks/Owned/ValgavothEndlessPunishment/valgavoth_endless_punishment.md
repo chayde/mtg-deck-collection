@@ -162,6 +162,10 @@ When the 13 cards from Manapool Order #802297 arrive, execute these exact **12 c
 ---
 
 ## 📜 Deck Changelog
+- **[2026-11-30]:** Integrate Manapool Order #802297 Phase 2 protection, deterrence, and finisher upgrades
+    - **In:** Plaza of Heroes, Bloodthirsty Conqueror, Ankh of Mishra, No Mercy, Deadly Rollick, Deflecting Swat, Mithril Coat, Champion's Helm, Untimely Malfunction, Revenge of Ravens, Kaya's Ghostform, Terminate
+    - **Out:** Temple of the False God, Spiked Corridor // Torture Pit, Blood Pact, Enchanter's Bane, Sadistic Shell Game, Stormfist Crusader, Suspended Sentence, Persistent Constrictor, Grab the Prize, Light Up the Stage, Theater of Horrors, Infernal Grasp
+    - **Reason:** Integrate Manapool Order #802297 Phase 2 protection, deterrence, and finisher upgrades
 - **2026-11-23:** Phase 1 Physical Upgrades Integrated & Locked (20 Cards from Thanks For Playing Sleeved In).
     - **In:** *Sheoldred, the Apocalypse*, *Orcish Bowmasters*, *Solphim, Mayhem Dominus*, *Ojer Axonil, Deepest Might*, *Bloodchief Ascension*, *Sunspine Lynx*, *Roiling Vortex*, *Razorkin Needlehead*, *Underworld Dreams*, *Manabarbs*, *Zo-Zu the Punisher*, *Scrawling Crawler*, *Ob Nixilis, the Hate-Twisted*, *Crawlspace*, *Luxury Suite*, *Blood Crypt*, *Blightstep Pathway*, *Bolt Bend*, *Chandra, Awakened Inferno*, *Withering Torment*.
     - **Out:** *Graven Cairns*, *Shadowblood Ridge*, *Bloodfell Caves*, *Blood Artist*, *Falkenrath Noble*, *Bastion of Remembrance*, *Syr Konrad, the Grim*, *Morbid Opportunist*, *Decree of Pain*, *Combustible Gearhulk*, *Kaervek the Merciless*, *Massacre Girl*, *Fear of Burning Alive*, *Star Athlete*, *Rakdos Signet*, *Séance Board*, *Nightshade Harvester*, *Bedevil*, *Tectonic Giant*, *Florian, Voldaren Scion*.
@@ -182,7 +186,7 @@ DECK:
 1 Blasphemous Act  
 1 Blightstep Pathway // Searstep Pathway  
 1 Blood Crypt  
-1 Blood Pact  
+1 Ankh of Mishra  
 1 Blood Seeker  
 1 Bloodchief Ascension  
 1 Bolt Bend  
@@ -194,7 +198,7 @@ DECK:
 1 Command Tower  
 1 Crawlspace  
 1 Dragonskull Summit  
-1 Enchanter's Bane  
+1 No Mercy  
 1 Evolving Wilds  
 1 Exotic Orchard  
 1 Fate Unraveler  
@@ -203,14 +207,14 @@ DECK:
 1 Foreboding Ruins  
 1 Geothermal Bog  
 1 Gleeful Arsonist  
-1 Grab the Prize  
+1 Untimely Malfunction  
 1 Gray Merchant of Asphodel  
 1 Harsh Mentor  
-1 Infernal Grasp  
+1 Terminate  
 1 Kardur, Doomscourge  
 1 Kederekt Parasite  
 1 Leechridden Swamp  
-1 Light Up the Stage  
+1 Revenge of Ravens  
 1 Lightning Greaves  
 1 Luxury Suite  
 1 Manabarbs  
@@ -223,13 +227,13 @@ DECK:
 1 Ob Nixilis, the Hate-Twisted  
 1 Ojer Axonil, Deepest Might // Temple of Power  
 1 Orcish Bowmasters  
-1 Persistent Constrictor  
+1 Champion's Helm  
 1 Rakdos Charm  
 1 Rakdos, Lord of Riots  
 1 Rampaging Ferocidon  
 1 Razorkin Needlehead  
 1 Roiling Vortex  
-1 Sadistic Shell Game  
+1 Deadly Rollick  
 1 Scrawling Crawler  
 1 Sheoldred, the Apocalypse  
 1 Shivan Gorge  
@@ -238,21 +242,21 @@ DECK:
 1 Sol Ring  
 1 Solemn Simulacrum  
 1 Solphim, Mayhem Dominus  
-1 Spiked Corridor // Torture Pit  
+1 Bloodthirsty Conqueror  
 1 Spinerock Knoll  
 1 Spiteful Visions  
-1 Stormfist Crusader  
+1 Deflecting Swat  
 1 Sulfurous Springs  
 1 Sunspine Lynx  
-1 Suspended Sentence  
+1 Mithril Coat  
 8 Swamp  
 1 Tainted Peak  
 1 Talisman of Indulgence  
 1 Temple of Malice  
-1 Temple of the False God  
+1 Plaza of Heroes  
 1 Terramorphic Expanse  
 1 The Lord of Pain  
-1 Theater of Horrors  
+1 Kaya's Ghostform  
 1 Thought Vessel  
 1 Underworld Dreams  
 1 Vial Smasher the Fierce  
