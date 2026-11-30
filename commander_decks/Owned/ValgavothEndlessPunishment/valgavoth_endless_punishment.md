@@ -135,11 +135,11 @@ deck_status: main
 
 ## 🚀 Future Roadmap: Upgrades & Considerations
 
-### 📦 Phase 2: Inbound Delivery Swap Matrix (Manapool Order #802297 ➔ Physical 99)
+### ✅ Phase 2: Manapool Order #802297 Swap Matrix (Completed 2026-11-30)
 
-When the 13 cards from Manapool Order #802297 arrive, execute these exact **12 card swaps** to complete the final deck architecture:
+All 12 swaps below were physically sleeved in on `2026-11-30` (plus **Zo-Zu the Punisher** `[SLC #26]` Secret Lair art upgrade):
 
-| # | Incoming Card (Sleeve In) | Current Card (Pull Out) | Role & Strategic Rationale |
+| # | Incoming Card (Sleeved In) | Cut Card (Pulled Out) | Role & Strategic Rationale |
 |---|---|---|---|
 | 1 | **[Plaza of Heroes](https://scryfall.com/search?q=!"Plaza+of+Heroes")** (Land) | **[Temple of the False God](https://scryfall.com/search?q=!"Temple+of+the+False+God")** (Land) | Eliminates the early dead land; adds legendary fixing & hexproof/indestructible protection for Valgavoth. |
 | 2 | **[Bloodthirsty Conqueror](https://scryfall.com/search?q=!"Bloodthirsty+Conqueror")** ({3}{B}{B}) | **[Spiked Corridor // Torture Pit](https://scryfall.com/search?q=!"Spiked+Corridor+//+Torture+Pit")** ({3}{R} // {1}{R}) | Replaces slow 5-mana Room with infinite-drain win condition with *Bloodchief Ascension*. |
@@ -154,10 +154,8 @@ When the 13 cards from Manapool Order #802297 arrive, execute these exact **12 c
 | 11 | **[Kaya's Ghostform](https://scryfall.com/search?q=!"Kaya's+Ghostform")** ({B}) | **[Theater of Horrors](https://scryfall.com/search?q=!"Theater+of+Horrors")** ({1}{B}{R}) | Replaces clunky impulse enchantment with 1-mana board-wipe and exile insurance for Valgavoth. |
 | 12 | **[Terminate](https://scryfall.com/search?q=!"Terminate")** ({B}{R}) | **[Infernal Grasp](https://scryfall.com/search?q=!"Infernal+Grasp")** ({1}{B}) | Replaces 2 life loss with unconditional creature destruction that prevents regeneration. |
 
-*(Note: The second copy of [Zo-Zu the Punisher](https://scryfall.com/search?q=!"Zo-Zu+the+Punisher") in Order #802297 is an extra duplicate, as Zo-Zu was already acquired and sleeved in from Thanks For Playing).*
-
-### 🛒 Open Acquisition Need
-*   **[Spellshock](https://scryfall.com/search?q=!"Spellshock")** ({2}{R}) — ⚠️ *Needed:* LGS was out of stock; user searching online separately (~$0.75–$2.00). When acquired, it swaps for **[Harsh Mentor](https://scryfall.com/search?q=!"Harsh+Mentor")** ({1}{R}) or **[Vial Smasher the Fierce](https://scryfall.com/search?q=!"Vial+Smasher+the+Fierce")** ({1}{B}{R}).
+### 🔮 Potential Future Upgrades
+*   **[Spellshock](https://scryfall.com/search?q=!"Spellshock")** ({2}{R}) — Universal 2-damage-per-cast punisher that shuts down storm and spellslinger turns while feeding Valgavoth triggers (~$0.75–$2.00). Suggested cut: **[Harsh Mentor](https://scryfall.com/search?q=!"Harsh+Mentor")** ({1}{R}) or **[Vial Smasher the Fierce](https://scryfall.com/search?q=!"Vial+Smasher+the+Fierce")** ({1}{B}{R}).
 
 ---
 

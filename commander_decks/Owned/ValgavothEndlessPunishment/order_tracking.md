@@ -6,7 +6,7 @@ Legend: `- [x]` in hand / acquired · `- [ ]` ordered / pending delivery
 **Acquisition Date:** 2026-11-18  
 **Current Physical Status:** 🛡️ **ACTIVE 100-CARD DECK ASSEMBLED (Phase 2 Manapool Order #802297 Sleeved In; Zo-Zu `[SLC #26]` Upgraded)**  
 **Pending Delivery:** ✅ **0 Pending Orders** — All 13 cards from Manapool Order #802297 ($229.80) received & integrated 2026-11-30  
-**Open Need:** 🔍 1 card (**Spellshock**) to be acquired online separately (swap #13 for **Harsh Mentor**)  
+**Open Need:** ✅ None — **[Spellshock](https://scryfall.com/search?q=!"Spellshock")** moved to *Potential Future Upgrades* in `valgavoth_endless_punishment.md`  
 
 ---
 
