@@ -4,8 +4,8 @@ Legend: `- [x]` in hand / acquired · `- [ ]` ordered / pending delivery
 
 **Deck Origin:** *Duskmourn: House of Horror Commander* Preconstructed Deck (`DSC`)  
 **Acquisition Date:** 2026-11-18  
-**Current Physical Status:** 🛡️ **ACTIVE 100-CARD DECK ASSEMBLED (38 Lands · 20 Upgrades Sourced from LGS Sleeved In)**  
-**Pending Delivery:** 🚚 12 unique upgrade cards on order via Manapool Order #802297 ($229.80)  
+**Current Physical Status:** 🛡️ **ACTIVE 100-CARD DECK ASSEMBLED (38 Lands · 20 LGS Upgrades + 13 Manapool #802297 Cards In Hand)**  
+**Pending Delivery:** ✅ **0 Pending Orders** — All 13 cards from Manapool Order #802297 ($229.80) received 2026-11-30  
 **Open Need:** 🔍 1 card (**Spellshock**) to be acquired online separately  
 
 ---
@@ -60,26 +60,26 @@ Legend: `- [x]` in hand / acquired · `- [ ]` ordered / pending delivery
 
 ---
 
-## 📦 Section 2: On Order — Manapool Order #802297 (13 Cards · $229.80 Total)
+## 📦 Section 2: Manapool Order #802297 (13 Cards · $229.80 Total) — ✅ Received 2026-11-30
 
-> Ordered 2026-11-21 across 2 packages. Tracking numbers pending shipment.
+> Ordered 2026-11-21 across 2 packages. Both packages received 2026-11-30.
 
-### 🛍️ Package #802297-2807635 — UnholySavior Gaming ($40.00)
-- [ ] **Bloodthirsty Conqueror** ({3}{B}{B}) — **$40.00** · [FDN #460] NM Extended Art · [Listing](https://manapool.com/card/fdn/460/bloodthirsty-conqueror)
+### 🛍️ Package #802297-2807635 — UnholySavior Gaming ($40.00) — ✅ Received 2026-11-30
+- [x] **Bloodthirsty Conqueror** ({3}{B}{B}) — **$40.00** · [FDN #460] NM Extended Art · [Listing](https://manapool.com/card/fdn/460/bloodthirsty-conqueror)
 
-### 🛍️ Package #802297-2807636 — Spellfinder ($189.80)
-- [ ] **Deflecting Swat** ({2}{R}) — **$76.49** · [C20 #50] MP · [Listing](https://manapool.com/card/c20/50/deflecting-swat)
-- [ ] **Deadly Rollick** ({3}{B}) — **$31.31** · [CMM #695] Foil MP Borderless · [Listing](https://manapool.com/card/cmm/695/deadly-rollick)
-- [ ] **Mithril Coat** ({3}) — **$23.12** · [LTR #379] LP Extended Art · [Listing](https://manapool.com/card/ltr/379/mithril-coat)
-- [ ] **No Mercy** ({2}{B}{B}) — **$22.01** · [DMR #427] Foil NM Borderless · [Listing](https://manapool.com/card/dmr/427/no-mercy)
-- [ ] **Plaza of Heroes** (Land) — **$8.69** · [DMU #421] NM Extended Art · [Listing](https://manapool.com/card/dmu/421/plaza-of-heroes)
-- [ ] **Untimely Malfunction** ({1}{R}) — **$8.39** · [DSK #161] NM · [Listing](https://manapool.com/card/dsk/161/untimely-malfunction)
-- [ ] **Ankh of Mishra** ({2}) — **$6.41** · [4ED #294] MP · [Listing](https://manapool.com/card/4ed/294/ankh-of-mishra)
-- [ ] **Champion's Helm** ({3}) — **$5.47** · [CMM #654] NM Borderless · [Listing](https://manapool.com/card/cmm/654/champions-helm)
-- [ ] **Zo-Zu the Punisher** ({1}{R}{R}) — **$4.63** · [SLC #26] LP Borderless Secret Lair · [Listing](https://manapool.com/card/slc/26/zo-zu-the-punisher) *(Duplicate spare)*
-- [ ] **Kaya's Ghostform** ({B}) — **$2.27** · [WAR #94] MP · [Listing](https://manapool.com/card/war/94/kayas-ghostform)
-- [ ] **Revenge of Ravens** ({3}{B}) — **$0.51** · [ELD #104] NM · [Listing](https://manapool.com/card/eld/104/revenge-of-ravens)
-- [ ] **Terminate** ({B}{R}) — **$0.50** · [DMC #172] LP · [Listing](https://manapool.com/card/dmc/172/terminate)
+### 🛍️ Package #802297-2807636 — Spellfinder ($189.80) — ✅ Received 2026-11-30
+- [x] **Deflecting Swat** ({2}{R}) — **$76.49** · [C20 #50] MP · [Listing](https://manapool.com/card/c20/50/deflecting-swat)
+- [x] **Deadly Rollick** ({3}{B}) — **$31.31** · [CMM #695] Foil MP Borderless · [Listing](https://manapool.com/card/cmm/695/deadly-rollick)
+- [x] **Mithril Coat** ({3}) — **$23.12** · [LTR #379] LP Extended Art · [Listing](https://manapool.com/card/ltr/379/mithril-coat)
+- [x] **No Mercy** ({2}{B}{B}) — **$22.01** · [DMR #427] Foil NM Borderless · [Listing](https://manapool.com/card/dmr/427/no-mercy)
+- [x] **Plaza of Heroes** (Land) — **$8.69** · [DMU #421] NM Extended Art · [Listing](https://manapool.com/card/dmu/421/plaza-of-heroes)
+- [x] **Untimely Malfunction** ({1}{R}) — **$8.39** · [DSK #161] NM · [Listing](https://manapool.com/card/dsk/161/untimely-malfunction)
+- [x] **Ankh of Mishra** ({2}) — **$6.41** · [4ED #294] MP · [Listing](https://manapool.com/card/4ed/294/ankh-of-mishra)
+- [x] **Champion's Helm** ({3}) — **$5.47** · [CMM #654] NM Borderless · [Listing](https://manapool.com/card/cmm/654/champions-helm)
+- [x] **Zo-Zu the Punisher** ({1}{R}{R}) — **$4.63** · [SLC #26] LP Borderless Secret Lair · [Listing](https://manapool.com/card/slc/26/zo-zu-the-punisher) *(Duplicate spare)*
+- [x] **Kaya's Ghostform** ({B}) — **$2.27** · [WAR #94] MP · [Listing](https://manapool.com/card/war/94/kayas-ghostform)
+- [x] **Revenge of Ravens** ({3}{B}) — **$0.51** · [ELD #104] NM · [Listing](https://manapool.com/card/eld/104/revenge-of-ravens)
+- [x] **Terminate** ({B}{R}) — **$0.50** · [DMC #172] LP · [Listing](https://manapool.com/card/dmc/172/terminate)
 
 ---
 
