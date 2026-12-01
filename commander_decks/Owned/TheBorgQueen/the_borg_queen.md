@@ -177,6 +177,10 @@ deck_status: main
 ---
 
 ## 📜 Deck Changelog
+- **[2026-12-01]:** Replace 3 conditional Battle Lands (frequently tapped with only 9 basics) with unconditionally untapped, fetchable OG Duals of the exact same color pairs and land types.
+    - **In:** Tundra, Underground Sea, Scrubland
+    - **Out:** Prairie Stream, Sunken Hollow, Eclipsed Steppe
+    - **Reason:** Replace 3 conditional Battle Lands (frequently tapped with only 9 basics) with unconditionally untapped, fetchable OG Duals of the exact same color pairs and land types.
 - **[2026-11-27]:** Align active decklist, Moxfield export, and Forge .dck with current physical paper state (42/45 swaps sleeved; 3 pending cards held until in hand)
     - **In:** The Immortal Sun, Disallow, Collective Override
     - **Out:** Krang, Utrom Warlord, Mana Drain, Urza, Chief Artificer
@@ -231,7 +235,7 @@ DECK:
 1 Disallow  
 1 Dispatch  
 1 Drowned Catacomb  
-1 Eclipsed Steppe  
+1 Scrubland  
 1 Emergency Regeneration  
 1 Etherium Sculptor  
 1 Everflowing Chalice  
@@ -262,7 +266,7 @@ DECK:
 3 Plains  
 1 Inventors' Fair  
 1 Urza's Saga  
-1 Prairie Stream  
+1 Tundra  
 1 Primary Unimatrix Adjunct  
 1 Queen's Diamond  
 1 Esper Sentinel  
@@ -275,7 +279,7 @@ DECK:
 1 Skullclamp  
 1 Sol Ring  
 1 Spire of Industry  
-1 Sunken Hollow  
+1 Underground Sea  
 1 Supplementation Node  
 3 Swamp  
 1 Sink into Stupor  
