@@ -1,0 +1,147 @@
+{
+  "deck_name": "AzlaskExpFarm",
+  "thematic_restriction": true,
+  "archetype": "5-Color Experience Counter Synergy / Eldrazi Spawn & Scion Midrange",
+  "threat_onset": "turn 6",
+  "engine_ready": "turn 5",
+  "response_cycles": 2,
+  "overview": "A 5-color thematic Experience Counter deck housing all 16 Experience Counter legendary creatures alongside Eldrazi Spawn/Scion token generators. Azlask converts colorless creature deaths into experience counters and turns WUBRG into a lethal team-wide pump with Indestructible and Annihilator 1, backed by an Eldrazi Displacer + Emrakul's Hatcher / Brood Monitor infinite experience loop.",
+  "primer": {
+    "core_strategy": [
+      "Fix all 5 colors early via the fetch/shock mana base and deploy Eldrazi Spawn/Scion ramp (Awakening Zone, From Beyond, Path of Annihilation, Myr Convert).",
+      "Cast Azlask, the Swelling Scourge (Avg T4.3 in goldfish) and layer multiple Experience Counter legends (Meren, Ezuri, Minthara, Otharri, Mizzix, Daxos) whose triggers overlap.",
+      "Close the game via Azlask's WUBRG team pump + Annihilator 1, Mizzix-discounted Comet Storm, or infinite experience counters with Eldrazi Displacer + Emrakul's Hatcher / Brood Monitor."
+    ],
+    "mulligan_priorities": {
+      "keep": "Hands with 2-3 lands (fetch/rainbow fixing), early ramp (Sol Ring, Sakura-Tribe Elder, Harrow, Myr Convert), and at least one cheap Experience legend or token generator.",
+      "avoid": "Slow hands heavy on 5-6 mana Experience legends without green/rainbow fixing or early ramp."
+    },
+    "key_tips": [
+      "Keep 2 Wastes in mind when fetching: Eldrazi Displacer requires {C} for its {2}{C} blink activation.",
+      "Thran Lens turns all creatures colorless so every creature death triggers Azlask's experience counter ability."
+    ]
+  },
+  "weaknesses": {
+    "critical": [
+      "High thematic dilution: running all 16 Experience legends forces many 4-6 mana creatures that pull in different subthemes.",
+      "Light interaction suite: minimal stack protection or instant-speed answers to fast combo."
+    ],
+    "moderate": [
+      "Graveyard and exile sweepers disrupt Meren recursion and wipe accumulated Spawn/Scion boards.",
+      "WUBRG activation on Azlask is color-intensive if Path of Annihilation or rainbow lands are absent."
+    ],
+    "minor": [
+      "Fetch + shock + Sylvan Library + Black Market Connections life loss can add up in combat pods."
+    ]
+  },
+  "key_cards": [
+    {"card": "Azlask, the Swelling Scourge", "note": "Command-zone experience generator and WUBRG team-wide finisher."},
+    {"card": "Eldrazi Displacer", "note": "Infinite experience combo engine with Emrakul's Hatcher or Brood Monitor."},
+    {"card": "Brood Monitor", "note": "Creates 3 Eldrazi Scions for infinite Displacer blink loops."},
+    {"card": "Emrakul's Hatcher", "note": "Creates 3 Eldrazi Spawns for infinite Displacer blink loops."},
+    {"card": "Awakening Zone", "note": "Upkeep Eldrazi Spawn generator fueling ramp and Azlask triggers."},
+    {"card": "Thran Lens", "note": "Makes all creatures colorless so every death triggers Azlask."}
+  ],
+  "grades": {
+    "r1": "B",
+    "r2": "B",
+    "a1": "B",
+    "a2": "B",
+    "p1": "B",
+    "p2": "B",
+    "p3": "B",
+    "i1": "C",
+    "i2": "F",
+    "s1": "C",
+    "s2": "B",
+    "s3": "A"
+  },
+  "justifications": {
+    "r1": "Full 10-fetch/10-shock/5-rainbow mana base, Sol Ring, Spawn/Scion ramp, and green land ramp yield T4.3 avg Azlask cast and 69% Gold Keeps, tempered by 5-6 CMC legends.",
+    "r2": "Sylvan Library, Black Market Connections, Pull from Tomorrow, Nulldrifter, and looting/legendary draw provide solid midrange replenishment.",
+    "a1": "5 tutors (Eladamri's Call, Bring to Light, Lively Dirge, From Beyond, Formidable Speaker) and 2 redundant Hatcher/Monitor combo pieces, balanced by 16-legend thematic spread.",
+    "a2": "Goldfish engine readiness averages T4.7, though assembling 5-color pips and 5-6 mana combo pieces takes until Turn 5-6.",
+    "p1": "Threat onset lands around Turn 6-7 via Azlask WUBRG activation, Otharri/Daxos swarm, or Displacer combo.",
+    "p2": "Infinite Displacer + Hatcher/Monitor loop exists, but requires 3 pieces and typically 2 response cycles to set up and convert.",
+    "p3": "Board-based creature and enchantment engines telegraph clearly to opponents.",
+    "i1": "Moderate reactive suite (Kozilek's Command, Aurelia's Fury, Wastescape Battlemage, Touch the Spirit Realm, Deadly Vanity, Spectacular Pileup).",
+    "i2": "Zero stax or resource denial outside Aclazotz discard and Azlask Annihilator 1 on attack.",
+    "s1": "Light protection via Tyvar's Stand, Hide on the Ceiling, Touch the Spirit Realm, Selfless Glyphweaver, and Athreos.",
+    "s2": "Solid recovery via Meren of Clan Nel Toth, Lively Dirge, Bala Ged Recovery, The Restoration of Eiganjo, and Athreos.",
+    "s3": "Multiple independent win avenues: Azlask WUBRG pump, Otharri/Daxos/Ezuri combat scaling, Mizzix X-burn, and Displacer infinite experience."
+  },
+  "card_ledger": {
+    "r1": [
+      {"card": "Sol Ring", "role": "Fast colorless mana rock"},
+      {"card": "Myr Convert", "role": "2-CMC colorless 5c dork"},
+      {"card": "Ornithopter of Paradise", "role": "2-CMC colorless 5c dork"},
+      {"card": "Sakura-Tribe Elder", "role": "2-CMC basic land ramp"},
+      {"card": "Harrow", "role": "Instant double basic ramp"},
+      {"card": "Roiling Regrowth", "role": "Instant double basic ramp"},
+      {"card": "Entish Restoration", "role": "Instant multi-land ramp"},
+      {"card": "Awakening Zone", "role": "Upkeep Spawn mana generator"},
+      {"card": "From Beyond", "role": "Upkeep Scion mana generator"},
+      {"card": "Path of Annihilation", "role": "Spawn generator + Eldrazi rainbow mana"}
+    ],
+    "r2": [
+      {"card": "Sylvan Library", "role": "Top-deck selection and extra draw"},
+      {"card": "Black Market Connections", "role": "Repeatable draw, Treasures, and tokens"},
+      {"card": "Pull from Tomorrow", "role": "Instant X-draw"},
+      {"card": "Nulldrifter", "role": "Evoke/cast draw-two Devoid flyer"},
+      {"card": "Faithless Looting", "role": "1-mana card filtering"},
+      {"card": "Lore Broker", "role": "Repeatable looting"},
+      {"card": "Valki, God of Lies // Tibalt, Cosmic Impostor", "role": "Planeswalker exile card advantage"}
+    ],
+    "a1": [
+      {"card": "Eladamri's Call", "role": "Instant creature tutor"},
+      {"card": "Bring to Light", "role": "5-color sorcery tutor-to-play"},
+      {"card": "Lively Dirge", "role": "Tutor and reanimation spree"},
+      {"card": "From Beyond", "role": "Eldrazi tutor sacrifice"},
+      {"card": "Formidable Speaker", "role": "Creature tutor support"}
+    ],
+    "a2": [
+      {"card": "Aetheric Amplifier", "role": "Doubles experience counters"},
+      {"card": "Lae'zel, Vlaakith's Champion", "role": "Adds +1 to all experience counters"}
+    ],
+    "p1": [
+      {"card": "Azlask, the Swelling Scourge", "role": "WUBRG +X/+X Indestructible Annihilator finisher"},
+      {"card": "Otharri, Suns' Glory", "role": "Scaling Rebel army"},
+      {"card": "Karlach, Fury of Avernus", "role": "Extra combat phase multiplier"},
+      {"card": "All-Out Assault", "role": "Combat finisher enchantment"}
+    ],
+    "p2": [
+      {"card": "Eldrazi Displacer", "role": "Infinite blink combo engine"},
+      {"card": "Emrakul's Hatcher", "role": "Infinite Spawn combo partner"},
+      {"card": "Brood Monitor", "role": "Infinite Scion combo partner"},
+      {"card": "Comet Storm", "role": "Mizzix-discounted X-burn finisher"}
+    ],
+    "p3": [
+      {"card": "Daxos the Returned", "role": "Telegraphed enchantment Spirit engine"},
+      {"card": "Ezuri, Claw of Progress", "role": "Telegraphed combat counter engine"}
+    ],
+    "i1": [
+      {"card": "Kozilek's Command", "role": "Modal instant exile/Spawn"},
+      {"card": "Aurelia's Fury", "role": "Modal X-damage and tap-down"},
+      {"card": "Wastescape Battlemage", "role": "Devoid artifact/enchantment/creature exile"},
+      {"card": "Spectacular Pileup", "role": "Mass board disruption"}
+    ],
+    "i2": [
+      {"card": "Aclazotz, Deepest Betrayal // Temple of the Dead", "role": "Attack-triggered hand disruption"}
+    ],
+    "s1": [
+      {"card": "Tyvar's Stand", "role": "Instant hexproof/indestructible shield"},
+      {"card": "Hide on the Ceiling", "role": "Instant blink protection"},
+      {"card": "Touch the Spirit Realm", "role": "Channel blink protection"},
+      {"card": "Selfless Glyphweaver // Deadly Vanity", "role": "Board-wide indestructible shield"}
+    ],
+    "s2": [
+      {"card": "Meren of Clan Nel Toth", "role": "End-step creature recursion"},
+      {"card": "Bala Ged Recovery // Bala Ged Sanctuary", "role": "Modal graveyard regrowth"},
+      {"card": "Athreos, Shroud-Veiled", "role": "Coin-counter death/exile recovery"}
+    ],
+    "s3": [
+      {"card": "Mizzix of the Izmagnus", "role": "Spellslinger X-spell backup plan"},
+      {"card": "Minthara, Merciless Soul", "role": "Go-wide power buff backup"}
+    ]
+  }
+}

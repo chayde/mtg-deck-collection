@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTI Report — AzlaskExpFarm</title>
+    <style>
+        :root {
+            --bg-base: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --border: #334155;
+            --accent: #3b82f6;
+            --s-color: #8b5cf6;
+            --a-color: #3b82f6;
+            --b-color: #10b981;
+            --c-color: #f59e0b;
+            --f-color: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            padding: 24px;
+            line-height: 1.5;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: 26px; font-weight: 700; }
+        .header-sub { color: var(--text-sub); font-size: 14px; margin-top: 4px; }
+        .bracket-badge {
+            background-color: var(--accent);
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 20px;
+            padding: 8px 20px;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .metric-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .metric-title { font-size: 13px; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+        .metric-value { font-size: 32px; font-weight: 800; margin: 6px 0; }
+        .metric-sub { font-size: 12px; color: var(--text-sub); }
+        .progress-bar {
+            background: #0f172a;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+        .gates-banner {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        .gate-title { font-weight: 700; margin-bottom: 8px; }
+        .gate-item { font-size: 13px; margin: 4px 0; color: var(--text-sub); }
+        .gate-tag { font-weight: 700; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+        .tag-triggered { background: #ef4444; color: white; }
+        .tag-passed { background: #10b981; color: white; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+        }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #1e293b; color: var(--text-sub); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+        .code-col { font-weight: 700; color: var(--text-sub); }
+        .tier-badge {
+            display: inline-block;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 2px 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .tier-s { background: var(--s-color); color: white; }
+        .tier-a { background: var(--a-color); color: white; }
+        .tier-b { background: var(--b-color); color: white; }
+        .tier-c { background: var(--c-color); color: #0f172a; }
+        .tier-f { background: var(--f-color); color: white; }
+        .domain-sub { font-size: 11px; color: var(--text-sub); }
+        .just-col { font-size: 13px; color: #cbd5e1; }
+        .score-col { font-weight: 700; font-feature-settings: "tnum"; }
+
+        .ledger-section { margin-top: 32px; }
+        .ledger-group {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .ledger-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .ledger-header h3 { font-size: 16px; font-weight: 700; }
+        .count-tag { font-size: 12px; color: var(--text-sub); }
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .card-chip {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+        .card-chip a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .card-chip a:hover { color: #38bdf8; }
+        .chip-role { font-size: 11px; color: var(--text-sub); }
+
+        /* Card Preview Hover Popup */
+        #card-preview {
+            position: fixed;
+            pointer-events: none;
+            display: none;
+            z-index: 1000;
+            width: 240px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+            border: 2px solid #475569;
+        }
+
+        .deck-telemetry-banner {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: var(--text-sub);
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .deck-telemetry-banner strong { color: var(--text-main); }
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .info-card h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+        .primer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .primer-grid { grid-template-columns: 1fr; }
+        }
+        .weakness-card {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 14px;
+            border-top: 3px solid #64748b;
+        }
+        .weakness-critical { border-top-color: #ef4444; }
+        .weakness-moderate { border-top-color: #f59e0b; }
+        .weakness-minor { border-top-color: #3b82f6; }
+        .weakness-list { list-style: none; margin-top: 8px; }
+        .weakness-list li { font-size: 13px; margin: 6px 0; color: #cbd5e1; }
+        .step-list { padding-left: 20px; font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+        .step-list li { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+    <img id="card-preview" src="" alt="Card Preview" />
+    <div class="container">
+        <header>
+            <div>
+                <h1>AzlaskExpFarm</h1>
+                <div class="header-sub">DeckCheck Threat Index (DTI) Evaluation Report</div>
+            </div>
+            <div class="bracket-badge">BRACKET 2</div>
+        </header>
+
+        <div class='deck-telemetry-banner'><span>Archetype: <strong>5-Color Experience Counter Synergy / Eldrazi Spawn & Scion Midrange</strong></span> · <span>Threat Onset: <strong>turn 6</strong></span> · <span>Engine Ready: <strong>turn 5</strong></span> · <span>Opponent Response Cycles: <strong>2</strong></span></div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Threat Score</div>
+                <div class="metric-value">19 <span style="font-size:16px;color:var(--text-sub);">/ 96</span></div>
+                <div class="metric-sub">Score Floor: Bracket 2</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 19.791666666666664%;"></div></div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Velocity Vector</div>
+                <div class="metric-value">9 <span style="font-size:16px;color:var(--text-sub);">/ 48</span></div>
+                <div class="metric-sub">Clock & Assembly Speed (Gate at 28)</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 18.75%;"></div></div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Suppression Vector</div>
+                <div class="metric-value">7 <span style="font-size:16px;color:var(--text-sub);">/ 40</span></div>
+                <div class="metric-sub">Denial, Tax & Stax Impact</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 17.5%;"></div></div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Game Changers</div>
+                <div class="metric-value">0 <span style="font-size:16px;color:var(--text-sub);">/ 3</span></div>
+                <div class="metric-sub">WotC Statutory Limit Floor: B1</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 0.0%;"></div></div>
+            </div>
+        </div>
+
+        <div class="gates-banner">
+            <div class="gate-title">Gatekeeper Audit Results</div>
+            <div class="gate-item">
+                <span class="gate-tag tag-passed">
+                    PASSED
+                </span>
+                <strong>Velocity Gate:</strong> Vector 9/48 (Threshold: &ge; 28 mandates Bracket 4).
+            </div>
+            <div class="gate-item">
+                <span class="gate-tag tag-passed">
+                    PASSED
+                </span>
+                <strong>Early Finish Gate:</strong> Onset B, Completion B (Zero-untap or T1-5 table elimination mandates Bracket 4).
+            </div>
+            <div class="gate-item">
+                <span class="gate-tag tag-passed">
+                    PASSED
+                </span>
+                <strong>Suppression Gate:</strong> Proactive Restriction I2 is F (Severe attrition mandates Bracket 4).
+            </div>
+            <div class="gate-item">
+                <span class="gate-tag tag-passed">
+                    PASSED
+                </span>
+                <strong>cEDH Gate:</strong> Format ceiling clock with 0-untap kill (Peak vector: 9).
+            </div>
+        </div>
+
+        
+        <div class="info-card">
+            <h3>Tactical Overview</h3>
+            <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">A 5-color thematic Experience Counter deck housing all 16 Experience Counter legendary creatures alongside Eldrazi Spawn/Scion token generators. Azlask converts colorless creature deaths into experience counters and turns WUBRG into a lethal team-wide pump with Indestructible and Annihilator 1, backed by an Eldrazi Displacer + Emrakul's Hatcher / Brood Monitor infinite experience loop.</p>
+        </div>
+        
+        
+        <div class="info-card">
+            <h3>Operational Primer & Strategy</h3>
+            <div class="primer-grid">
+                <div>
+                    <h4 style="font-size: 13px; text-transform: uppercase; color: var(--text-sub); margin-bottom: 8px;">Core Turn Strategy</h4>
+                    <ol class="step-list">
+                        <li>Fix all 5 colors early via the fetch/shock mana base and deploy Eldrazi Spawn/Scion ramp (Awakening Zone, From Beyond, Path of Annihilation, Myr Convert).</li><li>Cast Azlask, the Swelling Scourge (Avg T4.3 in goldfish) and layer multiple Experience Counter legends (Meren, Ezuri, Minthara, Otharri, Mizzix, Daxos) whose triggers overlap.</li><li>Close the game via Azlask's WUBRG team pump + Annihilator 1, Mizzix-discounted Comet Storm, or infinite experience counters with Eldrazi Displacer + Emrakul's Hatcher / Brood Monitor.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h4 style="font-size: 13px; text-transform: uppercase; color: var(--text-sub); margin-bottom: 8px;">Mulligan Priorities</h4>
+                    <div style="font-size: 13px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.5;">
+                        <p style='margin-bottom: 6px;'><strong>Keep:</strong> Hands with 2-3 lands (fetch/rainbow fixing), early ramp (Sol Ring, Sakura-Tribe Elder, Harrow, Myr Convert), and at least one cheap Experience legend or token generator.</p><p><strong>Avoid:</strong> Slow hands heavy on 5-6 mana Experience legends without green/rainbow fixing or early ramp.</p>
+                    </div>
+                    <h4 style="font-size: 13px; text-transform: uppercase; color: var(--text-sub); margin-bottom: 8px;">Tactical Tips</h4><ul class="step-list" style="list-style: disc;"><li>Keep 2 Wastes in mind when fetching: Eldrazi Displacer requires {C} for its {2}{C} blink activation.</li><li>Thran Lens turns all creatures colorless so every creature death triggers Azlask's experience counter ability.</li></ul>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="info-card">
+            <h3>Strategic Weaknesses & Interaction Exploits</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                <div class="weakness-card weakness-critical">
+                    <h4 style="font-size: 13px; color: #ef4444; text-transform: uppercase;">Critical Vulnerabilities</h4>
+                    <ul class="weakness-list"><li>High thematic dilution: running all 16 Experience legends forces many 4-6 mana creatures that pull in different subthemes.</li><li>Light interaction suite: minimal stack protection or instant-speed answers to fast combo.</li></ul>
+                </div>
+                <div class="weakness-card weakness-moderate">
+                    <h4 style="font-size: 13px; color: #f59e0b; text-transform: uppercase;">Moderate Friction Points</h4>
+                    <ul class="weakness-list"><li>Graveyard and exile sweepers disrupt Meren recursion and wipe accumulated Spawn/Scion boards.</li><li>WUBRG activation on Azlask is color-intensive if Path of Annihilation or rainbow lands are absent.</li></ul>
+                </div>
+                <div class="weakness-card weakness-minor">
+                    <h4 style="font-size: 13px; color: #3b82f6; text-transform: uppercase;">Minor Weaknesses</h4>
+                    <ul class="weakness-list"><li>Fetch + shock + Sylvan Library + Black Market Connections life loss can add up in combat pods.</li></ul>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="info-card">
+            <h3>Key Engine Anchors</h3>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Azlask%2C%20the%20Swelling%20Scourge&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Azlask%2C%20the%20Swelling%20Scourge%22" target="_blank" rel="noopener">Azlask, the Swelling Scourge</a>
+                <span class="chip-role">Command-zone experience generator and WUBRG team-wide finisher.</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Eldrazi%20Displacer&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Eldrazi%20Displacer%22" target="_blank" rel="noopener">Eldrazi Displacer</a>
+                <span class="chip-role">Infinite experience combo engine with Emrakul's Hatcher or Brood Monitor.</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Brood%20Monitor&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Brood%20Monitor%22" target="_blank" rel="noopener">Brood Monitor</a>
+                <span class="chip-role">Creates 3 Eldrazi Scions for infinite Displacer blink loops.</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Emrakul%27s%20Hatcher&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Emrakul%27s%20Hatcher%22" target="_blank" rel="noopener">Emrakul's Hatcher</a>
+                <span class="chip-role">Creates 3 Eldrazi Spawns for infinite Displacer blink loops.</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Awakening%20Zone&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Awakening%20Zone%22" target="_blank" rel="noopener">Awakening Zone</a>
+                <span class="chip-role">Upkeep Eldrazi Spawn generator fueling ramp and Azlask triggers.</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Thran%20Lens&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Thran%20Lens%22" target="_blank" rel="noopener">Thran Lens</a>
+                <span class="chip-role">Makes all creatures colorless so every death triggers Azlask.</span>
+            </div>
+            
+            </div>
+        </div>
+        
+
+        <h2 style="margin-bottom: 16px; font-size: 20px;">12 Universal Benchmarks</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 50px;">Code</th>
+                    <th style="width: 240px;">Benchmark</th>
+                    <th style="width: 60px;">Tier</th>
+                    <th style="width: 80px;">Points</th>
+                    <th style="width: 60px;">Cards</th>
+                    <th>Contextual Evaluation & Rationale</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td class="code-col"><strong>R1</strong></td>
+            <td><strong>Mana Velocity & Sufficiency</strong><br><span class="domain-sub">Resources</span></td>
+            <td class="tier-col"><span class="tier-badge tier-b">B</span></td>
+            <td class="score-col">2 / 10</td>
+            <td class="ledger-count-col">10</td>
+            <td class="just-col">Full 10-fetch/10-shock/5-rainbow mana base, Sol Ring, Spawn/Scion ramp, and green land ramp yield T4.3 avg Azlask cast and 69% Gold Keeps, tempered by 5-6 CMC legends.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>A2</strong></td>
+            <td><strong>Assembly Velocity</strong><br><span class="domain-sub">Access</span></td>
+            <td class="tier-col"><span class="tier-badge tier-b">B</span></td>
+            <td class="score-col">2 / 10</td>
+            <td class="ledger-count-col">2</td>
+            <td class="just-col">Goldfish engine readiness averages T4.7, though assembling 5-color pips and 5-6 mana combo pieces takes until Turn 5-6.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>P1</strong></td>
+            <td><strong>Critical Onset & Lethality</strong><br><span class="domain-sub">Pressure</span></td>
+            <td class="tier-col"><span class="tier-badge tier-b">B</span></td>
+            <td class="score-col">2 / 10</td>
+            <td class="ledger-count-col">4</td>
+            <td class="just-col">Threat onset lands around Turn 6-7 via Azlask WUBRG activation, Otharri/Daxos swarm, or Displacer combo.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>P2</strong></td>
+            <td><strong>Win Inevitability & Compactness</strong><br><span class="domain-sub">Pressure</span></td>
+            <td class="tier-col"><span class="tier-badge tier-b">B</span></td>
+            <td class="score-col">2 / 10</td>
+            <td class="ledger-count-col">4</td>
+            <td class="just-col">Infinite Displacer + Hatcher/Monitor loop exists, but requires 3 pieces and typically 2 response cycles to set up and convert.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>R2</strong></td>
+            <td><strong>Card Flow & Replenishment</strong><br><span class="domain-sub">Resources</span></td>
+            <td class="tier-col"><span class="tier-badge tier-b">B</span></td>
+            <td class="score-col">2 / 8</td>
+            <td class="ledger-count-col">7</td>
+            <td class="just-col">Sylvan Library, Black Market Connections, Pull from Tomorrow, Nulldrifter, and looting/legendary draw provide solid midrange replenishment.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>A1</strong></td>
+            <td><strong>Selection & Redundancy</strong><br><span class="domain-sub">Access</span></td>
+            <td class="tier-col"><span class="tier-badge tier-b">B</span></td>
+            <td class="score-col">2 / 8</td>
+            <td class="ledger-count-col">5</td>
+            <td class="just-col">5 tutors (Eladamri's Call, Bring to Light, Lively Dirge, From Beyond, Formidable Speaker) and 2 redundant Hatcher/Monitor combo pieces, balanced by 16-legend thematic spread.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>P3</strong></td>
+            <td><strong>Exposure & Predictability</strong><br><span class="domain-sub">Pressure</span></td>
+            <td class="tier-col"><span class="tier-badge tier-b">B</span></td>
+            <td class="score-col">2 / 8</td>
+            <td class="ledger-count-col">2</td>
+            <td class="just-col">Board-based creature and enchantment engines telegraph clearly to opponents.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>I1</strong></td>
+            <td><strong>Reactive Disruption</strong><br><span class="domain-sub">Interaction</span></td>
+            <td class="tier-col"><span class="tier-badge tier-c">C</span></td>
+            <td class="score-col">1 / 8</td>
+            <td class="ledger-count-col">4</td>
+            <td class="just-col">Moderate reactive suite (Kozilek's Command, Aurelia's Fury, Wastescape Battlemage, Touch the Spirit Realm, Deadly Vanity, Spectacular Pileup).</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>I2</strong></td>
+            <td><strong>Proactive Denial & Restriction</strong><br><span class="domain-sub">Interaction</span></td>
+            <td class="tier-col"><span class="tier-badge tier-f">F</span></td>
+            <td class="score-col">0 / 8</td>
+            <td class="ledger-count-col">1</td>
+            <td class="just-col">Zero stax or resource denial outside Aclazotz discard and Azlask Annihilator 1 on attack.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>S1</strong></td>
+            <td><strong>Plan Shielding & Protection</strong><br><span class="domain-sub">Resilience</span></td>
+            <td class="tier-col"><span class="tier-badge tier-c">C</span></td>
+            <td class="score-col">1 / 8</td>
+            <td class="ledger-count-col">4</td>
+            <td class="just-col">Light protection via Tyvar's Stand, Hide on the Ceiling, Touch the Spirit Realm, Selfless Glyphweaver, and Athreos.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>S2</strong></td>
+            <td><strong>Engine Recovery</strong><br><span class="domain-sub">Resilience</span></td>
+            <td class="tier-col"><span class="tier-badge tier-b">B</span></td>
+            <td class="score-col">1 / 4</td>
+            <td class="ledger-count-col">3</td>
+            <td class="just-col">Solid recovery via Meren of Clan Nel Toth, Lively Dirge, Bala Ged Recovery, The Restoration of Eiganjo, and Athreos.</td>
+        </tr>
+        
+        <tr>
+            <td class="code-col"><strong>S3</strong></td>
+            <td><strong>Independence & Backup Plans</strong><br><span class="domain-sub">Resilience</span></td>
+            <td class="tier-col"><span class="tier-badge tier-a">A</span></td>
+            <td class="score-col">2 / 4</td>
+            <td class="ledger-count-col">2</td>
+            <td class="just-col">Multiple independent win avenues: Azlask WUBRG pump, Otharri/Daxos/Ezuri combat scaling, Mizzix X-burn, and Displacer infinite experience.</td>
+        </tr>
+        
+            </tbody>
+        </table>
+
+        <div class="ledger-section">
+            <h2 style="margin-bottom: 16px; font-size: 20px;">The Card Ledger</h2>
+            
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>R1: Mana Velocity & Sufficiency <span class="ledger-tier-tag tier-b">B</span></h3>
+                <span class="count-tag">10 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Sol%20Ring&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Sol%20Ring%22" target="_blank" rel="noopener">Sol Ring</a>
+                <span class="chip-role">Fast colorless mana rock</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Myr%20Convert&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Myr%20Convert%22" target="_blank" rel="noopener">Myr Convert</a>
+                <span class="chip-role">2-CMC colorless 5c dork</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Ornithopter%20of%20Paradise&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Ornithopter%20of%20Paradise%22" target="_blank" rel="noopener">Ornithopter of Paradise</a>
+                <span class="chip-role">2-CMC colorless 5c dork</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Sakura-Tribe%20Elder&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Sakura-Tribe%20Elder%22" target="_blank" rel="noopener">Sakura-Tribe Elder</a>
+                <span class="chip-role">2-CMC basic land ramp</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Harrow&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Harrow%22" target="_blank" rel="noopener">Harrow</a>
+                <span class="chip-role">Instant double basic ramp</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Roiling%20Regrowth&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Roiling%20Regrowth%22" target="_blank" rel="noopener">Roiling Regrowth</a>
+                <span class="chip-role">Instant double basic ramp</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Entish%20Restoration&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Entish%20Restoration%22" target="_blank" rel="noopener">Entish Restoration</a>
+                <span class="chip-role">Instant multi-land ramp</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Awakening%20Zone&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Awakening%20Zone%22" target="_blank" rel="noopener">Awakening Zone</a>
+                <span class="chip-role">Upkeep Spawn mana generator</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=From%20Beyond&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22From%20Beyond%22" target="_blank" rel="noopener">From Beyond</a>
+                <span class="chip-role">Upkeep Scion mana generator</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Path%20of%20Annihilation&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Path%20of%20Annihilation%22" target="_blank" rel="noopener">Path of Annihilation</a>
+                <span class="chip-role">Spawn generator + Eldrazi rainbow mana</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>A2: Assembly Velocity <span class="ledger-tier-tag tier-b">B</span></h3>
+                <span class="count-tag">2 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Aetheric%20Amplifier&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Aetheric%20Amplifier%22" target="_blank" rel="noopener">Aetheric Amplifier</a>
+                <span class="chip-role">Doubles experience counters</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Lae%27zel%2C%20Vlaakith%27s%20Champion&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Lae%27zel%2C%20Vlaakith%27s%20Champion%22" target="_blank" rel="noopener">Lae'zel, Vlaakith's Champion</a>
+                <span class="chip-role">Adds +1 to all experience counters</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>P1: Critical Onset & Lethality <span class="ledger-tier-tag tier-b">B</span></h3>
+                <span class="count-tag">4 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Azlask%2C%20the%20Swelling%20Scourge&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Azlask%2C%20the%20Swelling%20Scourge%22" target="_blank" rel="noopener">Azlask, the Swelling Scourge</a>
+                <span class="chip-role">WUBRG +X/+X Indestructible Annihilator finisher</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Otharri%2C%20Suns%27%20Glory&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Otharri%2C%20Suns%27%20Glory%22" target="_blank" rel="noopener">Otharri, Suns' Glory</a>
+                <span class="chip-role">Scaling Rebel army</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Karlach%2C%20Fury%20of%20Avernus&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Karlach%2C%20Fury%20of%20Avernus%22" target="_blank" rel="noopener">Karlach, Fury of Avernus</a>
+                <span class="chip-role">Extra combat phase multiplier</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=All-Out%20Assault&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22All-Out%20Assault%22" target="_blank" rel="noopener">All-Out Assault</a>
+                <span class="chip-role">Combat finisher enchantment</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>P2: Win Inevitability & Compactness <span class="ledger-tier-tag tier-b">B</span></h3>
+                <span class="count-tag">4 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Eldrazi%20Displacer&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Eldrazi%20Displacer%22" target="_blank" rel="noopener">Eldrazi Displacer</a>
+                <span class="chip-role">Infinite blink combo engine</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Emrakul%27s%20Hatcher&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Emrakul%27s%20Hatcher%22" target="_blank" rel="noopener">Emrakul's Hatcher</a>
+                <span class="chip-role">Infinite Spawn combo partner</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Brood%20Monitor&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Brood%20Monitor%22" target="_blank" rel="noopener">Brood Monitor</a>
+                <span class="chip-role">Infinite Scion combo partner</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Comet%20Storm&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Comet%20Storm%22" target="_blank" rel="noopener">Comet Storm</a>
+                <span class="chip-role">Mizzix-discounted X-burn finisher</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>R2: Card Flow & Replenishment <span class="ledger-tier-tag tier-b">B</span></h3>
+                <span class="count-tag">7 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Sylvan%20Library&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Sylvan%20Library%22" target="_blank" rel="noopener">Sylvan Library</a>
+                <span class="chip-role">Top-deck selection and extra draw</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Black%20Market%20Connections&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Black%20Market%20Connections%22" target="_blank" rel="noopener">Black Market Connections</a>
+                <span class="chip-role">Repeatable draw, Treasures, and tokens</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Pull%20from%20Tomorrow&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Pull%20from%20Tomorrow%22" target="_blank" rel="noopener">Pull from Tomorrow</a>
+                <span class="chip-role">Instant X-draw</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Nulldrifter&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Nulldrifter%22" target="_blank" rel="noopener">Nulldrifter</a>
+                <span class="chip-role">Evoke/cast draw-two Devoid flyer</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Faithless%20Looting&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Faithless%20Looting%22" target="_blank" rel="noopener">Faithless Looting</a>
+                <span class="chip-role">1-mana card filtering</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Lore%20Broker&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Lore%20Broker%22" target="_blank" rel="noopener">Lore Broker</a>
+                <span class="chip-role">Repeatable looting</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Valki%2C%20God%20of%20Lies%20//%20Tibalt%2C%20Cosmic%20Impostor&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Valki%2C%20God%20of%20Lies%20//%20Tibalt%2C%20Cosmic%20Impostor%22" target="_blank" rel="noopener">Valki, God of Lies // Tibalt, Cosmic Impostor</a>
+                <span class="chip-role">Planeswalker exile card advantage</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>A1: Selection & Redundancy <span class="ledger-tier-tag tier-b">B</span></h3>
+                <span class="count-tag">5 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Eladamri%27s%20Call&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Eladamri%27s%20Call%22" target="_blank" rel="noopener">Eladamri's Call</a>
+                <span class="chip-role">Instant creature tutor</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Bring%20to%20Light&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Bring%20to%20Light%22" target="_blank" rel="noopener">Bring to Light</a>
+                <span class="chip-role">5-color sorcery tutor-to-play</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Lively%20Dirge&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Lively%20Dirge%22" target="_blank" rel="noopener">Lively Dirge</a>
+                <span class="chip-role">Tutor and reanimation spree</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=From%20Beyond&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22From%20Beyond%22" target="_blank" rel="noopener">From Beyond</a>
+                <span class="chip-role">Eldrazi tutor sacrifice</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Formidable%20Speaker&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Formidable%20Speaker%22" target="_blank" rel="noopener">Formidable Speaker</a>
+                <span class="chip-role">Creature tutor support</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>P3: Exposure & Predictability <span class="ledger-tier-tag tier-b">B</span></h3>
+                <span class="count-tag">2 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Daxos%20the%20Returned&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Daxos%20the%20Returned%22" target="_blank" rel="noopener">Daxos the Returned</a>
+                <span class="chip-role">Telegraphed enchantment Spirit engine</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Ezuri%2C%20Claw%20of%20Progress&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Ezuri%2C%20Claw%20of%20Progress%22" target="_blank" rel="noopener">Ezuri, Claw of Progress</a>
+                <span class="chip-role">Telegraphed combat counter engine</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>I1: Reactive Disruption <span class="ledger-tier-tag tier-c">C</span></h3>
+                <span class="count-tag">4 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Kozilek%27s%20Command&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Kozilek%27s%20Command%22" target="_blank" rel="noopener">Kozilek's Command</a>
+                <span class="chip-role">Modal instant exile/Spawn</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Aurelia%27s%20Fury&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Aurelia%27s%20Fury%22" target="_blank" rel="noopener">Aurelia's Fury</a>
+                <span class="chip-role">Modal X-damage and tap-down</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Wastescape%20Battlemage&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Wastescape%20Battlemage%22" target="_blank" rel="noopener">Wastescape Battlemage</a>
+                <span class="chip-role">Devoid artifact/enchantment/creature exile</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Spectacular%20Pileup&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Spectacular%20Pileup%22" target="_blank" rel="noopener">Spectacular Pileup</a>
+                <span class="chip-role">Mass board disruption</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>I2: Proactive Denial & Restriction <span class="ledger-tier-tag tier-f">F</span></h3>
+                <span class="count-tag">1 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Aclazotz%2C%20Deepest%20Betrayal%20//%20Temple%20of%20the%20Dead&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Aclazotz%2C%20Deepest%20Betrayal%20//%20Temple%20of%20the%20Dead%22" target="_blank" rel="noopener">Aclazotz, Deepest Betrayal // Temple of the Dead</a>
+                <span class="chip-role">Attack-triggered hand disruption</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>S1: Plan Shielding & Protection <span class="ledger-tier-tag tier-c">C</span></h3>
+                <span class="count-tag">4 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Tyvar%27s%20Stand&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Tyvar%27s%20Stand%22" target="_blank" rel="noopener">Tyvar's Stand</a>
+                <span class="chip-role">Instant hexproof/indestructible shield</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Hide%20on%20the%20Ceiling&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Hide%20on%20the%20Ceiling%22" target="_blank" rel="noopener">Hide on the Ceiling</a>
+                <span class="chip-role">Instant blink protection</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Touch%20the%20Spirit%20Realm&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Touch%20the%20Spirit%20Realm%22" target="_blank" rel="noopener">Touch the Spirit Realm</a>
+                <span class="chip-role">Channel blink protection</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Selfless%20Glyphweaver%20//%20Deadly%20Vanity&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Selfless%20Glyphweaver%20//%20Deadly%20Vanity%22" target="_blank" rel="noopener">Selfless Glyphweaver // Deadly Vanity</a>
+                <span class="chip-role">Board-wide indestructible shield</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>S2: Engine Recovery <span class="ledger-tier-tag tier-b">B</span></h3>
+                <span class="count-tag">3 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Meren%20of%20Clan%20Nel%20Toth&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Meren%20of%20Clan%20Nel%20Toth%22" target="_blank" rel="noopener">Meren of Clan Nel Toth</a>
+                <span class="chip-role">End-step creature recursion</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Bala%20Ged%20Recovery%20//%20Bala%20Ged%20Sanctuary&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Bala%20Ged%20Recovery%20//%20Bala%20Ged%20Sanctuary%22" target="_blank" rel="noopener">Bala Ged Recovery // Bala Ged Sanctuary</a>
+                <span class="chip-role">Modal graveyard regrowth</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Athreos%2C%20Shroud-Veiled&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Athreos%2C%20Shroud-Veiled%22" target="_blank" rel="noopener">Athreos, Shroud-Veiled</a>
+                <span class="chip-role">Coin-counter death/exile recovery</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div class="ledger-group">
+            <div class="ledger-header">
+                <h3>S3: Independence & Backup Plans <span class="ledger-tier-tag tier-a">A</span></h3>
+                <span class="count-tag">2 cards</span>
+            </div>
+            <div class="card-grid">
+                
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Mizzix%20of%20the%20Izmagnus&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Mizzix%20of%20the%20Izmagnus%22" target="_blank" rel="noopener">Mizzix of the Izmagnus</a>
+                <span class="chip-role">Spellslinger X-spell backup plan</span>
+            </div>
+            
+            <div class="card-chip" data-img="https://api.scryfall.com/cards/named?exact=Minthara%2C%20Merciless%20Soul&format=image&version=normal">
+                <a href="https://scryfall.com/search?q=!%22Minthara%2C%20Merciless%20Soul%22" target="_blank" rel="noopener">Minthara, Merciless Soul</a>
+                <span class="chip-role">Go-wide power buff backup</span>
+            </div>
+            
+            </div>
+        </div>
+        
+        </div>
+    </div>
+
+    <script>
+        const preview = document.getElementById('card-preview');
+        document.querySelectorAll('.card-chip').forEach(chip => {
+            chip.addEventListener('mouseenter', e => {
+                const img = chip.getAttribute('data-img');
+                if (img) {
+                    preview.src = img;
+                    preview.style.display = 'block';
+                }
+            });
+            chip.addEventListener('mousemove', e => {
+                preview.style.left = (e.clientX + 15) + 'px';
+                preview.style.top = Math.min(e.clientY - 120, window.innerHeight - 350) + 'px';
+            });
+            chip.addEventListener('mouseleave', () => {
+                preview.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

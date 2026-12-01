@@ -439,17 +439,17 @@
   "the great henge": {
     "ids": [
       "d8961142-cb5d-49a1-9032-d9b6e5a24f97",
-      "064efadf-fdba-41fb-bf2f-ef42b274e934",
       "d1921b08-a3b3-422d-a82d-49af9149aee7",
+      "064efadf-fdba-41fb-bf2f-ef42b274e934",
       "11bacd78-fdd0-48c9-ae36-3880bde2e97e",
       "ff7e30c8-b3fc-430f-ac63-d376d9e47a8d",
-      "af915ed2-1f34-43f6-85f5-2430325b720f",
       "1df66b60-9107-44d8-a013-24732b226c16",
-      "6340e0f3-7f9c-4d71-8daf-e1be5505eb5b",
       "5e861bb6-0841-4a84-9d65-1d45ea87e90d",
+      "af915ed2-1f34-43f6-85f5-2430325b720f",
+      "6340e0f3-7f9c-4d71-8daf-e1be5505eb5b",
       "190ab58b-88cc-4baf-a843-d1b2710c14a8"
     ],
-    "cached_at": 1783188340.2269344
+    "cached_at": 1796098502.3526702
   },
   "hulkbuster armor": {
     "ids": [
@@ -964,19 +964,19 @@
       "f779109e-331f-44ae-9dfb-e435a2bc6b7f",
       "65c6b4f4-2aef-4150-9a7f-70ca5f337766",
       "7810a95a-e1e1-4655-a508-dfbc83d4d527",
-      "f9baef6e-a086-41d4-a20e-486f01d72406",
       "2064a0d6-3739-4466-9657-be694c0eb6e1",
-      "dfb7c4b9-f2f4-4d4e-baf2-86551c8150fe",
       "631a15c2-0a6d-4859-91e9-a08a7e756054",
-      "c77ebe57-ea56-4300-b293-6260c4c01a43",
-      "ff08e5ed-f47b-4d8e-8b8b-41675dccef8b",
-      "268f6afc-bf16-4ca7-a986-945a95d3bffc",
-      "1fadf1e3-4f4f-4f58-b8a9-11e14bb550f8",
+      "f9baef6e-a086-41d4-a20e-486f01d72406",
+      "dfb7c4b9-f2f4-4d4e-baf2-86551c8150fe",
       "7037f57a-ca89-41bd-bf7f-2f54593c0f48",
-      "205c4689-8b02-4d40-9274-3c1fcafa8b82",
-      "45617b0f-fdac-4747-b2d3-d571b717008f"
+      "c77ebe57-ea56-4300-b293-6260c4c01a43",
+      "1fadf1e3-4f4f-4f58-b8a9-11e14bb550f8",
+      "268f6afc-bf16-4ca7-a986-945a95d3bffc",
+      "45617b0f-fdac-4747-b2d3-d571b717008f",
+      "ff08e5ed-f47b-4d8e-8b8b-41675dccef8b",
+      "205c4689-8b02-4d40-9274-3c1fcafa8b82"
     ],
-    "cached_at": 1783188353.87776
+    "cached_at": 1796098493.445742
   },
   "rishkar's expertise": {
     "ids": [
@@ -1023,41 +1023,43 @@
   },
   "farseek": {
     "ids": [
+      "114862d6-96b4-444e-95c0-67c6e1d8b9c7",
       "df75b100-b02c-41de-9292-798750e7c89f",
       "8b4708fb-864a-459c-9126-c9b9c17bd8a9",
-      "114862d6-96b4-444e-95c0-67c6e1d8b9c7",
       "1cc0bdf2-3db7-4ebb-82d9-cc94d7cf10c0",
-      "cfe30362-de79-484b-a4ff-511f95431213",
       "29951997-d769-457b-94ff-fadd5cbfbad5",
+      "cfe30362-de79-484b-a4ff-511f95431213",
+      "d2f89cec-358c-41cd-af02-92d873902f06",
       "74db0dd4-3bb6-41f7-803c-a04647327dec",
       "75e4e808-1511-40ca-984b-f95fb8f5daf0",
-      "061f0032-eb14-4c63-8231-aa61472396c2",
-      "c18804c4-fa18-4e2c-82ea-1e3d8ce13d95",
-      "34800c89-a964-4db3-be7c-11b607a5f6c9",
-      "7873fe27-392e-4273-b1a3-e64fa0cd03e6",
       "0cfd3cb1-2209-453d-be45-ce1b56265496",
-      "57fbbda5-cdb8-49d2-9147-1fb087fcfa8a",
-      "969b6e1f-f760-4863-b4a2-1fb8992904e7",
-      "7fac6154-fb85-45e5-8c9f-f02d0f1be24e",
-      "b2dd4d32-8cb8-4699-8e96-22746cf5ea57",
-      "14b7c0df-5af2-4a01-86b3-b2ed5d60e613",
-      "f36f237f-6b44-4513-ba5d-fe6b4936f78e",
-      "3dbd7f11-01d2-4bb1-9f49-dd72d1afb3e5",
+      "8180abec-9459-4b81-987e-b1794e45d543",
       "2745f337-6b03-4001-9e24-e91d8ffd0b59",
       "befd2137-bd91-4209-bdec-219cf53b7be7",
+      "7873fe27-392e-4273-b1a3-e64fa0cd03e6",
+      "14b7c0df-5af2-4a01-86b3-b2ed5d60e613",
+      "969b6e1f-f760-4863-b4a2-1fb8992904e7",
+      "061f0032-eb14-4c63-8231-aa61472396c2",
+      "3dbd7f11-01d2-4bb1-9f49-dd72d1afb3e5",
+      "7fac6154-fb85-45e5-8c9f-f02d0f1be24e",
+      "34800c89-a964-4db3-be7c-11b607a5f6c9",
+      "57fbbda5-cdb8-49d2-9147-1fb087fcfa8a",
+      "c18804c4-fa18-4e2c-82ea-1e3d8ce13d95",
+      "b2dd4d32-8cb8-4699-8e96-22746cf5ea57",
+      "f36f237f-6b44-4513-ba5d-fe6b4936f78e",
+      "95e0760a-d285-493b-88cd-7556d9b10007",
       "9cc7c928-2e45-4653-883d-d13166ccb0df",
-      "d2f89cec-358c-41cd-af02-92d873902f06",
-      "8180abec-9459-4b81-987e-b1794e45d543",
       "7f5a3b1c-dcbc-4803-8e5b-42314d46701e",
       "f9b69d33-96dd-4844-aefa-27a885cb2ffc",
-      "204476df-d5b1-4d0b-b0d3-a4c3fc7efcab",
       "6c41b3c9-bbed-447d-a952-250bb7091a9e",
-      "95e0760a-d285-493b-88cd-7556d9b10007",
-      "c1aac0f5-1d01-4673-b8d3-878d9a1d423c",
+      "598f6334-4baf-4f9a-a70c-0cc1e8af68c9",
       "f9b52ee8-3cde-4082-8a6c-0a82caa3505d",
-      "598f6334-4baf-4f9a-a70c-0cc1e8af68c9"
+      "204476df-d5b1-4d0b-b0d3-a4c3fc7efcab",
+      "c1aac0f5-1d01-4673-b8d3-878d9a1d423c",
+      "dde15e36-ad2d-4438-9b51-78a04bc80779",
+      "37d275d1-5ec7-4168-af2c-16b4e08aef08"
     ],
-    "cached_at": 1783188356.7831419
+    "cached_at": 1796098490.9608452
   },
   "three visits": {
     "ids": [
@@ -1422,55 +1424,57 @@
       "2e244138-e378-4bff-98be-03693a87b9af",
       "5a5b7b74-97b8-4a2b-a317-de0bb7aed6f9",
       "fa7e3078-eb36-4125-9511-1f542a2af740",
-      "5dfbf5cb-ce19-4124-9dad-522809487faa",
-      "f9acaf17-b6bf-44b1-9062-8593668b47a2",
       "5433b11b-efe9-4d94-8f71-6bf7c403494d",
+      "f9acaf17-b6bf-44b1-9062-8593668b47a2",
+      "5dfbf5cb-ce19-4124-9dad-522809487faa",
       "48c0e91b-1377-465c-a00e-4e788bbbddc6",
       "dff5d7e5-91d5-4402-b47c-1792e5fa053e",
       "365b6a35-2388-4e21-8532-d49416dd9a54",
       "abacafc8-ae6f-4e7b-ad8b-4492ac29338f",
-      "0475a52a-c78d-41ee-9db2-420e7f3643d8",
-      "27c2dd5e-465f-47fd-8f5d-fd65ba133164",
       "b6f59e19-9ac1-4f86-893e-5b3364122fc6",
       "76364643-bfcb-4c50-9224-bf9e35648ddf",
+      "27c2dd5e-465f-47fd-8f5d-fd65ba133164",
+      "0475a52a-c78d-41ee-9db2-420e7f3643d8",
+      "1a88057c-0997-4b86-bcd5-b1127e4f1f28",
       "822bb322-1513-4288-befa-a7f27dd14253",
       "2b8ba5e7-5867-47dc-88f5-412b490306a6",
       "70ea3d14-a1e6-4150-98c5-44be53473bd1",
-      "1a88057c-0997-4b86-bcd5-b1127e4f1f28",
-      "73a2e070-f375-4558-a982-01f6f4e902e9",
-      "42d174e5-b8c2-45eb-8e08-1b94fc27cbee",
-      "f01bb3fd-14c6-47cb-aba3-e3069da56c9f",
       "72232b23-d59b-4bf4-aa55-b8f5ab691504",
-      "bc0f449a-01e2-4c22-8eb0-17ad1efb62e4"
+      "f01bb3fd-14c6-47cb-aba3-e3069da56c9f",
+      "42d174e5-b8c2-45eb-8e08-1b94fc27cbee",
+      "bc0f449a-01e2-4c22-8eb0-17ad1efb62e4",
+      "73a2e070-f375-4558-a982-01f6f4e902e9"
     ],
-    "cached_at": 1783188366.7129762
+    "cached_at": 1796098507.4316936
   },
   "hinterland harbor": {
     "ids": [
       "e5cd36ff-2228-4bfd-bb98-76243defbb78",
-      "99085218-b635-47b3-9f0d-211feb70faa1",
-      "e79aeaac-3381-49b8-b6e8-ead423b2ec62",
       "7558a926-9b97-4981-89ac-6a2890cf6d21",
+      "e79aeaac-3381-49b8-b6e8-ead423b2ec62",
+      "99085218-b635-47b3-9f0d-211feb70faa1",
       "51f1c677-581e-469f-860f-a6079128049a",
-      "0678705f-708e-44ab-9e85-76df13bea694",
-      "758fdcf1-09b4-4eba-a5f1-242d68ba1aea",
-      "72f15306-56fe-4643-bb4c-4c7c12378d01",
       "21bab82f-2bd7-44a6-aed2-681f1691f7d1",
-      "35753c7f-e6d0-4335-a87e-3d3e5abb059b",
-      "d631d040-51e9-4540-91e7-aeb5ade84090",
-      "7598a728-796b-4b82-b269-217ecca44c2c",
+      "f7b305f6-fa7a-43a8-b251-932a9ae40f8e",
+      "0678705f-708e-44ab-9e85-76df13bea694",
+      "72f15306-56fe-4643-bb4c-4c7c12378d01",
       "da629db7-c200-43ed-8de2-a5859b639a6d",
-      "c13adc8c-03bb-4088-98af-0c06d83369aa",
-      "5fa1049c-67d0-414f-8bfe-f0c2aabcc835",
-      "3eb512f5-9782-4c49-9b6e-4e967e42408b",
+      "7598a728-796b-4b82-b269-217ecca44c2c",
       "105c31a5-6e63-4442-b87a-56f324ab816e",
-      "892451a1-5527-4857-84f8-62028d147489",
+      "5fa1049c-67d0-414f-8bfe-f0c2aabcc835",
+      "d631d040-51e9-4540-91e7-aeb5ade84090",
+      "758fdcf1-09b4-4eba-a5f1-242d68ba1aea",
+      "35753c7f-e6d0-4335-a87e-3d3e5abb059b",
+      "c13adc8c-03bb-4088-98af-0c06d83369aa",
+      "3eb512f5-9782-4c49-9b6e-4e967e42408b",
       "5675b928-33d5-4abf-a732-e36a5c7c4f86",
-      "9f89d20d-bb8b-4da8-97c7-1058c1b60325",
       "1fa8b7e9-e6c7-4b04-aab4-2a9edf5b4320",
-      "21cab0c4-9091-47f2-ae12-4d9d9eca956e"
+      "21cab0c4-9091-47f2-ae12-4d9d9eca956e",
+      "892451a1-5527-4857-84f8-62028d147489",
+      "9f89d20d-bb8b-4da8-97c7-1058c1b60325",
+      "be99af65-ca51-48f4-a004-baf21e267cc8"
     ],
-    "cached_at": 1783188367.3969934
+    "cached_at": 1796098504.8075123
   },
   "sulfur falls": {
     "ids": [
@@ -1479,24 +1483,27 @@
       "dfe65f24-3621-4139-b1cd-3343ae2d0119",
       "42892615-27a1-42d1-af71-cd9a3eb064dc",
       "0575f714-8efa-430e-80ed-c5a23bc9665a",
-      "bf1b1e48-6315-476a-a27a-3f02dbf3ad9f",
-      "8a4ee66c-1c3f-4ece-8c0a-4f0c259c5142",
-      "b5f528aa-f375-40c3-b701-8643bef0f957",
       "2d8e0824-a609-4563-93ef-72f87ca70b8f",
+      "0bb456f1-1353-49bc-b105-e568beb429d1",
+      "b5f528aa-f375-40c3-b701-8643bef0f957",
+      "8a4ee66c-1c3f-4ece-8c0a-4f0c259c5142",
+      "bf1b1e48-6315-476a-a27a-3f02dbf3ad9f",
       "4968b65d-50e5-4d7e-b78b-cdada1cbf7a7",
+      "258b1cc2-ce3c-4219-808c-812548a7dd12",
+      "6d3e12e4-6122-41d8-8ffb-a883d02d3278",
+      "c762f475-7e58-4477-839b-b3c55434b88f",
+      "1db63651-5241-4eee-982e-5fa19db87179",
       "9ac747b1-db9a-463f-b222-cb46bb0a43f8",
-      "eb24d2b9-8683-454b-b911-d694202d1081",
       "6bc412fc-e9d4-4283-bd4a-811384e79b5c",
       "c6821409-3793-4a7c-962b-7d501fa50fe5",
-      "6d3e12e4-6122-41d8-8ffb-a883d02d3278",
-      "1db63651-5241-4eee-982e-5fa19db87179",
-      "56a6df05-f4e4-40d9-a701-6d5adb7ce9fd",
-      "fae97b42-b84b-4a12-91f4-9d115b58729a",
-      "258b1cc2-ce3c-4219-808c-812548a7dd12",
+      "eb24d2b9-8683-454b-b911-d694202d1081",
       "33399b6b-67ae-499c-81aa-35132509d2d8",
-      "c762f475-7e58-4477-839b-b3c55434b88f"
+      "9ea843a3-3bed-4d34-ab23-967d8ff5b584",
+      "fae97b42-b84b-4a12-91f4-9d115b58729a",
+      "2b20fa73-c6de-49c1-b3d0-6ebd543a00d0",
+      "56a6df05-f4e4-40d9-a701-6d5adb7ce9fd"
     ],
-    "cached_at": 1783188368.1121652
+    "cached_at": 1796098508.466486
   },
   "karplusan forest": {
     "ids": [
@@ -1626,30 +1633,30 @@
   },
   "cavern of souls": {
     "ids": [
-      "a6675d55-5960-4da4-a31c-45654ab9974d",
+      "6a150673-8c52-4b56-9b81-c54cfcfc091b",
       "0b773b4e-7af3-4836-8c7f-3897f968a33e",
-      "d89bcbd5-772a-4ff2-b48b-6fea07830578",
       "09f9b3b8-090e-4152-8d44-52d92375905b",
+      "d89bcbd5-772a-4ff2-b48b-6fea07830578",
       "fde9dbec-ad25-488b-8472-4bd85fd6c757",
       "ce15f400-9428-46dc-bdde-ee80ee8fcab0",
       "bea9f6e9-69ae-4c49-9682-ad09e787c01e",
-      "fcc626a1-cfb0-4e1f-80fc-7c1ff07ee424",
-      "5f31ea61-cc66-4dc2-a38c-04e3f8418cb8",
       "69d55219-32b0-4281-a020-52107db6d16a",
-      "5261e0f6-55bf-4d45-92ea-7acbab41162c",
-      "4222863c-c851-4ef7-b29f-7111b05bb843",
-      "17fc8e0f-6dba-40d6-a6f9-3eb505059727",
+      "5f31ea61-cc66-4dc2-a38c-04e3f8418cb8",
+      "fcc626a1-cfb0-4e1f-80fc-7c1ff07ee424",
       "1d4ac37c-ffd0-4666-be7a-ec80931dddf2",
-      "e697ea72-e10e-4fed-be8f-8c6455cc3fc8",
-      "1381c8f1-a292-4bdf-b20c-a5c2a169ee84",
-      "1045bdc7-6fbb-4b63-9798-a2a993f95bc2",
+      "4222863c-c851-4ef7-b29f-7111b05bb843",
+      "5261e0f6-55bf-4d45-92ea-7acbab41162c",
       "25976cb2-3123-4935-adcc-70e3db51d381",
+      "1381c8f1-a292-4bdf-b20c-a5c2a169ee84",
       "d0c08da9-edcc-4fca-9b7a-e3da49ba1839",
+      "1045bdc7-6fbb-4b63-9798-a2a993f95bc2",
+      "17fc8e0f-6dba-40d6-a6f9-3eb505059727",
       "1d842f91-a04c-4b11-8ac9-0c0536b82d03",
       "3aad15a2-8a1b-4460-9b06-e85863081878",
-      "6a150673-8c52-4b56-9b81-c54cfcfc091b"
+      "e697ea72-e10e-4fed-be8f-8c6455cc3fc8",
+      "a6675d55-5960-4da4-a31c-45654ab9974d"
     ],
-    "cached_at": 1783188375.8094873
+    "cached_at": 1796098503.775849
   },
   "exotic orchard": {
     "ids": [
@@ -9032,5 +9039,344 @@
       "cde0dec9-cc8d-43d2-8787-3fabc8c24521"
     ],
     "cached_at": 1795756806.3599615
+  },
+  "ancient copper dragon": {
+    "ids": [
+      "0c9ac08c-11ce-4e8a-8ea8-c18cfc745ac7",
+      "fe6bb58b-9c57-4e43-90b8-b0a6f8a38006",
+      "f6cbc754-8aed-4c32-857c-ea639943b5d2",
+      "3836dddd-a7e4-499f-ad49-ce298aa65720",
+      "e12d32a7-60b4-4e49-b279-970b170c1a9c"
+    ],
+    "cached_at": 1796098466.7886562
+  },
+  "galazeth prismari": {
+    "ids": [
+      "c4d9e1a6-6908-44c7-9ace-f7c0a2413ddc",
+      "265b9185-9033-4e57-a312-adcc91903aec",
+      "c5214f65-2bab-46e4-aff5-a16cac249b53",
+      "06c9158c-064b-4d12-b860-d2c1450d1897",
+      "abdd3b41-6bdd-4b35-998c-0358ba72ca12"
+    ],
+    "cached_at": 1796098467.8259454
+  },
+  "goldlust triad": {
+    "ids": [
+      "08f0f665-a659-460b-baf7-9f781dcbb5e0",
+      "2876d57a-a17e-4892-9992-321a32562e13",
+      "6b6e8aec-de61-4404-b4c8-d8eecc7d92b2",
+      "a770d7c1-565a-4cec-a4e3-dbb17b9a2b95"
+    ],
+    "cached_at": 1796098468.86337
+  },
+  "goldspan dragon": {
+    "ids": [
+      "1183d4d7-094b-4024-ab1d-23c458cb7e71",
+      "9a23c31d-a056-402a-8142-75189eda667a",
+      "a7cec498-e2ac-4ca0-9aa2-ef98ba634c32",
+      "39fc364b-f867-4965-98f8-6a7328fea2bc",
+      "c860c53a-b33f-47e6-8715-3529d0fc6c35",
+      "0c67a683-4e1d-4a64-952d-a1c27a34ed1d",
+      "4d389813-09a6-4393-bde9-21448f41f5fc",
+      "9d914868-9000-4df2-a818-0ef8a7f636ae",
+      "848c1951-90fa-4f01-9aed-76f1afcd9995"
+    ],
+    "cached_at": 1796098470.4040473
+  },
+  "klauth, unrivaled ancient": {
+    "ids": [
+      "46f66347-a9b5-4f5d-986f-3fb43413f899",
+      "58698134-8e01-462b-93b7-3cf7357f3c7e",
+      "7f5cf828-17b2-4105-9a9a-ee0ab720c2ee",
+      "6b09f0bd-0dbb-48f1-ac48-4bc967cd0f97"
+    ],
+    "cached_at": 1796098471.7870812
+  },
+  "magda, brazen outlaw": {
+    "ids": [
+      "35f229b2-5246-4399-8468-eb030842a17b",
+      "2eefac21-f972-4f77-970a-e0e4a3fc433c",
+      "338380ba-8415-40a2-8b81-2b30218ea16a",
+      "4e446a2b-1e8e-49e2-9c09-9d614474b192",
+      "ab551f0e-7a9c-4c99-b199-042ab018dd9a",
+      "079e6263-e54c-4899-a336-5315909b9322"
+    ],
+    "cached_at": 1796098472.829153
+  },
+  "old gnawbone": {
+    "ids": [
+      "6889b69d-3938-4867-85c4-9baf3f4889a8",
+      "2daa0737-e1a5-4112-afde-34a3375e23f7",
+      "16ead969-8ba4-4587-a68d-47730943605e",
+      "88bc7e41-9d05-417a-ae42-8d69d97619ee",
+      "77ceba8b-de19-4db8-b5a7-f5df49bf241f",
+      "643c027f-1e8b-490c-a1bc-91a2966153ae",
+      "21fd184c-326e-4045-86e4-5867bc7579c0"
+    ],
+    "cached_at": 1796098474.468217
+  },
+  "oracle of mul daya": {
+    "ids": [
+      "048fdbc1-4180-493c-8e99-5bee56647080",
+      "68dce077-4ecd-406a-9052-05d5485ffa6f",
+      "7f89a173-0b2f-4a6a-b706-9aed8dbcabec",
+      "373a4e3e-6244-43e8-80ac-f5508db9ce57",
+      "152fffbe-422b-47f6-9da2-a5caff76ab18",
+      "5de097e5-e960-4404-a370-defe93ce892f",
+      "ab19808f-a5b8-4dfd-800e-2064cd6538c8"
+    ],
+    "cached_at": 1796098475.8607914
+  },
+  "protector of the wastes": {
+    "ids": [
+      "3d0e4790-3ebc-4e2a-96aa-7f1909864baa",
+      "fd68208b-761f-4aa0-bc8e-59977d784211"
+    ],
+    "cached_at": 1796098477.2425213
+  },
+  "scavenger regent": {
+    "ids": [
+      "bb78e3ba-2095-490c-974f-b28696b45a59",
+      "9cf54062-7b5b-4e46-ae1e-fab7e419a9fa",
+      "3d6a17d7-53c3-43da-a274-34ba1ef9dcbb",
+      "0d4b46a3-847a-44a7-9f68-2cb4657cad61"
+    ],
+    "cached_at": 1796098478.2241051
+  },
+  "scion of draco": {
+    "ids": [
+      "7a371c1b-e82f-47a9-8f7e-55f44b135084",
+      "aa24283b-6989-4b7a-90b4-e263635d9505",
+      "b5ec628a-4b66-4ab8-9e00-c1582da722ff",
+      "b5cc3584-bd82-4bd0-b3a5-c9a909ed0791",
+      "24b3983d-93aa-4a33-a064-23c87ab6ed51",
+      "d9987663-23be-407b-b09b-054677137cd4",
+      "3e7da55c-7f05-46b2-aa3c-17f8d5df46bb"
+    ],
+    "cached_at": 1796098479.2340631
+  },
+  "shadrix silverquill": {
+    "ids": [
+      "cc172173-1ce7-4100-a398-e235e29e4518",
+      "23468e63-2e7a-4e3b-970c-cb57b067d6c1",
+      "cf3e5f36-b024-4342-846d-2cf1d4965ca1",
+      "665b842f-b40e-4be6-8488-6d646da9ca1e",
+      "ab701909-83d6-4d39-9a84-e6a9b2cb38d6",
+      "214a695b-208e-4fd5-9ceb-23c882eadcf7",
+      "23111dba-89f4-4663-aca6-953a209e1bd9"
+    ],
+    "cached_at": 1796098480.6841595
+  },
+  "tiamat": {
+    "ids": [
+      "8d80dfbe-d691-4d00-a6b7-8c4f6d18be05",
+      "d7ed714e-28df-4bf3-9752-112a6e9e3609",
+      "e7510528-6054-4f21-8ca4-8832277dcada",
+      "492fe79b-7af2-4911-8497-cbee8d529d18",
+      "f96d69e9-c200-4d60-9adf-452520868d35",
+      "6dd0b9b0-55f4-4ce7-a916-6f23687f3fe4",
+      "a72552e5-2502-40f0-a85b-30079a1fa453"
+    ],
+    "cached_at": 1796098482.1557376
+  },
+  "ureni of the unwritten": {
+    "ids": [
+      "f54ecbf1-83df-4486-bd6a-7d1f173b6863"
+    ],
+    "cached_at": 1796098483.5593464
+  },
+  "vaevictis asmadi, the dire": {
+    "ids": [
+      "e51cdd83-2921-4e37-853d-081c6866fb7c",
+      "85f99ec3-5ab9-43a6-ae92-2501f04d6b6c",
+      "d19fdc00-21eb-48dc-966a-6b634dc5a2c4",
+      "d4de5ce7-d6df-48cb-9cb6-1f6f6a476b1d"
+    ],
+    "cached_at": 1796098484.6023557
+  },
+  "zurgo and ojutai": {
+    "ids": [
+      "190f47fb-8bd3-44d1-b7a2-2c55b55e03e7",
+      "cd8ebd06-7653-4a9e-8fb4-54da4526491e",
+      "e26911a0-447a-41d6-96e5-c93353778a2c",
+      "eacbcd82-36e6-424c-bd4e-ec3a584836c5"
+    ],
+    "cached_at": 1796098485.6465883
+  },
+  "sarkhan unbroken": {
+    "ids": [
+      "6d0f3a05-7bd1-45f0-984e-670ef43554b7",
+      "a4bfcde8-40fe-437d-8390-1ed8486c0d8c",
+      "192452f8-93c2-4a20-a52b-0093741a9e45"
+    ],
+    "cached_at": 1796098486.6752763
+  },
+  "escape to the wilds": {
+    "ids": [
+      "e9359896-2c8f-4841-8bbb-3231e5a47221",
+      "7c15363a-f27b-4fb5-8658-edfbd67750ca",
+      "1bff641e-aad3-414f-ad5b-8d32c734efa9",
+      "b54c91d9-6601-44df-9e49-2777ce8ecfb5",
+      "82267f18-ceff-4f98-bf6f-e0cbf94072d3",
+      "be16a90c-793e-45d8-86a1-6545a40e8666",
+      "b8d58c2d-2bff-4d25-a023-0a6342167f5f",
+      "a65916a8-eeb2-4cd8-904c-dae9385e4356",
+      "3e26c10b-179f-4a6e-bc8d-3ec1d6783fb9",
+      "889cdc42-fae3-4dda-9cf0-697730ef00e3"
+    ],
+    "cached_at": 1796098488.0839777
+  },
+  "explore": {
+    "ids": [
+      "32621bcd-ec3b-4700-a295-47e831455e30",
+      "5f4d7eb5-5c0e-4c89-91b5-0cd200c5cb88",
+      "098e528a-bd6c-41f3-a246-cba986c54776",
+      "55f8f2a4-ddfb-48b5-9ecb-73cf03a65f8d",
+      "3cf7fc86-08c6-43f1-9cdb-f609cea0b1a7",
+      "a742f2a5-6837-4fa7-9c06-b6b63977fc68",
+      "d6ff821f-d60a-497e-9809-20fd0a80594c",
+      "da397007-e9a8-4228-a35d-a606e93e37be",
+      "e547fc28-970a-4910-94da-dff5acef3285",
+      "59c33065-1bdd-4257-9e74-1f2aacf063c5",
+      "18e5fdee-1ec4-44a2-b84c-35897f1d2912",
+      "25768b76-c6d7-4b0b-8427-d0a80633aa39",
+      "69f2a3be-9196-44f4-b722-9184ca1d143a",
+      "f55b5e21-decb-4b77-99d8-83cb7b433fda",
+      "3976affd-8c2b-499a-a946-b629c2ba59c7",
+      "fbfb4b80-69fe-4d43-a155-0109ddbe86f5",
+      "b6838782-079a-47d0-bdab-cdcc975feab4",
+      "1383040d-ca33-4d43-8846-34a75a9b451b",
+      "f3405ac8-a8e3-4c65-807e-6bfcfa162852",
+      "8ea6c234-ede2-4543-ab8e-38d7a503a5e1",
+      "bd15599d-62a0-42e2-acf7-63d7220a4418",
+      "f7a70945-8f8b-4dc7-a78b-d285694f9f50",
+      "719ebf00-8333-43b7-98a0-f7134d0a382e",
+      "d8f81e8a-e309-4bac-81de-326756cd8901",
+      "c6899e09-0ec3-44d0-afd9-2a4e28635f20",
+      "fb1c4843-70cd-4b63-a714-5ed26bdf7d6d",
+      "bb2d6c1a-16f9-4807-aab2-73fed094a2a6",
+      "ab9dbf0b-2c1d-463c-b675-ff711c282e56",
+      "2f13f65f-7322-4716-8394-c2ab65713557"
+    ],
+    "cached_at": 1796098489.688423
+  },
+  "skyshroud claim": {
+    "ids": [
+      "a6d2d79b-bef8-440f-a262-34349cf9fe5c",
+      "cf3e09ff-c917-4c0c-8ddb-e152b4b0b82c",
+      "860c0808-3ec1-4182-bf83-783720a02780",
+      "4f1579c8-2ec9-49af-bc2e-f4d16a0f1221",
+      "a0e12f0e-ab41-4413-8b88-9bde907fab22",
+      "b946e86c-a6fd-4377-9746-bc08b71e499a"
+    ],
+    "cached_at": 1796098491.998327
+  },
+  "smuggler's surprise": {
+    "ids": [
+      "1cc6990f-c5e5-4e05-83e5-bd9de4932c50",
+      "41b76d0d-da55-44ec-add8-61696ee40d21",
+      "15b76951-0ca0-4976-bb57-b689718b4233",
+      "e7fbb489-e2b5-4278-8162-86802cf124d8"
+    ],
+    "cached_at": 1796098494.8489997
+  },
+  "stinging study": {
+    "ids": [
+      "26730013-b8cd-4857-b602-c76546d88bdd",
+      "e76553b9-3945-4185-b383-8954e5406312",
+      "b8840226-1693-44bc-a067-e50198c5e17e"
+    ],
+    "cached_at": 1796098495.8650475
+  },
+  "stubborn denial": {
+    "ids": [
+      "667fa97d-325c-4833-865d-d35535a44214",
+      "6f8626c4-306f-4e9d-8840-2bb73fe87e87"
+    ],
+    "cached_at": 1796098496.884564
+  },
+  "coalition relic": {
+    "ids": [
+      "7a7c98b0-d64d-4d0a-b284-1187a8e7095e",
+      "02c532e8-21f1-4d6f-a931-1ea48a6aeea2",
+      "ef44324a-32bd-47e9-8fd9-258ba668de53",
+      "73f27b75-d400-46fd-acec-6b55a1e801ee",
+      "9f83d87c-9ff7-4151-a266-bd77680a899b",
+      "54f816e4-76ed-4f09-8398-a73e06dce3e6",
+      "af9f452e-f66c-426f-bad7-645538f2097f",
+      "a9fae620-8fa5-44db-8326-11cb323c626e",
+      "3d1b788e-c982-42f8-9076-20fccb820228"
+    ],
+    "cached_at": 1796098497.883938
+  },
+  "gruul signet": {
+    "ids": [
+      "0310bb0e-bd22-470e-8711-4e15aec86578",
+      "1bb30340-96a4-49d8-838b-8788900401a0",
+      "7294a5e8-68bf-445f-bb88-f9e8ef2e8cd6",
+      "e8dd88fc-10b6-44f4-8770-f17172e0589e",
+      "1e71ad66-28ae-4cd6-ac71-d8710e9ea9cd",
+      "ed1adca8-9386-42b0-ac6b-699394ac7969",
+      "d60a752a-2c3c-4896-9ab8-3aa3b1a96d2f",
+      "4c688f52-60ba-4acb-ba0e-40691c5b736c",
+      "e4e1f117-69a5-45df-9ac8-2544f54f0efc",
+      "72e34c48-8721-4603-a2de-2bbf17ceee11",
+      "a677212a-c275-41e3-90c9-be2a866f8091",
+      "fe7f0b54-5a1b-4ad3-9bb7-61d789da7cd6",
+      "a248b8f4-cad5-4e3d-a120-398d18a6e15b"
+    ],
+    "cached_at": 1796098499.2908416
+  },
+  "selesnya signet": {
+    "ids": [
+      "4fcfd873-da1f-4f0b-a41d-54f383ec1724",
+      "dabe5be4-f3c7-4f12-86ce-5f03d2474f34",
+      "8296d86a-2c79-43c8-8a1c-1d4bb600bc6b",
+      "711c5c5b-ffab-4a78-9f3a-0b80860b8c53",
+      "2fd90c6e-1cdc-4e53-b81e-7a095a63bb34",
+      "dc137850-df52-400c-95e2-45bf25a3e62c",
+      "1783343e-6761-4f7f-8e6c-dd1fb6ba43f7",
+      "b7f0daaf-d08e-4c74-b259-d53aa5e4ed55",
+      "cab82668-975a-47f1-943a-7c4c27feacb4",
+      "4e21a028-0f06-4124-bd0f-04989a1f9481",
+      "43b5b24f-316a-406d-b30a-0f6252f6590d",
+      "57ab5d63-e372-48ee-b994-9b125bd143e1",
+      "3b9f23f3-de55-4aaa-bc26-380591906c89",
+      "841c8319-63d4-473a-878d-c18e50414916"
+    ],
+    "cached_at": 1796098500.3117669
+  },
+  "simic signet": {
+    "ids": [
+      "b58e931a-d4dd-4705-ae31-89c0aecbf192",
+      "b166a401-6167-41d0-8761-dcc32fb09ecd",
+      "357cbbf6-a59a-4bbd-bcbd-0a61f9d5fdb2",
+      "12013400-21db-4a3b-9e4e-edbea7c8021f",
+      "19fddf6b-8eab-46d9-81a4-c12de9d462ed",
+      "bf222c78-f12e-4857-93da-fade99c740b8",
+      "71144128-762d-4f6a-aa50-9ad088192a82",
+      "62bc39de-573d-4857-a3cc-66fd13095128",
+      "7ad73d1f-dc6c-4978-b3c1-e7c801534bf1",
+      "6df4357d-f0d8-4478-8cc4-798e995d04a1",
+      "4cb9a0b9-ddc8-4cdc-b352-0289c66f6fed",
+      "5c4e2904-b936-4bf2-8f2c-b4efd4bc713a",
+      "92650d2e-64c0-418d-a5e9-2534ad45e426",
+      "6a8ce2ab-d3e6-486c-a577-2d4f2c750cde",
+      "18f9275b-5014-4531-956d-294ad0085b11",
+      "90107d10-e2aa-4cb7-a000-039f0c581b47",
+      "78824387-d996-42df-91d3-61a699f34197",
+      "c4d67f46-223b-493f-bfbd-0a3cf956920b",
+      "11488771-3d02-476e-bf6d-ad40ec691fd5"
+    ],
+    "cached_at": 1796098501.341409
+  },
+  "maelstrom of the spirit dragon": {
+    "ids": [
+      "836504f0-08ce-4db2-aa1c-261a51110fe5",
+      "c4e90bfb-d9a5-48a9-9ff9-b0f50a813eee",
+      "48b89e6d-da58-465e-a9b1-69629da159f6",
+      "a2d9a070-9acc-44a5-b8d0-66aea4723adb"
+    ],
+    "cached_at": 1796098505.822433
   }
 }

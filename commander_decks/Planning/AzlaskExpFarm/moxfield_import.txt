@@ -1,0 +1,97 @@
+COMMANDER:
+1 Azlask, the Swelling Scourge
+
+DECK:
+1 Aang, Airbending Master
+1 Aclazotz, Deepest Betrayal // Temple of the Dead
+1 Aetheric Amplifier
+1 All-Out Assault
+1 Arid Mesa
+1 Athreos, Shroud-Veiled
+1 Atreus, Impulsive Son
+1 Aurelia's Fury
+1 Awakening Zone
+1 Azula, Ruthless Firebender
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Black Market Connections
+1 Blood Crypt
+1 Bloodstained Mire
+1 Breeding Pool
+1 Bring to Light
+1 Brood Monitor
+1 Chittering Dispatcher
+1 City of Brass
+1 Comet Storm
+1 Command Tower
+1 Daxos the Returned
+1 Dina's Guidance
+1 Eladamri's Call
+1 Eldrazi Displacer
+1 Emrakul's Hatcher
+1 Entish Restoration
+1 Exotic Orchard
+1 Ezuri, Claw of Progress
+1 Faithless Looting
+1 Flooded Strand
+1 Forbidden Orchard
+3 Forest
+1 Formidable Speaker
+1 From Beyond
+1 Godless Shrine
+1 Hallowed Fountain
+1 Hangarback Walker
+1 Harrow
+1 Hide on the Ceiling
+1 Island
+1 Kalemne, Disciple of Iroas
+1 Karlach, Fury of Avernus
+1 Katara, Waterbending Master
+1 Kelsien, the Plague
+1 Kozilek's Command
+1 Kratos, Stoic Father
+1 Lae'zel, Vlaakith's Champion
+1 Lively Dirge
+1 Lore Broker
+1 Mana Confluence
+1 Marsh Flats
+1 Meren of Clan Nel Toth
+1 Minthara, Merciless Soul
+1 Misty Rainforest
+1 Mizzix of the Izmagnus
+1 Mountain
+1 Myr Convert
+1 Nulldrifter
+1 Omarthis, Ghostfire Initiate
+1 Ornithopter of Paradise
+1 Otharri, Suns' Glory
+1 Overgrown Tomb
+1 Path of Annihilation
+3 Plains
+1 Polluted Delta
+1 Pull from Tomorrow
+1 Roiling Regrowth
+1 Sacred Foundry
+1 Sakura-Tribe Elder
+1 Scalding Tarn
+1 Selfless Glyphweaver // Deadly Vanity
+1 Sol Ring
+1 Spectacular Pileup
+1 Steam Vents
+1 Stomping Ground
+2 Swamp
+1 Sylvan Library
+1 Temple Garden
+1 The Restoration of Eiganjo // Architect of Restoration
+1 Thran Lens
+1 Toph, Earthbending Master
+1 Touch the Spirit Realm
+1 Troop of Ponies
+1 Tyvar's Stand
+1 Valki, God of Lies // Tibalt, Cosmic Impostor
+1 Verdant Catacombs
+2 Wastes
+1 Wastescape Battlemage
+1 Watery Grave
+1 Windswept Heath
+1 Wooded Foothills
+1 Zuko, Firebending Master

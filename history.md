@@ -1,5 +1,16 @@
 # Project History: MTG Deck Collection
 
+## 🗓️ December 2026: Planning Imports & Bracket Audits
+
+### 2026-12-01: Azlask, the Swelling Scourge ("Azlask - EXP Farm") — Planning Harness Setup, DTI Audit & 20-Game Goldfish
+*   **Planning Import (`commander_decks/Planning/AzlaskExpFarm/`):**
+    *   Imported Plus1Plus1's 100-card 5-color **Experience Counter** list (`moxfield.com/decks/hEDcnEN0HEOSM8UGeWwl2w`) featuring all 16 Experience Counter legendary creatures, Eldrazi Spawn/Scion ramp, and the **Eldrazi Displacer** + **Emrakul's Hatcher** / **Brood Monitor** infinite experience loop.
+    *   Created `azlask_exp_farm.md` (`deck_status: main`), `moxfield_import.txt`, and `order_tracking.md`.
+*   **DTI Threat Audit (`19 / 96` — Bracket 2):**
+    *   **Velocity:** `9 / 48` | **Suppression:** `7 / 40` | **0 / 0 Game Changers** | **All 4 Gatekeepers:** `PASSED (Safe)` ([`dti_audit.md`](commander_decks/Planning/AzlaskExpFarm/dti_audit.md)).
+*   **20-Game Bracket 2 Goldfish:**
+    *   **99% Commander Cast Rate (`79/80`, Avg `T4.3`)**, **69% Gold / 30% Silver / 1% Desperation Keeps** (`6.95` avg hand size), and **`T4.7` Avg Engine Readiness** (`98%` by T9) ([`GOLDFISH_LOG.md`](commander_decks/Planning/AzlaskExpFarm/GOLDFISH_LOG.md)).
+
 ## 🗓️ November 2026: Headless MTG Forge 4-AI Pod Simulation Cluster (`forgesim.chayde.lab`) & 100-Game Pod Gauntlets
 
 ### 2026-11-30: Valgavoth, Harrower of Souls — Phase 2 Physical Integration Complete (Manapool Order #802297 Sleeved In)
