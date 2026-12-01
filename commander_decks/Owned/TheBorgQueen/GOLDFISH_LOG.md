@@ -168,3 +168,47 @@ BRACKET READINESS (Bracket 3 (Upgraded) — Target T7)
 *   **Next Validation:** Run a ForgeSim 4-AI pod gauntlet (`forgesim.chayde.lab`) to measure actual pod win rate with **Simulacrum Synthesizer**, **Panharmonicon**, **Displacer Kitten**, **Urza, Chief Artificer**, and **Krang, Utrom Warlord** in live combat.
 *   **Report:** Interactive breakdown generated at [`goldfish_report.html`](goldfish_report.html).
 
+
+---
+
+## 2026-12-01 — Post-Interaction & Curve Overhaul (5-Card Swap: Counterspells, Damn, Swords, Fateful Discovery) (20 sims, T10 turns, Bracket 3)
+
+**Command:**
+```
+python scripts/multiplayer_goldfish.py "commander_decks/Owned/TheBorgQueen/moxfield_import.txt" --sims 20 --turns 10 --bracket 3
+```
+
+**Results:**
+```
+--------------------------------------------------------------------
+AGGREGATE DEPLOYMENT & MULLIGAN PROFILE
+--------------------------------------------------------------------
+  Commander cast rate: 69/80 (86%)
+  Commander Cast Range: T4 - T10
+  Commander Cast Avg:   T7.3
+  Commander Cast Distribution:
+    T 4: # (1)
+    T 5: ###### (6)
+    T 6: ################ (16)
+    T 7: ################ (16)
+    T 8: ################ (16)
+    T 9: ###### (6)
+    T10: ######## (8)
+
+  Opening Hand Quality Breakdown (80 hands evaluated):
+    Gold Keep (Mana + Ramp + Enabler):   35/80 (44%)
+    Silver Keep (Mana + Curve):          44/80 (55%)
+    Desperation Keep (Mulligan to <=5):   1/80 (1%)
+    Average Starting Hand Size:          6.91 cards
+
+--------------------------------------------------------------------
+BRACKET READINESS (Bracket 3 (Upgraded) — Target T7)
+--------------------------------------------------------------------
+  Target Window Readiness Rate (T<=7): 39/80 (49%)
+  Engine Readiness Avg:  T7.3
+```
+
+**Notes:**
+*   **Opening Hand Stability Held:** Gold Keeps stayed at **44%** (Desperation **1%**, avg hand size **6.91**), with **86% (69/80)** Commander cast rate and fastest Commander deployment on **Turn 4**.
+*   **Stack & Removal Upgrade:** Replaced *Wayfarer's Bauble*, *Unwinding Clock*, *Collective Override*, *Battle of Wolf 359*, and *Hugh, First of Many* with **An Offer You Can't Refuse**, **Arcane Denial**, **Swords to Plowshares**, **Damn**, and **Fateful Discovery** (`Avg CMC: 3.31 -> 3.20`).
+*   **Report:** Interactive breakdown generated at [`goldfish_report.html`](goldfish_report.html).

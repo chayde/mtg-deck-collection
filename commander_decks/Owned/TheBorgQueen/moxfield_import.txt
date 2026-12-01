@@ -10,14 +10,14 @@ DECK:
 1 Vault of Champions
 1 Arcane Signet
 1 Foundry Inspector
-1 Battle of Wolf 359
+1 Damn
 1 Bitter Triumph
 1 Teferi's Protection
 1 Uthros Research Craft
 1 Vault of Whispers
 1 Borg Cube
 1 Co-Option Adjutant
-1 Collective Override
+1 Swords to Plowshares
 1 Command Subadjunct
 1 Command Tower
 1 The Mind Stone
@@ -39,7 +39,7 @@ DECK:
 1 Polluted Delta
 1 Forsaken Monument
 1 Glacial Fortress
-1 Hugh, First of Many
+1 Fateful Discovery
 1 Illustrious Wanderglyph
 1 Flooded Strand
 3 Island
@@ -90,8 +90,8 @@ DECK:
 1 Type-03 Borg Vessel
 1 Marsh Flats
 1 Underground River
-1 Unwinding Clock
+1 Arcane Denial
 1 Urza, Lord High Artificer
 1 Voyage Home
 1 Shuri, Wakandan Inventor
-1 Wayfarer's Bauble
+1 An Offer You Can't Refuse

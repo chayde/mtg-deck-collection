@@ -72,10 +72,16 @@ Legend: `- [x]` in hand / received · `- [ ]` ordered / pending acquisition
 - [x] **Shuri, Wakandan Inventor** ({1}{U}) — *Replaces:* **Võx, Child of the Collective**
 - [x] **Foundry Inspector** ({3}) — *Replaces:* **Astral Cornucopia**
 
-### Pending Acquisition — Manapool / Online (3 Cards)
+### Pending Acquisition — Manapool / Online (7 Cards)
 - [ ] **Krang, Utrom Warlord** ({9}) — `$22.00` (`NM`, [Manapool](https://manapool.com/card/tmt/175/krang-utrom-warlord)) · *Replaces:* **The Immortal Sun** *(temporarily retained in physical 99)*
 - [ ] **Mana Drain** ({U}{U}) — *Replaces:* **Disallow** *(temporarily retained in physical 99)*
-- [ ] **Urza, Chief Artificer** ({3}{W}{U}{B}) — `$0.55` (`NM`, [Manapool](https://manapool.com/card/brc/40/urza-chief-artificer)) · *Replaces:* **Collective Override** *(temporarily retained in physical 99)*
+- [ ] **Urza, Chief Artificer** ({3}{W}{U}{B}) — `$0.55` (`NM`, [Manapool](https://manapool.com/card/brc/40/urza-chief-artificer)) · *Target Cut:* TBD *(previously slated for Collective Override, now replaced by Swords to Plowshares)*
+- [ ] **Arcane Denial** ({1}{U}) — `~$1.64` (`MSC #147`) · *Replaces:* **Unwinding Clock**
+- [ ] **Swords to Plowshares** ({W}) — `~$1.56` (`MSC #143`) · *Replaces:* **Collective Override**
+- [ ] **Damn** ({B}{B}) — `~$2.05` (`LCC #191`) · *Replaces:* **Battle of Wolf 359**
+- [ ] **Fateful Discovery** ({3}{U}{U}) — `~$3.90` (`HOB #40`) · *Replaces:* **Hugh, First of Many**
+
+*(Note: **An Offer You Can't Refuse** `{U}` is already owned in `collection.csv` `[FIC #267]` (`extra cards`) and can replace **Wayfarer's Bauble** immediately without purchasing.)*
 
 ---
 

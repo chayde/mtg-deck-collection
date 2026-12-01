@@ -177,6 +177,10 @@ deck_status: main
 ---
 
 ## 📜 Deck Changelog
+- **[2026-12-01]:** Add 1-2 CMC counterspells vs artifact hate, add Swords to Plowshares, replace Battle of Wolf 359 with unconditional Damn, and swap clunky Hugh for Fateful Discovery draw engine
+    - **In:** An Offer You Can't Refuse, Arcane Denial, Swords to Plowshares, Damn, Fateful Discovery
+    - **Out:** Wayfarer's Bauble, Unwinding Clock, Collective Override, Battle of Wolf 359, Hugh, First of Many
+    - **Reason:** Add 1-2 CMC counterspells vs artifact hate, add Swords to Plowshares, replace Battle of Wolf 359 with unconditional Damn, and swap clunky Hugh for Fateful Discovery draw engine
 - **[2026-12-01]:** Replace 3 conditional Battle Lands (frequently tapped with only 9 basics) with unconditionally untapped, fetchable OG Duals of the exact same color pairs and land types.
     - **In:** Tundra, Underground Sea, Scrubland
     - **Out:** Prairie Stream, Sunken Hollow, Eclipsed Steppe
@@ -217,14 +221,14 @@ DECK:
 1 Vault of Champions  
 1 Arcane Signet  
 1 Foundry Inspector  
-1 Battle of Wolf 359  
+1 Damn  
 1 Bitter Triumph  
 1 Teferi's Protection  
 1 Uthros Research Craft  
 1 Vault of Whispers  
 1 Borg Cube  
 1 Co-Option Adjutant  
-1 Collective Override  
+1 Swords to Plowshares  
 1 Command Subadjunct  
 1 Command Tower  
 1 The Mind Stone  
@@ -246,7 +250,7 @@ DECK:
 1 Polluted Delta  
 1 Forsaken Monument  
 1 Glacial Fortress  
-1 Hugh, First of Many  
+1 Fateful Discovery  
 1 Illustrious Wanderglyph  
 1 Flooded Strand  
 3 Island  
@@ -297,8 +301,8 @@ DECK:
 1 Type-03 Borg Vessel  
 1 Marsh Flats  
 1 Underground River  
-1 Unwinding Clock  
+1 Arcane Denial  
 1 Urza, Lord High Artificer  
 1 Voyage Home  
 1 Shuri, Wakandan Inventor  
-1 Wayfarer's Bauble  
+1 An Offer You Can't Refuse  
