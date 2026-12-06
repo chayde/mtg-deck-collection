@@ -1,10 +1,10 @@
 Commander
-1 The Ur-Dragon *CMDR*
+1 The Ur-Dragon
 
 Deck
 1 Hellkite Charger
-1 Sarkhan's Triumph
-1 Leyline Tyrant
+1 Tiamat
+1 Goldspan Dragon
 1 Faeburrow Elder
 1 Birds of Paradise
 1 Bloom Tender
@@ -46,12 +46,12 @@ Deck
 1 Sarkhan, Soul Aflame
 1 Savage Ventmaw
 1 Scalelord Reckoner
-1 Scourge of Kher Ridges
+1 Ureni of the Unwritten
 1 Scourge of Valkas
 1 Silumgar, the Drifting Death
 1 Shadowspear
 1 Sol Ring
-1 Steel Hellkite
+1 Roaming Throne
 1 Sylvan Caryatid
 1 Temur Ascendancy
 1 Terminate
@@ -96,7 +96,7 @@ Deck
 1 Xander's Lounge
 1 Zagoth Triome
 1 Ziatora's Proving Ground
-2 Forest
+1 Forest
 1 Mountain
 1 Plains
 1 Island

@@ -25,12 +25,12 @@ deck_status: main
 *   **[Atarka, World Render](https://scryfall.com/search?q=!%22Atarka%2C+World+Render%22) / [Dragonlord Kolaghan](https://scryfall.com/search?q=!%22Dragonlord+Kolaghan%22):** Provides Double Strike and Haste to close out games.
 *   **[Dragonlord Dromoka](https://scryfall.com/search?q=!%22Dragonlord+Dromoka%22) / [Silumgar, the Drifting Death](https://scryfall.com/search?q=!%22Silumgar%2C+the+Drifting+Death%22):** Provides protection and incremental board control.
 *   **[Miirym, Sentinel Wyrm](https://scryfall.com/search?q=!%22Miirym%2C+Sentinel+Wyrm%22):** Doubles your dragon threats (thematic value engine).
-*   **[Sarkhan's Triumph](https://scryfall.com/search?q=!%22Sarkhan%27s+Triumph%22):** Instant-speed dragon tutor (Efficient budget alternative to Tiamat).
+*   **[Tiamat](https://scryfall.com/card/afr/235/tiamat?utm_source=api) ({2}{W}{U}{B}{R}{G}):** The Draconic Vanguard (Plan Cards)
 *   **[Leyline Tyrant](https://scryfall.com/search?q=!%22Leyline+Tyrant%22) / [Savage Ventmaw](https://scryfall.com/search?q=!%22Savage+Ventmaw%22):** Generates or stores mana to fuel massive dragon turns.
 *   **[Hellkite Charger](https://scryfall.com/search?q=!%22Hellkite+Charger%22):** Repeatable combat engine (Budget alternative to Ancient Copper Dragon).
 *   **[Bladewing the Risen](https://scryfall.com/search?q=!%22Bladewing+the+Risen%22):** Thematic recursion for the late game.
 *   **[Rivaz of the Claw](https://scryfall.com/search?q=!%22Rivaz+of+the+Claw%22):** **ELITE RAMP.** Taps for two mana and allows you to cast dragons from your graveyard.
-*   **[Steel Hellkite](https://scryfall.com/search?q=!%22Steel+Hellkite%22):** Repeatable mass removal on a body.
+*   **[Roaming Throne](https://scryfall.com/card/lci/258/roaming-throne?utm_source=api) ({4}):** The Draconic Vanguard (Plan Cards)
 *   **[Terror of the Peaks](https://scryfall.com/search?q=!%22Terror+of+the+Peaks%22):** Every dragon that enters the battlefield deals damage equal to its power to any target — turns each dragon ETB into a removal spell or player burn event.
 *   **[Dragonlord's Servant](https://scryfall.com/search?q=!%22Dragonlord%27s+Servant%22) / [Dragonspeaker Shaman](https://scryfall.com/search?q=!%22Dragonspeaker+Shaman%22):** Tribal cost reducers that stack with Eminence.
 *   **[Herald's Horn](https://scryfall.com/search?q=!%22Herald%27s+Horn%22):** Tribal ramp and consistent "free" card advantage.
@@ -66,7 +66,7 @@ deck_status: main
 *   **[Blasphemous Act](https://scryfall.com/search?q=!%22Blasphemous+Act%22):** Standard efficient board wipe.
 *   **[Austere Command](https://scryfall.com/search?q=!%22Austere+Command%22):** Flexible wipe for artifacts, enchantments, or creatures.
 *   **[Living Death](https://scryfall.com/search?q=!%22Living+Death%22):** A recovery piece that can also act as a board reset.
-*   **[Scourge of Kher Ridges](https://scryfall.com/search?q=!%22Scourge+of+Kher+Ridges%22):** A "Repeatable Wipe" on a dragon body.
+*   **[Ureni of the Unwritten](https://scryfall.com/card/tdc/9/ureni-of-the-unwritten?utm_source=api) ({4}{G}{U}{R}):** The Draconic Vanguard (Plan Cards)
 
 ---
 
@@ -91,6 +91,10 @@ All ordered upgrades have been received and integrated. Mana base overhaul compl
 ---
 
 ## 📜 Deck Changelog
+- **[2026-12-06]:** Integrate 4 LGS pickups from Kibler Ur-Dragon list: 5-Dragon tutor, Treasure acceleration, top-8 Dragon cheat, and Dragon trigger doubler
+    - **In:** Tiamat, Goldspan Dragon, Ureni of the Unwritten, Roaming Throne
+    - **Out:** Sarkhan's Triumph, Leyline Tyrant, Scourge of Kher Ridges, Steel Hellkite
+    - **Reason:** Integrate 4 LGS pickups from Kibler Ur-Dragon list: 5-Dragon tutor, Treasure acceleration, top-8 Dragon cheat, and Dragon trigger doubler
 - **[2026-11-26]:** Replaces clunky 5-CMC impulse draw (which risks exiling uncastable high-CMC Dragons) with a 0-CMC 5-color Mox gifted by your wife that accelerates mid-game double-spell turns once a Dragon lands.
     - **In:** Mox Jasper
     - **Out:** Escape to the Wilds
@@ -125,8 +129,8 @@ COMMANDER:
 
 DECK:  
 1 Hellkite Charger  
-1 Sarkhan's Triumph  
-1 Leyline Tyrant  
+1 Tiamat  
+1 Goldspan Dragon  
 1 Faeburrow Elder  
 1 Birds of Paradise  
 1 Bloom Tender  
@@ -168,12 +172,12 @@ DECK:
 1 Sarkhan, Soul Aflame  
 1 Savage Ventmaw  
 1 Scalelord Reckoner  
-1 Scourge of Kher Ridges  
+1 Ureni of the Unwritten  
 1 Scourge of Valkas  
 1 Silumgar, the Drifting Death  
 1 Shadowspear  
 1 Sol Ring  
-1 Steel Hellkite  
+1 Roaming Throne  
 1 Sylvan Caryatid  
 1 Temur Ascendancy  
 1 Terminate  
@@ -218,7 +222,7 @@ DECK:
 1 Xander's Lounge  
 1 Zagoth Triome  
 1 Ziatora's Proving Ground  
-2 Forest  
+1 Forest  
 1 Mountain  
 1 Plains  
 1 Island  
