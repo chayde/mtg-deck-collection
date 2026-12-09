@@ -37,7 +37,7 @@ DECK:
 1 Extraction Integrant
 1 Fellwar Stone
 1 Polluted Delta
-1 Forsaken Monument
+1 Urza, Chief Artificer
 1 Glacial Fortress
 1 Fateful Discovery
 1 Illustrious Wanderglyph
@@ -83,7 +83,7 @@ DECK:
 1 Tempered Steel
 1 Watery Grave
 1 The Flesh Is Weak
-1 The Immortal Sun
+1 Krang, Utrom Warlord
 1 Thought Monitor
 1 Thoughtcast
 1 Toxic Deluge

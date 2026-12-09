@@ -177,6 +177,10 @@ deck_status: main
 ---
 
 ## 📜 Deck Changelog
+- **[2026-12-09]:** Integrate Manapool Order #827175 (Krang, Utrom Warlord & Urza, Chief Artificer) into The Borg Queen
+    - **In:** Krang, Utrom Warlord, Urza, Chief Artificer
+    - **Out:** The Immortal Sun, Forsaken Monument
+    - **Reason:** Integrate Manapool Order #827175 (Krang, Utrom Warlord & Urza, Chief Artificer) into The Borg Queen
 - **[2026-12-01]:** Add 1-2 CMC counterspells vs artifact hate, add Swords to Plowshares, replace Battle of Wolf 359 with unconditional Damn, and swap clunky Hugh for Fateful Discovery draw engine
     - **In:** An Offer You Can't Refuse, Arcane Denial, Swords to Plowshares, Damn, Fateful Discovery
     - **Out:** Wayfarer's Bauble, Unwinding Clock, Collective Override, Battle of Wolf 359, Hugh, First of Many
@@ -248,7 +252,7 @@ DECK:
 1 Extraction Integrant  
 1 Fellwar Stone  
 1 Polluted Delta  
-1 Forsaken Monument  
+1 Urza, Chief Artificer  
 1 Glacial Fortress  
 1 Fateful Discovery  
 1 Illustrious Wanderglyph  
@@ -294,7 +298,7 @@ DECK:
 1 Tempered Steel  
 1 Watery Grave  
 1 The Flesh Is Weak  
-1 The Immortal Sun  
+1 Krang, Utrom Warlord  
 1 Thought Monitor  
 1 Thoughtcast  
 1 Toxic Deluge  

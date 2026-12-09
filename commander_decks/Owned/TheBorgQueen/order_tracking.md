@@ -74,7 +74,7 @@ Legend: `- [x]` in hand / received · `- [ ]` ordered / pending acquisition
 
 ### Acquired — Manapool Order #827175 (Placed 2026-11-30 · Received 2026-12-09 · 2 Packages)
 - [x] **Krang, Utrom Warlord** ({9}) — **$47.79** (`TMT #290` Foil LP Showcase · `TOAMagic` · [Package #827175-2892745](https://manapool.com/settings/orders/suborder/3002540b-7061-4c07-86f8-0140a5a70fb0)) · *Replaces:* **The Immortal Sun**
-- [x] **Urza, Chief Artificer** ({3}{W}{U}{B}) — **$18.87** (`BRC #49` LP Extended Art · `Spellfinder` · [Package #827175-2892746](https://manapool.com/settings/orders/suborder/a3d65a3c-89ca-4b05-997e-20d5e62f77f5)) · *Replaces:* **Forsaken Monument** *(or Extraction Integrant / Ambulatory Reactor — pending confirmation)*
+- [x] **Urza, Chief Artificer** ({3}{W}{U}{B}) — **$18.87** (`BRC #49` LP Extended Art · `Spellfinder` · [Package #827175-2892746](https://manapool.com/settings/orders/suborder/a3d65a3c-89ca-4b05-997e-20d5e62f77f5)) · *Replaces:* **Forsaken Monument**
 
 ### Pending Acquisition — Manapool / Online (6 Cards)
 - [ ] **Mana Drain** ({U}{U}) — *Replaces:* **Disallow** *(temporarily retained in physical 99)*
