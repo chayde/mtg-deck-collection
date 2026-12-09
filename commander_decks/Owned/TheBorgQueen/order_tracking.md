@@ -72,10 +72,12 @@ Legend: `- [x]` in hand / received · `- [ ]` ordered / pending acquisition
 - [x] **Shuri, Wakandan Inventor** ({1}{U}) — *Replaces:* **Võx, Child of the Collective**
 - [x] **Foundry Inspector** ({3}) — *Replaces:* **Astral Cornucopia**
 
-### Pending Acquisition — Manapool / Online (8 Cards)
-- [ ] **Krang, Utrom Warlord** ({9}) — `$22.00` (`NM`, [Manapool](https://manapool.com/card/tmt/175/krang-utrom-warlord)) · *Replaces:* **The Immortal Sun** *(temporarily retained in physical 99)*
+### Acquired — Manapool Order #827175 (Placed 2026-11-30 · Received 2026-12-09 · 2 Packages)
+- [x] **Krang, Utrom Warlord** ({9}) — **$47.79** (`TMT #290` Foil LP Showcase · `TOAMagic` · [Package #827175-2892745](https://manapool.com/settings/orders/suborder/3002540b-7061-4c07-86f8-0140a5a70fb0)) · *Replaces:* **The Immortal Sun**
+- [x] **Urza, Chief Artificer** ({3}{W}{U}{B}) — **$18.87** (`BRC #49` LP Extended Art · `Spellfinder` · [Package #827175-2892746](https://manapool.com/settings/orders/suborder/a3d65a3c-89ca-4b05-997e-20d5e62f77f5)) · *Replaces:* **Forsaken Monument** *(or Extraction Integrant / Ambulatory Reactor — pending confirmation)*
+
+### Pending Acquisition — Manapool / Online (6 Cards)
 - [ ] **Mana Drain** ({U}{U}) — *Replaces:* **Disallow** *(temporarily retained in physical 99)*
-- [ ] **Urza, Chief Artificer** ({3}{W}{U}{B}) — `$0.55` (`NM`, [Manapool](https://manapool.com/card/brc/40/urza-chief-artificer)) · *Target Cut:* TBD *(previously slated for Collective Override, now replaced by Swords to Plowshares)*
 - [ ] **An Offer You Can't Refuse** ({U}) — `~$3.58` (`FDN #160`) · *Replaces:* **Wayfarer's Bauble**
 - [ ] **Arcane Denial** ({1}{U}) — `~$1.64` (`MSC #147`) · *Replaces:* **Unwinding Clock**
 - [ ] **Swords to Plowshares** ({W}) — `~$1.56` (`MSC #143`) · *Replaces:* **Collective Override**
