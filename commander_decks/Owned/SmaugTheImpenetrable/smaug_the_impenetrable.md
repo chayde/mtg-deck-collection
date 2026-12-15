@@ -13,8 +13,9 @@ deck_status: main
 ## Commander Strategy
 **Smaug the Impenetrable**
 *   **Archetype:** Rakdos ({B}{R}) Self-Damage Treasures / Aristocrat Burn & Dragon Masochism
-*   **Bracket:** 3 (Upgraded Casual — 1 Game Changer: *Orcish Bowmasters*)
-*   **DTI Threat Index:** **39 / 96** (Solid Bracket 3 | Velocity: **22/48** | Suppression: **15/40** | Clock: Onset Turn 5, Ready Turn 5, 1 Response Cycle | Gates: All Passed | [DTI Report](dti_report.html))
+*   **Bracket:** 4 (High-Power - 2/6 Game Changers: **Jeska's Will**, **Orcish Bowmasters**; 2-Card Infinite Combo: **Smaug the Impenetrable** + **Blazing Sunsteel**)
+*   **Bracket Determination Notes (Dec 14, 2026):** Reclassified from Bracket 3 to **Bracket 4 (High-Power)** under the Dec 14, 2026 Commander Brackets Beta Update. Bracket 3 (Clash) now prohibits all 2-card combos, and equipping **Smaug the Impenetrable** (Commander) with **Blazing Sunsteel** creates an infinite Treasure loop upon taking any noncombat damage.
+*   **DTI Threat Index:** **23 / 96** (DeckCheck Threat Index 7.0 Omni-Score & Local DTI | Bracket 4 via 2-card combo rule | [DTI Report](dti_report.html))
 *   **Core Goal:** Exploit Smaug's unique combination of 8/7 stats, flying, haste, indestructible, and masochistic trigger: *"Whenever Smaug is dealt noncombat damage, create that many Treasure tokens."* Turn symmetrical sweepers (**Blasphemous Act**, **Star of Extinction**, **Chain Reaction**), cheap burn (**Flame Slash**, **Cut Propulsion**), and damage-reflecting hardware (**Blazing Sunsteel**, **Pariah's Shield**) into volcanic bursts of 13–20+ Treasure tokens without harming Smaug, then convert that hoard into instant-kill drain triggers (**Mirkwood Bats**, **Marionette Master**, **Mayhem Devil**) or massive lethal finishers (**Exsanguinate**, **Jaya's Immolating Inferno**).
 
 ### Official DeckCheck Operational Primer

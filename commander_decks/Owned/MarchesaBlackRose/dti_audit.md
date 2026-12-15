@@ -1,16 +1,17 @@
 # DTI Power & Threat Evaluation: MarchesaBlackRose
 
-> **Evaluated Bracket: Bracket 3** | **Threat Score: 37 / 96** | **Velocity: 19 / 48** | **Suppression: 13 / 40**
+> **Evaluated Bracket: Bracket 4** | **Threat Score: 25 / 96** | **Velocity: 14 / 48** | **Suppression: 10 / 40**
 
 ---
 
 ## 1. Executive Summary & Tactical Overview
 
-* **Final Placement:** **Bracket 3**
-* **DTI Threat Index:** `37 / 96` (Score Floor: Bracket 3)
-* **Clock Speed (Velocity Vector):** `19 / 48`
-* **Opponent Stifle (Suppression Vector):** `13 / 40`
-* **WotC Statutory Compliance:** 0 / 3 Game Changers (Floor: Bracket 2)
+* **Final Placement:** **Bracket 4**
+* **DTI Threat Index:** `25 / 96` (Score Floor: Bracket 2)
+* **Clock Speed (Velocity Vector):** `14 / 48`
+* **Opponent Stifle (Suppression Vector):** `10 / 40`
+* **WotC Statutory Compliance:** 0 / 6 Game Changers (Floor: Bracket 4)
+  * *2-Card Combos (Min Bracket 4):* Persist / +1/+1 counter loop (Murderous Redcap + Metallic Mimic / Thran Vigil / Uncivil Unrest + sac outlet)
 
 ### Tactical Overview
 This deck is a high-synergy Grixis Aristocrats build commanded by Marchesa, the Black Rose. Its strategy revolves around utilizing the dethrone mechanic and +1/+1 counter synergies to establish an unyielding reanimation loop. By ensuring creatures have +1/+1 counters via dethrone attacks, Unspeakable Symbol, or Thran Vigil, Marchesa returns them from the graveyard at the beginning of each end step whenever they die. Free sacrifice outlets like Viscera Seer, Carrion Feeder, and Goblin Bombardment allow the deck to trigger powerful enters-the-battlefield and death abilities across every player's turn. High-impact payoffs like Gray Merchant of Asphodel, Flayer of the Hatebound, Massacre Wurm, and Kardur, Doomscourge drain life totals, wipe opposing boards, and lock opponents out of attacking. Additionally, the deck can execute infinite damage combos using Murderous Redcap alongside +1/+1 counter buffers. While vulnerable to graveyard hate and exile removal, the deck boasts resilient recovery and compounding resource advantage.
@@ -74,18 +75,18 @@ This deck is a high-synergy Grixis Aristocrats build commanded by Marchesa, the 
 
 | Code | Benchmark | Domain | Tier | Points | Contextual Rationale |
 |---|---|---|:---:|:---:|---|
-| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **5/10** | 10 cheap two-mana mana rocks and talismans plus Sol Ring accelerate Marchesa onto the battlefield consistently by Turn 3. |
-| **A2** | Assembly Velocity | Access | `A` | **5/10** | Achieves engine readiness by Turn 4 via fast mana into Marchesa and immediate +1/+1 counter deployment. |
-| **P1** | Critical Onset & Lethality | Pressure | `B` | **2/10** | Critical onset hits by Turn 6 as recurring drain engines (Gray Merchant of Asphodel, Flayer of the Hatebound) or persist loops start threatening lethal life totals. |
-| **P2** | Win Inevitability & Compactness | Pressure | `A` | **5/10** | A-tier win compactness: closing the game takes just 1 opponent response cycle after onset due to high-damage Gray Merchant loops, Flayer burst damage, and Murderous Redcap infinite combos. |
-| **R2** | Card Flow & Replenishment | Resources | `A` | **4/8** | A-tier card flow powered by Skullclamp, Grim Haruspex, Mulldrifter (looped on end steps), Baleful Strix, Deadly Dispute, and Scorn-Blade Berserker. |
-| **A1** | Selection & Redundancy | Access | `A` | **4/8** | Premier A-tier redundancy with 8 free sacrifice outlets, 7 aristocrat drain engines, and deep +1/+1 counter enablers forming resilient loops. |
+| **R1** | Mana Velocity & Sufficiency | Resources | `B` | **3/10** | 10 cheap two-mana mana rocks and talismans plus Sol Ring accelerate Marchesa onto the battlefield consistently by Turn 3. |
+| **A2** | Assembly Velocity | Access | `B` | **3/10** | Achieves engine readiness by Turn 4 via fast mana into Marchesa and immediate +1/+1 counter deployment. |
+| **P1** | Critical Onset & Lethality | Pressure | `B` | **3/10** | Critical onset hits by Turn 6 as recurring drain engines (Gray Merchant of Asphodel, Flayer of the Hatebound) or persist loops start threatening lethal life totals. |
+| **P2** | Win Inevitability & Compactness | Pressure | `B` | **3/10** | A-tier win compactness: closing the game takes just 1 opponent response cycle after onset due to high-damage Gray Merchant loops, Flayer burst damage, and Murderous Redcap infinite combos. |
+| **R2** | Card Flow & Replenishment | Resources | `B` | **2/8** | A-tier card flow powered by Skullclamp, Grim Haruspex, Mulldrifter (looped on end steps), Baleful Strix, Deadly Dispute, and Scorn-Blade Berserker. |
+| **A1** | Selection & Redundancy | Access | `B` | **2/8** | Premier A-tier redundancy with 8 free sacrifice outlets, 7 aristocrat drain engines, and deep +1/+1 counter enablers forming resilient loops. |
 | **P3** | Exposure & Predictability | Pressure | `B` | **2/8** | Modified creatures with counters and open sacrifice outlets on the battlefield clearly telegraph end-step reanimation loops. |
-| **I1** | Reactive Disruption | Interaction | `B` | **2/8** | B-tier reactive disruption suite featuring Toxic Deluge, Blasphemous Act, Terminate, Bedevil, Feed the Swarm, An Offer You Can't Refuse, and Arcane Denial. |
+| **I1** | Reactive Disruption | Interaction | `C` | **1/8** | B-tier reactive disruption suite featuring Toxic Deluge, Blasphemous Act, Terminate, Bedevil, Feed the Swarm, An Offer You Can't Refuse, and Arcane Denial. |
 | **I2** | Proactive Denial & Restriction | Interaction | `B` | **2/8** | B-tier proactive denial anchored by looped Kardur, Doomscourge goad locks, Massacre Wurm sweeping opposing boards, and repeated Puppeteer Clique / Zealous Conscripts theft. |
 | **S1** | Plan Shielding & Protection | Resilience | `B` | **2/8** | B-tier plan shielding: Marchesa returns dying creatures with +1/+1 counters at end of turn, backed by Swiftfoot Boots, but vulnerable to exile and pre-counter removal. |
-| **S2** | Engine Recovery | Resilience | `A` | **2/4** | A-tier engine recovery: non-exile sweepers simply trigger end-step returns for all modified creatures, while Living Death provides mass resurrection. |
-| **S3** | Independence & Backup Plans | Resilience | `A` | **2/4** | A-tier independence: the 99 functions autonomously as a threat-stealing Grixis aristocrat beatdown and persist combo engine even without Marchesa. |
+| **S2** | Engine Recovery | Resilience | `B` | **1/4** | A-tier engine recovery: non-exile sweepers simply trigger end-step returns for all modified creatures, while Living Death provides mass resurrection. |
+| **S3** | Independence & Backup Plans | Resilience | `B` | **1/4** | A-tier independence: the 99 functions autonomously as a threat-stealing Grixis aristocrat beatdown and persist combo engine even without Marchesa. |
 
 ---
 
@@ -93,7 +94,7 @@ This deck is a high-synergy Grixis Aristocrats build commanded by Marchesa, the 
 
 Every card in the deck mapped to the specific benchmarks it supports:
 
-### R1: Mana Velocity & Sufficiency (Tier `A`) — 36 Cards
+### R1: Mana Velocity & Sufficiency (Tier `B`) — 36 Cards
 - **Sol Ring**: Fast colorless mana artifact
 - **Arcane Signet**: 2 CMC colored mana rock
 - **Mind Stone**: 2 CMC mana rock with draw utility
@@ -131,7 +132,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **4 Mountain**: Basic lands
 - **3 Island**: Basic lands
 
-### A2: Assembly Velocity (Tier `A`) — 10 Cards
+### A2: Assembly Velocity (Tier `B`) — 10 Cards
 - **Marchesa, the Black Rose**: Commander assembly engine and end-step reanimation
 - **Unspeakable Symbol**: Instant-speed +1/+1 counter placement at the cost of life
 - **Thran Vigil**: Passive +1/+1 counter placement on reanimation
@@ -154,10 +155,10 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Tainted Adversary**: Deathtouch threat that creates decayed zombie army
 - **Syr Konrad, the Grim**: Passive life drain on creature deaths and graveyard movement
 
-### P2: Win Inevitability & Compactness (Tier `A`) — 1 Cards
+### P2: Win Inevitability & Compactness (Tier `B`) — 1 Cards
 - **Murderous Redcap**: Persist creature enabling infinite damage loops
 
-### R2: Card Flow & Replenishment (Tier `A`) — 7 Cards
+### R2: Card Flow & Replenishment (Tier `B`) — 7 Cards
 - **Skullclamp**: Massive burst draw engine on creature death
 - **Grim Haruspex**: Continuous card draw on nontoken creature deaths
 - **Mulldrifter**: ETB 2-card draw engine looped on end steps
@@ -166,7 +167,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Scorn-Blade Berserker**: Backup sacrifice outlet and card draw
 - **Reliquary Tower**: No maximum hand size utility land
 
-### A1: Selection & Redundancy (Tier `A`) — 7 Cards
+### A1: Selection & Redundancy (Tier `B`) — 7 Cards
 - **Viscera Seer**: 1 CMC free sacrifice outlet and scry filtering
 - **Carrion Feeder**: 1 CMC free sacrifice outlet with scaling counters
 - **Woe Strider**: Free sacrifice outlet with Goat token and scry filtering
@@ -175,7 +176,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Zulaport Cutthroat**: Drain engine on creature deaths
 - **Bastion of Remembrance**: Enchantment drain engine on creature deaths
 
-### I1: Reactive Disruption (Tier `B`) — 10 Cards
+### I1: Reactive Disruption (Tier `C`) — 10 Cards
 - **Toxic Deluge**: Modal low-cost -X/-X creature sweeper
 - **Blasphemous Act**: Cheap high-damage creature sweeper
 - **Terminate**: Instant creature destruction without regeneration
@@ -199,11 +200,11 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Yahenni, Undying Partisan**: Free sac outlet with self-indestructible protection
 - **Immersturm Predator**: Free sac outlet with self-indestructible and graveyard exile
 
-### S2: Engine Recovery (Tier `A`) — 2 Cards
+### S2: Engine Recovery (Tier `B`) — 2 Cards
 - **Living Death**: Mass graveyard resurrection and opposing board wipe
 - **Cormela, Glamour Thief**: Recurs instant or sorcery on death
 
-### S3: Independence & Backup Plans (Tier `A`) — 3 Cards
+### S3: Independence & Backup Plans (Tier `B`) — 3 Cards
 - **Murderous Redcap**: Autonomous infinite combo win condition
 - **Gray Merchant of Asphodel**: Autonomous life drain win condition
 - **Kardur, Doomscourge**: Autonomous combat redirection and board survival

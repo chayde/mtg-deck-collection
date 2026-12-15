@@ -17,6 +17,11 @@ import json
 import time
 import os
 import urllib.request
+
+try:
+    from dti_evaluator import GAME_CHANGER_CATEGORIES
+except ImportError:
+    from scripts.dti_evaluator import GAME_CHANGER_CATEGORIES
 import urllib.parse
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -147,7 +152,9 @@ def format_card(c, verbose=True):
     prices = c.get("prices", {})
     usd = f"  ${prices['usd']}" if prices.get("usd") else ""
     set_name = f"  [{c.get('set_name', '')} #{c.get('collector_number', '')}]"
-    gc = "  [GAME CHANGER]" if c.get("game_changer") else ""
+    name_low = name.lower().strip()
+    gc_cat = next((cat for cat, cards in GAME_CHANGER_CATEGORIES.items() if name_low in cards), None)
+    gc = f"  [GAME CHANGER: {gc_cat}]" if gc_cat else ""
 
     lines = [f"--- {name} {cost} [{type_line}]{pt}{usd}{set_name}{gc}"]
     if verbose and oracle:

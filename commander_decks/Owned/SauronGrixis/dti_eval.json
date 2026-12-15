@@ -7,11 +7,11 @@
     "p1": "B",
     "p2": "B",
     "p3": "B",
-    "i1": "B",
-    "i2": "C",
+    "i1": "A",
+    "i2": "B",
     "s1": "A",
     "s2": "B",
-    "s3": "C"
+    "s3": "B"
   },
   "justifications": {
     "r1": "Grixis mana rocks and treasure generation deploying 6-mana Sauron on Turn 5.",

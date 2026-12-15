@@ -3,17 +3,17 @@
   "thematic_restriction": false,
   "grades": {
     "r1": "B",
-    "r2": "B",
+    "r2": "A",
     "a1": "B",
-    "a2": "B",
+    "a2": "A",
     "p1": "B",
     "p2": "B",
     "p3": "B",
     "i1": "B",
-    "i2": "C",
-    "s1": "B",
+    "i2": "B",
+    "s1": "A",
     "s2": "C",
-    "s3": "C"
+    "s3": "B"
   },
   "justifications": {
     "r1": "Standard on-curve ramp and land base; plays at regular tempo.",

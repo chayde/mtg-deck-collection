@@ -1,17 +1,18 @@
 # DTI Power & Threat Evaluation: IncredibleHulk
 
-> **Evaluated Bracket: Bracket 3** | **Threat Score: 32 / 96** | **Velocity: 18 / 48** | **Suppression: 14 / 40**
+> **Evaluated Bracket: Bracket 4** | **Threat Score: 22 / 96** | **Velocity: 14 / 48** | **Suppression: 9 / 40**
 
 ---
 
 ## 1. Executive Summary & Tactical Overview
 
-* **Final Placement:** **Bracket 3**
-* **DTI Threat Index:** `32 / 96` (Score Floor: Bracket 3)
-* **Clock Speed (Velocity Vector):** `18 / 48`
-* **Opponent Stifle (Suppression Vector):** `14 / 40`
-* **WotC Statutory Compliance:** 1 / 3 Game Changers (Floor: Bracket 3)
+* **Final Placement:** **Bracket 4**
+* **DTI Threat Index:** `22 / 96` (Score Floor: Bracket 2)
+* **Clock Speed (Velocity Vector):** `14 / 48`
+* **Opponent Stifle (Suppression Vector):** `9 / 40`
+* **WotC Statutory Compliance:** 1 / 6 Game Changers (Floor: Bracket 4)
   * *Game Changers detected:* Cyclonic Rift
+  * *2-Card Combos (Min Bracket 4):* Bruce Banner // The Incredible Hulk + Caltrops (infinite combat phases & counters)
 
 ### Tactical Overview
 This deck utilizes Bruce Banner // The Incredible Hulk as a low-cost card-drawing commander that transforms into a massive 8/8 trampling threat. The game plan focuses on aggressive green-based mana acceleration to reach the required six colored mana ({2}{R}{R}{G}{G}) by Turn 5. Once transformed, Hulk synergizes with +1/+1 counter amplifiers like Branching Evolution and Hardened Scales to deal lethal combat damage. A two-card interaction with Caltrops triggers Hulk's Enrage ability on attack, generating infinite untaps, power growth, and extra combat phases to end the game immediately. In standard games without Caltrops, the deck applies overwhelming combat pressure through standalone beaters like Kalonian Hydra and asymmetric finishers like Chandra's Ignition, closing out the game across two opponent response cycles by Turn 7.
@@ -74,18 +75,18 @@ This deck utilizes Bruce Banner // The Incredible Hulk as a low-cost card-drawin
 
 | Code | Benchmark | Domain | Tier | Points | Contextual Rationale |
 |---|---|---|:---:|:---:|---|
-| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **5/10** | Dense green-based ramp suite (Birds of Paradise, Bloom Tender, Gyre Sage, Incubation Druid, Hulking Raptor, Sol Ring, Signet, 4x land ramp sorceries, The Great Henge). |
-| **A2** | Assembly Velocity | Access | `A` | **5/10** | Reaches engine readiness by Turn 4-5 via fast ramp to pay the {2}{R}{R}{G}{G} transformation cost. |
-| **P1** | Critical Onset & Lethality | Pressure | `A` | **5/10** | Critical onset hits on Turn 5 once transformed into an 8/8 trampling Hulk or deploying standalone beaters like Kalonian Hydra. |
-| **P2** | Win Inevitability & Compactness | Pressure | `B` | **2/10** | Requires 2 opponent response cycles to close out games through combat damage, Fling effects, or executing the Caltrops extra-combat loop. |
-| **R2** | Card Flow & Replenishment | Resources | `A` | **4/8** | A-tier card flow powered by Bruce Banner's {X}{X} draw ability, The Great Henge, Beast Whisperer, Guardian Project, Toski, Garruk's Uprising, and Rishkar's Expertise. |
+| **R1** | Mana Velocity & Sufficiency | Resources | `B` | **3/10** | Dense green-based ramp suite (Birds of Paradise, Bloom Tender, Gyre Sage, Incubation Druid, Hulking Raptor, Sol Ring, Signet, 4x land ramp sorceries, The Great Henge). |
+| **A2** | Assembly Velocity | Access | `B` | **3/10** | Reaches engine readiness by Turn 4-5 via fast ramp to pay the {2}{R}{R}{G}{G} transformation cost. |
+| **P1** | Critical Onset & Lethality | Pressure | `B` | **3/10** | Critical onset hits on Turn 5 once transformed into an 8/8 trampling Hulk or deploying standalone beaters like Kalonian Hydra. |
+| **P2** | Win Inevitability & Compactness | Pressure | `B` | **3/10** | Requires 2 opponent response cycles to close out games through combat damage, Fling effects, or executing the Caltrops extra-combat loop. |
+| **R2** | Card Flow & Replenishment | Resources | `B` | **2/8** | A-tier card flow powered by Bruce Banner's {X}{X} draw ability, The Great Henge, Beast Whisperer, Guardian Project, Toski, Garruk's Uprising, and Rishkar's Expertise. |
 | **A1** | Selection & Redundancy | Access | `B` | **2/8** | B-tier redundancy: high density of +1/+1 counter amplifiers (Branching Evolution, Hardened Scales, Ozolith, Samson), but zero nonland tutors to search for specific finishers. |
-| **P3** | Exposure & Predictability | Pressure | `B` | **2/8** | Counter placement and visible permanents on the board telegraph lethal damage to the table. |
+| **P3** | Exposure & Predictability | Pressure | `C` | **1/8** | Counter placement and visible permanents on the board telegraph lethal damage to the table. |
 | **I1** | Reactive Disruption | Interaction | `B` | **2/8** | Solid reactive removal suite (Cyclonic Rift, Beast Within, Chaos Warp, Pongify, Lightning Bolt, Abrade, Ram Through, Chandra's Ignition). |
 | **I2** | Proactive Denial & Restriction | Interaction | `F` | **0/8** | Completely devoid of proactive stax, taxes, or resource denial (F tier). |
-| **S1** | Plan Shielding & Protection | Resilience | `C` | **1/8** | Plan shielding is limited to Tyvar's Stand and Plaza of Heroes, leaving the deck vulnerable to instant-speed spot exile and bounce (C tier). |
-| **S2** | Engine Recovery | Resilience | `A` | **2/4** | High engine recovery powered by The Ozolith retaining counters across wipes, Restorative Technique, and Abomination World Ravager. |
-| **S3** | Independence & Backup Plans | Resilience | `A` | **2/4** | The 99 operates effectively as an autonomous stompy beatdown engine without relying on the commander. |
+| **S1** | Plan Shielding & Protection | Resilience | `B` | **2/8** | Plan shielding is limited to Tyvar's Stand and Plaza of Heroes, leaving the deck vulnerable to instant-speed spot exile and bounce (C tier). |
+| **S2** | Engine Recovery | Resilience | `C` | **0/4** | High engine recovery powered by The Ozolith retaining counters across wipes, Restorative Technique, and Abomination World Ravager. |
+| **S3** | Independence & Backup Plans | Resilience | `B` | **1/4** | The 99 operates effectively as an autonomous stompy beatdown engine without relying on the commander. |
 
 ---
 
@@ -93,7 +94,7 @@ This deck utilizes Bruce Banner // The Incredible Hulk as a low-cost card-drawin
 
 Every card in the deck mapped to the specific benchmarks it supports:
 
-### R1: Mana Velocity & Sufficiency (Tier `A`) — 37 Cards
+### R1: Mana Velocity & Sufficiency (Tier `B`) — 37 Cards
 - **Birds of Paradise**: 1-CMC 5-color mana dork
 - **Bloom Tender**: Taps for up to 3 mana in Temur colors
 - **Gyre Sage**: Evolves to tap for green mana equal to counters
@@ -132,13 +133,13 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Stomping Ground**: Shock dual land
 - **Sulfur Falls**: Check dual land
 
-### A2: Assembly Velocity (Tier `A`) — 4 Cards
+### A2: Assembly Velocity (Tier `B`) — 4 Cards
 - **Bruce Banner // The Incredible Hulk**: Commander deployed on Turn 1 and transformed by Turn 4-5
 - **Bloom Tender**: Accelerates 3 mana to enable Turn 4 commander flip
 - **Gyre Sage**: Scales mana to accelerate heavy curve toppers
 - **Hulking Raptor**: Adds {G}{G} on Turn 4 first main phase
 
-### P1: Critical Onset & Lethality (Tier `A`) — 11 Cards
+### P1: Critical Onset & Lethality (Tier `B`) — 11 Cards
 - **Bruce Banner // The Incredible Hulk**: 8/8 trampler with reach and extra combat Enrage ability
 - **Kalonian Hydra**: Massive 8/8 trampler scaling entire board exponentially
 - **Abomination, Irradiated Brute**: Scales power with combat damage
@@ -160,7 +161,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Kessig Wolf Run**: Trample firebreathing finisher
 - **Rogue's Passage**: Guaranteed unblockable commander damage finish
 
-### R2: Card Flow & Replenishment (Tier `A`) — 11 Cards
+### R2: Card Flow & Replenishment (Tier `B`) — 11 Cards
 - **Bruce Banner // The Incredible Hulk**: {X}{X}: Draw X cards sorcery speed engine
 - **Beast Whisperer**: Draws a card on every creature spell cast
 - **Guardian Project**: Draws a card on every nontoken creature entry
@@ -186,7 +187,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Herald of Secret Streams**: Grants unblockable to all creatures with counters
 - **Rishkar, Peema Renegade**: Distributes counters and turns them into mana dorks
 
-### P3: Exposure & Predictability (Tier `B`) — 2 Cards
+### P3: Exposure & Predictability (Tier `C`) — 2 Cards
 - **Bruce Banner // The Incredible Hulk**: Visible commander transformation and public counter counts
 - **The Ozolith**: Counters stored in public view
 
@@ -208,18 +209,18 @@ Every card in the deck mapped to the specific benchmarks it supports:
 ### I2: Proactive Denial & Restriction (Tier `F`) — 1 Cards
 - **Caltrops**: Taxes and damages attacking creatures
 
-### S1: Plan Shielding & Protection (Tier `C`) — 4 Cards
+### S1: Plan Shielding & Protection (Tier `B`) — 4 Cards
 - **Tyvar's Stand**: Instant hexproof and indestructible
 - **Plaza of Heroes**: Hexproof and indestructible protection for Bruce/Hulk
 - **The Ozolith**: Protects counter investment against board wipes
 - **Hulkbuster Armor**: Grants ward 2 and stat buff
 
-### S2: Engine Recovery (Tier `A`) — 3 Cards
+### S2: Engine Recovery (Tier `C`) — 3 Cards
 - **The Ozolith**: Recovers all counters to put onto new creatures each combat
 - **Restorative Technique**: Recurs 2 permanents from graveyard to hand
 - **Abomination, World Ravager**: Recurs from graveyard to battlefield on Mayhem trigger
 
-### S3: Independence & Backup Plans (Tier `A`) — 5 Cards
+### S3: Independence & Backup Plans (Tier `B`) — 5 Cards
 - **Kalonian Hydra**: Autonomous game-winning counter doubler
 - **The Great Henge**: Autonomous card and mana engine
 - **She-Hulk, Wallbreaker**: Autonomous trampling army enabler

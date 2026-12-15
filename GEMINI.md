@@ -107,17 +107,18 @@ Whenever a deck's card list changes, you **MUST** update **all three** of these 
 
 ### 5.4 Bracket Compliance
 
-Before adding any card, cross-reference the "Game Changers" list in `COMMANDER_DECKBUILDING_RULES.md` and verify it dynamically via Scryfall using `python scripts/scryfall_lookup.py "Card Name"`:
+Before adding any card, cross-reference the "Game Changers" list in `COMMANDER_DECKBUILDING_RULES.md` (59 cards across 5 categories: Disruption, Tutors, Resource Advantage, Permanent Fast Mana, Combo Pieces) and verify it via `python scripts/scryfall_lookup.py "Card Name"`:
 
-| Bracket | Game Changers Allowed |
-|---|---|
-| 1–2 | Zero |
-| 3 | Up to three |
-| 4–5 | No restriction |
+| Bracket | Label | Game Changers Allowed | Permanent Fast Mana | 2-Card Combos | MLD |
+|---|---|---|---|---|---|
+| 1-2 | Exhibition / Battlecruiser | Zero | Zero | No | No |
+| 3 | Clash | Up to 3 | Zero (banned in B3) | No | No |
+| 4 | High-Power | Up to 6 | Up to 3 | Yes | No |
+| 5 | Unlimited | Unlimited | Unlimited | Yes | Yes |
 
-- **Dynamic Verification (MANDATORY):** Scryfall dynamically tracks all official Game Changers natively on each card object and via `is:gamechanger`. To verify a card, run `python scripts/scryfall_lookup.py "Card Name"` (it automatically prints `[GAME CHANGER]` in the header if designated). To discover all Game Changers within a commander's color identity, run `python scripts/scryfall_lookup.py --search "is:gamechanger id<=<COLORS>"`.
-Exceeding the limit for a deck's bracket is a hard block — do not proceed without flagging it to the user.
-- **DTI Bracket Categorization (MANDATORY):** Whenever assigning, auditing, or categorizing ANY deck to a specific bracket (Brackets 1–5), you MUST run the `dti-auditor` skill via `python scripts/dti_evaluator.py "<deck_dir>"`. A deck cannot be assigned a bracket based purely on Game Changers or opinion; its DTI Threat Score, Velocity and Suppression vectors, and all 4 Gatekeepers must be verified and documented in the main deck file.
+- **Dynamic Verification (MANDATORY):** Scryfall tracks official Game Changers via `is:gamechanger` (our local scripts also enforce the authoritative Dec 14, 2026 59-card + category list). To verify a card, run `python scripts/scryfall_lookup.py "Card Name"`.
+Exceeding the limit for a deck's bracket is a hard block - do not proceed without flagging it to the user.
+- **DTI Bracket Categorization (MANDATORY):** Whenever assigning, auditing, or categorizing ANY deck to a specific bracket (Brackets 1-5), you MUST run the `dti-auditor` skill via `python scripts/dti_evaluator.py "<deck_dir>"`. A deck cannot be assigned a bracket based purely on Game Changers or opinion; its DTI Threat Score, Velocity and Suppression vectors, and all statutory + mechanical Hard Gates must be verified and documented in the main deck file.
 
 ### 5.5 No Unsolicited Scope Creep
 

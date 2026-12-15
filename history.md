@@ -1,6 +1,19 @@
 # Project History: MTG Deck Collection
 
-## 🗓️ December 2026: Planning Imports & Bracket Audits
+## 🗓️ December 2026: Commander Brackets Beta Update & Planning Audits
+
+### 2026-12-14: Commander Brackets Beta Update (Dec 14, 2026) - Rules, DTI, Scripts & Owned Deck Sweep
+*   **Official WotC Ruleset Migration (`BRACKETS.md`, `COMMANDER_DECKBUILDING_RULES.md`, `DTI_FRAMEWORK.md`, `GEMINI.md`, `CLAUDE.md`, `GOLDFISH.md`):**
+    *   Updated bracket taxonomy: **B1 Exhibition**, **B2 Battlecruiser** (was Core), **B3 Clash** (was Upgraded), **B4 High-Power** (new tier, max 6 Game Changers / max 3 Permanent Fast Mana, no MLD), and **B5 Unlimited** (merged old B4 + B5).
+    *   Enforced B3 Clash **0 Permanent Fast Mana** and **No 2-Card Combos** rules, updated extra turns to the intent-based standard, unbanned **Griselbrand** and **Sylvan Primordial** (added to Game Changers), and replaced the Game Changers list with the authoritative **59-card, 5-category** list (Disruption, Tutors, Resource Advantage, Permanent Fast Mana, Combo Pieces).
+*   **Tooling & Skills Updated (`scripts/dti_evaluator.py`, `scripts/swap_matrix.py`, `scripts/multiplayer_goldfish.py`, `scripts/scryfall_lookup.py`, `.agents/skills/`):**
+    *   Calibrated to DeckCheck **Threat Index 7.0** weights (`clock` A=6/B=3, `modifier` A=5/B=2, `buffer` A=2/B=1) and exact bracket bands (B1 `<16`, B2 `16-31`, B3 `32-41`, B4 `42-67`, B5 `68-96`), added category-aware Permanent Fast Mana & 6-GC / MLD statutory gates, and overrode stale Scryfall `game_changer` flags with the authoritative 59-card list.
+*   **Owned Deck Sweep & DeckCheck.co Omni-Score Calibration (`commander_decks/Owned/`):**
+    *   **RoccoStreetChef:** Documented **Bracket 4 (High-Power)** in `rocco_street_chef_kitchen.md` (1/6 GC via **Farewell**; 2-card infinite combo **Peregrin Took** + **Nuka-Cola Vending Machine**; DeckCheck Omni-Score `35`, local DTI `50`).
+    *   **HenzieBlitz:** Documented **Bracket 4 (High-Power)** in `henzie_blitz_bracket3.md` (0/6 GCs; DeckCheck Omni-Score `42` on the B4 line, local DTI `56`).
+    *   **TheBorgQueen:** Confirmed **Bracket 3 (Clash)** on DeckCheck (`37` Omni-Score, `2/3` GCs with **Teferi's Protection** + **Displacer Kitten**).
+    *   **TheHive:** Confirmed **Bracket 2 (Battlecruiser)** on DeckCheck (`29` Omni-Score, high 2).
+    *   **KarametraAngels:** Left unchanged pending physical visual inspection (local `moxfield_import.txt` has 5 GCs vs. 3 GCs on the DeckCheck-imported list).
 
 ### 2026-12-01: Azlask, the Swelling Scourge ("Azlask - EXP Farm") — Planning Harness Setup, DTI Audit & 20-Game Goldfish
 *   **Planning Import (`commander_decks/Planning/AzlaskExpFarm/`):**

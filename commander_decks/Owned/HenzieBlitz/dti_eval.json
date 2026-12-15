@@ -92,17 +92,17 @@
   ],
   "grades": {
     "r1": "A",
-    "r2": "S",
+    "r2": "A",
     "a1": "A",
-    "a2": "S",
+    "a2": "A",
     "p1": "A",
     "p2": "B",
     "p3": "B",
-    "i1": "A",
-    "i2": "A",
+    "i1": "B",
+    "i2": "B",
     "s1": "B",
     "s2": "A",
-    "s3": "A"
+    "s3": "B"
   },
   "justifications": {
     "r1": "Dense suite of eight 1-CMC dorks guarantees Turn 2 Henzie deployment followed by compounding land-ramp creatures.",
@@ -120,130 +120,436 @@
   },
   "card_ledger": {
     "r1": [
-      {"card": "Birds of Paradise", "role": "1-CMC multi-color mana dork for Turn 2 Henzie"},
-      {"card": "Delighted Halfling", "role": "1-CMC dork that makes legendary spells uncounterable"},
-      {"card": "Ignoble Hierarch", "role": "1-CMC Jund mana dork with exalted"},
-      {"card": "Elves of Deep Shadow", "role": "1-CMC green dork producing black mana"},
-      {"card": "Llanowar Elves", "role": "1-CMC green mana dork"},
-      {"card": "Fyndhorn Elves", "role": "1-CMC green mana dork"},
-      {"card": "Elvish Mystic", "role": "1-CMC green mana dork"},
-      {"card": "Utopia Sprawl", "role": "1-CMC land enchantment ramp"},
-      {"card": "Bloom Tender", "role": "2-mana dork tapping for up to 3 mana with Henzie"},
-      {"card": "Rampant Rejuvenator", "role": "Blitz ramp fetching 2+ basic lands on death"},
-      {"card": "Primeval Herald", "role": "Blitz ramp fetching basic lands on attack and death"},
-      {"card": "Sowing Mycospawn", "role": "Fetches any land on cast, including utility lands"},
-      {"card": "Seedguide Ash", "role": "Fetches three Forest lands onto battlefield upon death"},
-      {"card": "Flare of Cultivation", "role": "Free ramp sacrificing early mana dorks"},
-      {"card": "Farseek", "role": "2-CMC ramp fetching shocklands and triomes"},
-      {"card": "Nature's Lore", "role": "Untapped Forest ramp"},
-      {"card": "Three Visits", "role": "Untapped Forest ramp"},
-      {"card": "Phyrexian Tower", "role": "Sacrifice outlet land producing BB burst mana"},
-      {"card": "High Market", "role": "Colorless sacrifice land"},
-      {"card": "Wooded Foothills", "role": "Fetchland mana fixing"},
-      {"card": "Bloodstained Mire", "role": "Fetchland mana fixing"},
-      {"card": "Verdant Catacombs", "role": "Fetchland mana fixing"},
-      {"card": "Windswept Heath", "role": "Fetchland mana fixing"},
-      {"card": "Polluted Delta", "role": "Fetchland mana fixing"},
-      {"card": "Arid Mesa", "role": "Fetchland mana fixing"},
-      {"card": "Marsh Flats", "role": "Fetchland mana fixing"},
-      {"card": "Overgrown Tomb", "role": "Golgari shockland"},
-      {"card": "Stomping Ground", "role": "Gruul shockland"},
-      {"card": "Blood Crypt", "role": "Rakdos shockland"},
-      {"card": "Badlands", "role": "Original dual land"},
-      {"card": "Bayou", "role": "Original dual land"},
-      {"card": "Taiga", "role": "Original dual land"},
-      {"card": "Underground Mortuary", "role": "Surveil dual land"},
-      {"card": "Commercial District", "role": "Surveil dual land"},
-      {"card": "Ziatora's Proving Ground", "role": "Jund triome"},
-      {"card": "Command Tower", "role": "5-color command land"},
-      {"card": "Mana Confluence", "role": "5-color rainbow land"},
-      {"card": "City of Brass", "role": "5-color rainbow land"}
+      {
+        "card": "Birds of Paradise",
+        "role": "1-CMC multi-color mana dork for Turn 2 Henzie"
+      },
+      {
+        "card": "Delighted Halfling",
+        "role": "1-CMC dork that makes legendary spells uncounterable"
+      },
+      {
+        "card": "Ignoble Hierarch",
+        "role": "1-CMC Jund mana dork with exalted"
+      },
+      {
+        "card": "Elves of Deep Shadow",
+        "role": "1-CMC green dork producing black mana"
+      },
+      {
+        "card": "Llanowar Elves",
+        "role": "1-CMC green mana dork"
+      },
+      {
+        "card": "Fyndhorn Elves",
+        "role": "1-CMC green mana dork"
+      },
+      {
+        "card": "Elvish Mystic",
+        "role": "1-CMC green mana dork"
+      },
+      {
+        "card": "Utopia Sprawl",
+        "role": "1-CMC land enchantment ramp"
+      },
+      {
+        "card": "Bloom Tender",
+        "role": "2-mana dork tapping for up to 3 mana with Henzie"
+      },
+      {
+        "card": "Rampant Rejuvenator",
+        "role": "Blitz ramp fetching 2+ basic lands on death"
+      },
+      {
+        "card": "Primeval Herald",
+        "role": "Blitz ramp fetching basic lands on attack and death"
+      },
+      {
+        "card": "Sowing Mycospawn",
+        "role": "Fetches any land on cast, including utility lands"
+      },
+      {
+        "card": "Seedguide Ash",
+        "role": "Fetches three Forest lands onto battlefield upon death"
+      },
+      {
+        "card": "Flare of Cultivation",
+        "role": "Free ramp sacrificing early mana dorks"
+      },
+      {
+        "card": "Farseek",
+        "role": "2-CMC ramp fetching shocklands and triomes"
+      },
+      {
+        "card": "Nature's Lore",
+        "role": "Untapped Forest ramp"
+      },
+      {
+        "card": "Three Visits",
+        "role": "Untapped Forest ramp"
+      },
+      {
+        "card": "Phyrexian Tower",
+        "role": "Sacrifice outlet land producing BB burst mana"
+      },
+      {
+        "card": "High Market",
+        "role": "Colorless sacrifice land"
+      },
+      {
+        "card": "Wooded Foothills",
+        "role": "Fetchland mana fixing"
+      },
+      {
+        "card": "Bloodstained Mire",
+        "role": "Fetchland mana fixing"
+      },
+      {
+        "card": "Verdant Catacombs",
+        "role": "Fetchland mana fixing"
+      },
+      {
+        "card": "Windswept Heath",
+        "role": "Fetchland mana fixing"
+      },
+      {
+        "card": "Polluted Delta",
+        "role": "Fetchland mana fixing"
+      },
+      {
+        "card": "Arid Mesa",
+        "role": "Fetchland mana fixing"
+      },
+      {
+        "card": "Marsh Flats",
+        "role": "Fetchland mana fixing"
+      },
+      {
+        "card": "Overgrown Tomb",
+        "role": "Golgari shockland"
+      },
+      {
+        "card": "Stomping Ground",
+        "role": "Gruul shockland"
+      },
+      {
+        "card": "Blood Crypt",
+        "role": "Rakdos shockland"
+      },
+      {
+        "card": "Badlands",
+        "role": "Original dual land"
+      },
+      {
+        "card": "Bayou",
+        "role": "Original dual land"
+      },
+      {
+        "card": "Taiga",
+        "role": "Original dual land"
+      },
+      {
+        "card": "Underground Mortuary",
+        "role": "Surveil dual land"
+      },
+      {
+        "card": "Commercial District",
+        "role": "Surveil dual land"
+      },
+      {
+        "card": "Ziatora's Proving Ground",
+        "role": "Jund triome"
+      },
+      {
+        "card": "Command Tower",
+        "role": "5-color command land"
+      },
+      {
+        "card": "Mana Confluence",
+        "role": "5-color rainbow land"
+      },
+      {
+        "card": "City of Brass",
+        "role": "5-color rainbow land"
+      }
     ],
     "r2": [
-      {"card": "Henzie \"Toolbox\" Torre", "role": "Grants death card draw trigger to all blitzed creatures"},
-      {"card": "Greater Good", "role": "Burst card draw sacrifice outlet for large blitz creatures"},
-      {"card": "Vaultborn Tyrant", "role": "Draws on entry, combat damage, and creates death tokens"},
-      {"card": "Skullclamp", "role": "Turns dorks and dying tokens into card advantage"},
-      {"card": "Industrial Advancement", "role": "Exiles down into new creature threats on end step sacrifice"},
-      {"card": "Archon of Cruelty", "role": "ETB and attack trigger draws cards"},
-      {"card": "Junji, the Midnight Sky", "role": "Graveyard reanimation and discard advantage"},
-      {"card": "Ojer Kaslem, Deepest Growth", "role": "Digs into creatures and lands upon combat damage"}
+      {
+        "card": "Henzie \"Toolbox\" Torre",
+        "role": "Grants death card draw trigger to all blitzed creatures"
+      },
+      {
+        "card": "Greater Good",
+        "role": "Burst card draw sacrifice outlet for large blitz creatures"
+      },
+      {
+        "card": "Vaultborn Tyrant",
+        "role": "Draws on entry, combat damage, and creates death tokens"
+      },
+      {
+        "card": "Skullclamp",
+        "role": "Turns dorks and dying tokens into card advantage"
+      },
+      {
+        "card": "Industrial Advancement",
+        "role": "Exiles down into new creature threats on end step sacrifice"
+      },
+      {
+        "card": "Archon of Cruelty",
+        "role": "ETB and attack trigger draws cards"
+      },
+      {
+        "card": "Junji, the Midnight Sky",
+        "role": "Graveyard reanimation and discard advantage"
+      },
+      {
+        "card": "Ojer Kaslem, Deepest Growth",
+        "role": "Digs into creatures and lands upon combat damage"
+      }
     ],
     "a1": [
-      {"card": "Birthing Ritual", "role": "End-step creature selection digging 7 cards deep"},
-      {"card": "Timeless Witness", "role": "Targeted recursion of any card from graveyard"},
-      {"card": "Grave Researcher", "role": "Creature selection and graveyard stocking"},
-      {"card": "Archon of Cruelty", "role": "Redundant high-CMC top-end finisher"},
-      {"card": "Massacre Wurm", "role": "Redundant board-clearing threat"},
-      {"card": "Terror of the Peaks", "role": "Redundant damage-multiplier threat"}
+      {
+        "card": "Birthing Ritual",
+        "role": "End-step creature selection digging 7 cards deep"
+      },
+      {
+        "card": "Timeless Witness",
+        "role": "Targeted recursion of any card from graveyard"
+      },
+      {
+        "card": "Grave Researcher",
+        "role": "Creature selection and graveyard stocking"
+      },
+      {
+        "card": "Archon of Cruelty",
+        "role": "Redundant high-CMC top-end finisher"
+      },
+      {
+        "card": "Massacre Wurm",
+        "role": "Redundant board-clearing threat"
+      },
+      {
+        "card": "Terror of the Peaks",
+        "role": "Redundant damage-multiplier threat"
+      }
     ],
     "a2": [
-      {"card": "Birds of Paradise", "role": "Enables Turn 2 commander deployment"},
-      {"card": "Delighted Halfling", "role": "Enables Turn 2 commander deployment"},
-      {"card": "Ignoble Hierarch", "role": "Enables Turn 2 commander deployment"},
-      {"card": "Elves of Deep Shadow", "role": "Enables Turn 2 commander deployment"},
-      {"card": "Llanowar Elves", "role": "Enables Turn 2 commander deployment"},
-      {"card": "Fyndhorn Elves", "role": "Enables Turn 2 commander deployment"},
-      {"card": "Elvish Mystic", "role": "Enables Turn 2 commander deployment"},
-      {"card": "Utopia Sprawl", "role": "Enables Turn 2 commander deployment"},
-      {"card": "Henzie \"Toolbox\" Torre", "role": "Assembles immediate haste and discounted blitz on Turn 3"}
+      {
+        "card": "Birds of Paradise",
+        "role": "Enables Turn 2 commander deployment"
+      },
+      {
+        "card": "Delighted Halfling",
+        "role": "Enables Turn 2 commander deployment"
+      },
+      {
+        "card": "Ignoble Hierarch",
+        "role": "Enables Turn 2 commander deployment"
+      },
+      {
+        "card": "Elves of Deep Shadow",
+        "role": "Enables Turn 2 commander deployment"
+      },
+      {
+        "card": "Llanowar Elves",
+        "role": "Enables Turn 2 commander deployment"
+      },
+      {
+        "card": "Fyndhorn Elves",
+        "role": "Enables Turn 2 commander deployment"
+      },
+      {
+        "card": "Elvish Mystic",
+        "role": "Enables Turn 2 commander deployment"
+      },
+      {
+        "card": "Utopia Sprawl",
+        "role": "Enables Turn 2 commander deployment"
+      },
+      {
+        "card": "Henzie \"Toolbox\" Torre",
+        "role": "Assembles immediate haste and discounted blitz on Turn 3"
+      }
     ],
     "p1": [
-      {"card": "Archon of Cruelty", "role": "Immediate 6-point life swing, sacrifice, and card draw on Turn 4"},
-      {"card": "Terror of the Peaks", "role": "Immediate direct burn to opposing targets on entry"},
-      {"card": "Massacre Wurm", "role": "Turn 4-5 lethal life drain against wide boards"},
-      {"card": "Moraug, Fury of Akoum", "role": "Multiple extra combat phases multiplying blitz power"},
-      {"card": "Balefire Dragon", "role": "Lethal one-sided creature sweeper on connection"},
-      {"card": "Gwenom, Remorseless", "role": "Aggressive scaling attacker that drains and recycles"},
-      {"card": "Gruff Triplets", "role": "9 trample haste damage on blitz, leaving two 6/6 permanent blockers"}
+      {
+        "card": "Archon of Cruelty",
+        "role": "Immediate 6-point life swing, sacrifice, and card draw on Turn 4"
+      },
+      {
+        "card": "Terror of the Peaks",
+        "role": "Immediate direct burn to opposing targets on entry"
+      },
+      {
+        "card": "Massacre Wurm",
+        "role": "Turn 4-5 lethal life drain against wide boards"
+      },
+      {
+        "card": "Moraug, Fury of Akoum",
+        "role": "Multiple extra combat phases multiplying blitz power"
+      },
+      {
+        "card": "Balefire Dragon",
+        "role": "Lethal one-sided creature sweeper on connection"
+      },
+      {
+        "card": "Gwenom, Remorseless",
+        "role": "Aggressive scaling attacker that drains and recycles"
+      },
+      {
+        "card": "Gruff Triplets",
+        "role": "9 trample haste damage on blitz, leaving two 6/6 permanent blockers"
+      }
     ],
     "p2": [
-      {"card": "Living Death", "role": "Mass reanimation of all accumulated blitz threats for sudden win"},
-      {"card": "Bringer of the Last Gift", "role": "Creature-based mass reanimation closing the game within 2 cycles"},
-      {"card": "Moraug, Fury of Akoum", "role": "Closes out tables within 1-2 combat steps"},
-      {"card": "Kokusho, the Evening Star", "role": "Drains 15 life from opponents upon death trigger"}
+      {
+        "card": "Living Death",
+        "role": "Mass reanimation of all accumulated blitz threats for sudden win"
+      },
+      {
+        "card": "Bringer of the Last Gift",
+        "role": "Creature-based mass reanimation closing the game within 2 cycles"
+      },
+      {
+        "card": "Moraug, Fury of Akoum",
+        "role": "Closes out tables within 1-2 combat steps"
+      },
+      {
+        "card": "Kokusho, the Evening Star",
+        "role": "Drains 15 life from opponents upon death trigger"
+      }
     ],
     "p3": [
-      {"card": "Henzie \"Toolbox\" Torre", "role": "Inherent haste removes summoning sickness vulnerability window"},
-      {"card": "Mikaeus, the Unhallowed", "role": "Grants undying to bypass single-removal answers"}
+      {
+        "card": "Henzie \"Toolbox\" Torre",
+        "role": "Inherent haste removes summoning sickness vulnerability window"
+      },
+      {
+        "card": "Mikaeus, the Unhallowed",
+        "role": "Grants undying to bypass single-removal answers"
+      }
     ],
     "i1": [
-      {"card": "Deflecting Swat", "role": "Free spell redirection interaction"},
-      {"card": "Deadly Rollick", "role": "Free creature exile interaction"},
-      {"card": "Assassin's Trophy", "role": "Universal cheap instant permanent removal"},
-      {"card": "Tear Asunder", "role": "Exile removal for artifacts, enchantments, or any permanent"},
-      {"card": "Windgrace's Judgment", "role": "Multi-target instant-speed permanent removal"},
-      {"card": "Necron Deathmark", "role": "Flash creature removal and self-mill"}
+      {
+        "card": "Deflecting Swat",
+        "role": "Free spell redirection interaction"
+      },
+      {
+        "card": "Deadly Rollick",
+        "role": "Free creature exile interaction"
+      },
+      {
+        "card": "Assassin's Trophy",
+        "role": "Universal cheap instant permanent removal"
+      },
+      {
+        "card": "Tear Asunder",
+        "role": "Exile removal for artifacts, enchantments, or any permanent"
+      },
+      {
+        "card": "Windgrace's Judgment",
+        "role": "Multi-target instant-speed permanent removal"
+      },
+      {
+        "card": "Necron Deathmark",
+        "role": "Flash creature removal and self-mill"
+      }
     ],
     "i2": [
-      {"card": "Maha, Its Feathers Night", "role": "Reduces all opposing creature toughness to 1 permanently"},
-      {"card": "Massacre Wurm", "role": "Asymmetrical wipe clearing opposing small creatures and life totals"},
-      {"card": "Archon of Cruelty", "role": "Systematic sacrifice and discard pressure on opponents"},
-      {"card": "Balefire Dragon", "role": "Repeatedly clears opposing boards upon combat damage"},
-      {"card": "Kardur, Doomscourge", "role": "Goads all opposing creatures, completely denying attacks against you"},
-      {"card": "Druid of Purification", "role": "Destroys up to four opposing artifacts or enchantments"},
-      {"card": "Bane of Progress", "role": "Mass one-sided wipe of opposing artifacts and enchantments"},
-      {"card": "Toxic Deluge", "role": "Cheap adjustable sweeper breaking through indestructible"}
+      {
+        "card": "Maha, Its Feathers Night",
+        "role": "Reduces all opposing creature toughness to 1 permanently"
+      },
+      {
+        "card": "Massacre Wurm",
+        "role": "Asymmetrical wipe clearing opposing small creatures and life totals"
+      },
+      {
+        "card": "Archon of Cruelty",
+        "role": "Systematic sacrifice and discard pressure on opponents"
+      },
+      {
+        "card": "Balefire Dragon",
+        "role": "Repeatedly clears opposing boards upon combat damage"
+      },
+      {
+        "card": "Kardur, Doomscourge",
+        "role": "Goads all opposing creatures, completely denying attacks against you"
+      },
+      {
+        "card": "Druid of Purification",
+        "role": "Destroys up to four opposing artifacts or enchantments"
+      },
+      {
+        "card": "Bane of Progress",
+        "role": "Mass one-sided wipe of opposing artifacts and enchantments"
+      },
+      {
+        "card": "Toxic Deluge",
+        "role": "Cheap adjustable sweeper breaking through indestructible"
+      }
     ],
     "s1": [
-      {"card": "Heroic Intervention", "role": "Grants blanket indestructible and hexproof"},
-      {"card": "Deflecting Swat", "role": "Redirects removal targeting Henzie or reanimation spells"},
-      {"card": "Delighted Halfling", "role": "Prevents Henzie from being countered"},
-      {"card": "Malakir Rebirth", "role": "Saves critical creature from removal"}
+      {
+        "card": "Heroic Intervention",
+        "role": "Grants blanket indestructible and hexproof"
+      },
+      {
+        "card": "Deflecting Swat",
+        "role": "Redirects removal targeting Henzie or reanimation spells"
+      },
+      {
+        "card": "Delighted Halfling",
+        "role": "Prevents Henzie from being countered"
+      },
+      {
+        "card": "Malakir Rebirth",
+        "role": "Saves critical creature from removal"
+      }
     ],
     "s2": [
-      {"card": "Living Death", "role": "Returns entire graveyard to the battlefield after wipe"},
-      {"card": "Bringer of the Last Gift", "role": "Rebuilds entire board presence from the graveyard"},
-      {"card": "Victimize", "role": "Reanimates two creatures from graveyard for 3 mana"},
-      {"card": "Animate Dead", "role": "Cheap single-target reanimation"},
-      {"card": "Phyrexian Delver", "role": "Creature-based reanimation on entry"},
-      {"card": "Chainer, Nightmare Adept", "role": "Casts creatures directly from graveyard with haste"}
+      {
+        "card": "Living Death",
+        "role": "Returns entire graveyard to the battlefield after wipe"
+      },
+      {
+        "card": "Bringer of the Last Gift",
+        "role": "Rebuilds entire board presence from the graveyard"
+      },
+      {
+        "card": "Victimize",
+        "role": "Reanimates two creatures from graveyard for 3 mana"
+      },
+      {
+        "card": "Animate Dead",
+        "role": "Cheap single-target reanimation"
+      },
+      {
+        "card": "Phyrexian Delver",
+        "role": "Creature-based reanimation on entry"
+      },
+      {
+        "card": "Chainer, Nightmare Adept",
+        "role": "Casts creatures directly from graveyard with haste"
+      }
     ],
     "s3": [
-      {"card": "Bringer of the Last Gift", "role": "Hardcast mass reanimation finisher without commander"},
-      {"card": "Living Death", "role": "Graveyard reanimation functions without Henzie"},
-      {"card": "Vaultborn Tyrant", "role": "Self-contained card engine and high-power threat"},
-      {"card": "Archon of Cruelty", "role": "Dominant threat castable with late-game mana"}
+      {
+        "card": "Bringer of the Last Gift",
+        "role": "Hardcast mass reanimation finisher without commander"
+      },
+      {
+        "card": "Living Death",
+        "role": "Graveyard reanimation functions without Henzie"
+      },
+      {
+        "card": "Vaultborn Tyrant",
+        "role": "Self-contained card engine and high-power threat"
+      },
+      {
+        "card": "Archon of Cruelty",
+        "role": "Dominant threat castable with late-game mana"
+      }
     ]
   }
 }

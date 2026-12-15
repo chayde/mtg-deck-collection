@@ -9,7 +9,9 @@ deck_status: main
 ![Meren of Clan Nel Toth](https://cards.scryfall.io/normal/front/5/0/508b1442-bf2c-4ad6-9bcf-bd894e081ab6.jpg?1743207181)
 
 ## Commander Strategy
-*   **DTI Threat Index:** **24 / 96** (Bracket 2 | Velocity: **10/48** | Suppression: **8/40** | Gates: All Passed | [DTI Report](dti_report.html))
+*   **Bracket:** 4 (High-Power - 0/6 Game Changers)
+*   **Bracket Determination Notes (Dec 14, 2026):** Reclassified from Bracket 2 to **Bracket 4 (High-Power)** under DeckCheck.co's Threat Index 7.0 Omni-Score (**44 / 96**, 2 points above the Bracket 4 line at `42`), driven by fast 1-drop dork ramp (`R1: A`), repeatable creature tutors (`A1: S` via **Buried Alive**, **Birthing Pod**, **Jarad's Orders**), and recursive edict denial (`I2: A` via **Plaguecrafter**, **Fleshbag Marauder**, **Sheoldred, Whispering One**).
+*   **DTI Threat Index:** **44 / 96** (DeckCheck Threat Index 7.0 Omni-Score & Local DTI | Bracket 4 | Velocity: **23/48** | Suppression: **20/40** | Gates: All Passed | [DTI Report](dti_report.html))
 
 **Meren of Clan Nel Toth**
 *   **Role:** The Engine.

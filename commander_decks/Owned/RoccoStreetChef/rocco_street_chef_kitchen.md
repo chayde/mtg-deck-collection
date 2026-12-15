@@ -13,8 +13,9 @@ deck_status: main
 ## Commander Strategy
 **Rocco, Street Chef**
 *   **Archetype:** Naya ({R}{G}{W}) Food & Exile Midrange
-*   **Bracket:** 3 (Upgraded Casual — 0 Game Changers)
-*   **DTI Threat Index:** **46 / 96** (Bracket 3 | Velocity: **24/48** | Suppression: **16/40** | Clock: Engine T3, Onset T5, 2 Untap Cycles | Gates: All Passed | [DTI Report](dti_report.html))
+*   **Bracket:** 4 (High-Power - 1/6 Game Changers: **Farewell**; 2-Card Infinite Combo: **Peregrin Took** + **Nuka-Cola Vending Machine**)
+*   **Bracket Determination Notes (Dec 14, 2026):** Reclassified from Bracket 3 to **Bracket 4 (High-Power)** under the Dec 14, 2026 Commander Brackets Beta Update. Bracket 3 (Clash) now prohibits all 2-card infinite combos (removing the old "late-game / after Turn 6" exception), and **Peregrin Took** + **Nuka-Cola Vending Machine** forms a 2-card infinite draw / near-infinite tapped Treasure combo. Additionally, **Farewell** is now tracked as 1/6 Game Changers (Disruption), with 0 Permanent Fast Mana Game Changers.
+*   **DTI Threat Index:** Local DTI **50 / 96** (Bracket 4) | DeckCheck.co Threat Index 7.0 Omni-Score: **35 / 96** (Bracket 4 via 2-card combo card rule | Velocity: **27/48** | Suppression: **19/40** | [DTI Report](dti_report.html))
 *   **Core Goal:** Deploy Rocco on Turn 2 or 3 to establish an immediate exile engine. Whenever cards are played from exile, Rocco distributes +1/+1 counters and creates Food tokens, which are rapidly converted into massive mana and card draw via Jaheira, Academy Manufactor, and Baylen. The deck closes games on Turns 5–7 via overrun effects (Night of the Sweets' Revenge), unblockable beaters (Feasting Hobbit), or direct burn (Shalai and Hallar, All Will Be One).
 
 ### 🎯 Tactical Overview & Mulligan Guide

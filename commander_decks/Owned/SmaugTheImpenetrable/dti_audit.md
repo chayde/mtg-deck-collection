@@ -1,18 +1,19 @@
 # DTI Power & Threat Evaluation: SmaugTheImpenetrable
 
-> **Evaluated Bracket: Bracket 3** | **Threat Score: 39 / 96** | **Velocity: 22 / 48** | **Suppression: 15 / 40**
+> **Evaluated Bracket: Bracket 4** | **Threat Score: 23 / 96** | **Velocity: 14 / 48** | **Suppression: 10 / 40**
 > **Archetype:** Rakdos Self-Damage Treasures / Aristocrat Burn · **Threat Onset:** turn 5 · **Engine Ready:** turn 5 · **Response Cycles:** 1
 
 ---
 
 ## 1. Executive Summary & Tactical Overview
 
-* **Final Placement:** **Bracket 3**
-* **DTI Threat Index:** `39 / 96` (Score Floor: Bracket 3)
-* **Clock Speed (Velocity Vector):** `22 / 48`
-* **Opponent Stifle (Suppression Vector):** `15 / 40`
-* **WotC Statutory Compliance:** 1 / 3 Game Changers (Floor: Bracket 3)
-  * *Game Changers detected:* Orcish Bowmasters
+* **Final Placement:** **Bracket 4**
+* **DTI Threat Index:** `23 / 96` (Score Floor: Bracket 2)
+* **Clock Speed (Velocity Vector):** `14 / 48`
+* **Opponent Stifle (Suppression Vector):** `10 / 40`
+* **WotC Statutory Compliance:** 2 / 6 Game Changers (Floor: Bracket 4)
+  * *Game Changers detected:* Jeska's Will, Orcish Bowmasters
+  * *2-Card Combos (Min Bracket 4):* Smaug the Impenetrable + Blazing Sunsteel (infinite Treasures on noncombat damage)
 
 ### Tactical Overview
 This deck is a high-synergy Rakdos combo-attrition deck built around Smaug the Impenetrable. Because Smaug possesses indestructible, flying, and haste alongside a triggered ability that creates Treasure tokens equal to any noncombat damage dealt to him, the deck transforms symmetric and self-inflicted damage spells into massive mana bursts. Accelerating into Smaug on Turns 4–5 through mana rocks, rituals, and treasure looting, the deck immediately targets Smaug with high-damage spells such as Cut Propulsion, Blasphemous Act, or Star of Extinction to generate 13 to 20 Treasures in a single action. It converts this enormous burst of artifacts and mana into lethal damage across all opponents using aristocrat drain pieces like Mirkwood Bats and Marionette Master, repeating ping loops with Blazing Sunsteel and Pyrohemia, or closing out the game with lethal X-spells like Exsanguinate. Inherent resilience from indestructible shields the commander against standard board wipes, while low-cost redirection spells defend against exile removal.
@@ -75,17 +76,17 @@ This deck is a high-synergy Rakdos combo-attrition deck built around Smaug the I
 
 | Code | Benchmark | Domain | Tier | Points | Contextual Rationale |
 |---|---|---|:---:|:---:|---|
-| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **5/10** | Explosive mana acceleration via Dark Ritual, Geosurge, Jeska's Will, Mana Geyser, Blazing Firesinger // Seething Song, 2-CMC rocks (Sol Ring, Arcane Signet, Talisman of Indulgence, Fellwar Stone), and treasure looting reliably deploys Smaug on Turns 4–5. |
-| **A2** | Assembly Velocity | Access | `A` | **5/10** | Achieves engine readiness by Turn 5: casting Smaug the Impenetrable ({5}{B}{R}) and retaining mana or treasures to cast a noncombat damage spell in the same window. |
-| **P1** | Critical Onset & Lethality | Pressure | `A` | **5/10** | Critical onset hits on Turn 5 as 13–20+ Treasures are generated in a single action via Blasphemous Act, Star of Extinction, or Cut Propulsion, immediately threatening lethal table damage. |
-| **P2** | Win Inevitability & Compactness | Pressure | `A` | **5/10** | Closing the game requires only 1 opponent response cycle after onset due to instant-speed aristocrat drain triggers (Mirkwood Bats, Marionette Master), the Blazing Sunsteel damage reflection loop, or massive Exsanguinate finishes. |
-| **R2** | Card Flow & Replenishment | Resources | `B` | **2/8** | Steady card replenishment via Deadly Dispute, Faithless Looting, Pirate's Pillage, Seize the Spoils, Unexpected Windfall, and Professional Face-Breaker converting excess Treasures into continuous impulsive draw. |
-| **A1** | Selection & Redundancy | Access | `A` | **4/8** | High functional redundancy across self-damage triggers (Cut Propulsion, Blasphemous Act, Star of Extinction, Flame Slash, Pyrohemia) and aristocrat drain engines (Mirkwood Bats, Marionette Master, Disciple of the Vault, Mayhem Devil), augmented by Magda tutoring artifacts/dragons. |
-| **P3** | Exposure & Predictability | Pressure | `A` | **4/8** | Massive noncombat damage bursts and instant-speed drain triggers can convert into game wins in an instant window, though heavily telegraphed by visible commander deployment and board drain pieces. |
+| **R1** | Mana Velocity & Sufficiency | Resources | `B` | **3/10** | Explosive mana acceleration via Dark Ritual, Geosurge, Jeska's Will, Mana Geyser, Blazing Firesinger // Seething Song, 2-CMC rocks (Sol Ring, Arcane Signet, Talisman of Indulgence, Fellwar Stone), and treasure looting reliably deploys Smaug on Turns 4–5. |
+| **A2** | Assembly Velocity | Access | `B` | **3/10** | Achieves engine readiness by Turn 5: casting Smaug the Impenetrable ({5}{B}{R}) and retaining mana or treasures to cast a noncombat damage spell in the same window. |
+| **P1** | Critical Onset & Lethality | Pressure | `B` | **3/10** | Critical onset hits on Turn 5 as 13–20+ Treasures are generated in a single action via Blasphemous Act, Star of Extinction, or Cut Propulsion, immediately threatening lethal table damage. |
+| **P2** | Win Inevitability & Compactness | Pressure | `B` | **3/10** | Closing the game requires only 1 opponent response cycle after onset due to instant-speed aristocrat drain triggers (Mirkwood Bats, Marionette Master), the Blazing Sunsteel damage reflection loop, or massive Exsanguinate finishes. |
+| **R2** | Card Flow & Replenishment | Resources | `C` | **1/8** | Steady card replenishment via Deadly Dispute, Faithless Looting, Pirate's Pillage, Seize the Spoils, Unexpected Windfall, and Professional Face-Breaker converting excess Treasures into continuous impulsive draw. |
+| **A1** | Selection & Redundancy | Access | `B` | **2/8** | High functional redundancy across self-damage triggers (Cut Propulsion, Blasphemous Act, Star of Extinction, Flame Slash, Pyrohemia) and aristocrat drain engines (Mirkwood Bats, Marionette Master, Disciple of the Vault, Mayhem Devil), augmented by Magda tutoring artifacts/dragons. |
+| **P3** | Exposure & Predictability | Pressure | `B` | **2/8** | Massive noncombat damage bursts and instant-speed drain triggers can convert into game wins in an instant window, though heavily telegraphed by visible commander deployment and board drain pieces. |
 | **I1** | Reactive Disruption | Interaction | `B` | **2/8** | Fair reactive disruption suite featuring Abrade, Lightning Bolt, Feed the Swarm, Withering Torment, Hellish Rebuke, Red Elemental Blast, Bolt Bend, Return the Favor, and Ricochet Trap. |
-| **I2** | Proactive Denial & Restriction | Interaction | `B` | **2/8** | Incidental board wipe sweepers (Blasphemous Act, Star of Extinction, Chain Reaction, Pyrohemia) repeatedly clear opposing creature boards while Orcish Bowmasters punishes card draw. |
+| **I2** | Proactive Denial & Restriction | Interaction | `C` | **1/8** | Incidental board wipe sweepers (Blasphemous Act, Star of Extinction, Chain Reaction, Pyrohemia) repeatedly clear opposing creature boards while Orcish Bowmasters punishes card draw. |
 | **S1** | Plan Shielding & Protection | Resilience | `B` | **2/8** | Smaug's inherent indestructible keyword shields against lethal combat and destroy sweepers, while Bolt Bend, Return the Favor, and Ricochet Trap redirect single-target exile and bounce spells. |
-| **S2** | Engine Recovery | Resilience | `A` | **2/4** | Deep treasure reserves and Rivaz of the Claw allow rapid re-casting of Smaug and immediate re-triggering of the engine even through commander removal. |
+| **S2** | Engine Recovery | Resilience | `C` | **0/4** | Deep treasure reserves and Rivaz of the Claw allow rapid re-casting of Smaug and immediate re-triggering of the engine even through commander removal. |
 | **S3** | Independence & Backup Plans | Resilience | `B` | **1/4** | Secondary win conditions exist through Smaug the Magnificent, There and Back Again (creating the 14-Treasure Smaug token), Mayhem Devil, and Juri fling even without Smaug the Impenetrable. |
 
 ---
@@ -94,7 +95,7 @@ This deck is a high-synergy Rakdos combo-attrition deck built around Smaug the I
 
 Every card in the deck mapped to the specific benchmarks it supports:
 
-### R1: Mana Velocity & Sufficiency (Tier `A`) — 24 Cards
+### R1: Mana Velocity & Sufficiency (Tier `B`) — 24 Cards
 - **Sol Ring**: Fast colorless mana artifact
 - **Arcane Signet**: 2 CMC colored mana rock
 - **Fellwar Stone**: 2 CMC mana rock
@@ -120,14 +121,14 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **15 Mountain**: Basic lands
 - **14 Swamp**: Basic lands
 
-### A2: Assembly Velocity (Tier `A`) — 5 Cards
+### A2: Assembly Velocity (Tier `B`) — 5 Cards
 - **Smaug the Impenetrable**: Commander and central noncombat damage-to-treasure engine
 - **Cut Propulsion**: 3 CMC instant dealing 16 self-damage to Smaug for 16 treasures
 - **Flame Slash**: 1 CMC sorcery dealing 4 damage to Smaug for 4 treasures
 - **Chain Lightning**: 1 CMC sorcery dealing 3 damage to Smaug for 3 treasures
 - **Ghostfire Slice**: Discounted burn dealing 4 damage to Smaug for 4 treasures
 
-### P1: Critical Onset & Lethality (Tier `A`) — 6 Cards
+### P1: Critical Onset & Lethality (Tier `B`) — 6 Cards
 - **Blasphemous Act**: 1 CMC sweeper dealing 13 damage to Smaug for 13 treasures
 - **Star of Extinction**: Nuclear sweeper dealing 20 damage to Smaug for 20 treasures
 - **Chain Reaction**: Scalable creature board wipe fueling massive treasures
@@ -135,7 +136,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Fire Covenant**: Life-to-damage instant sweeper converting life to treasures
 - **The Last Agni Kai**: Fight spell generating excess red mana and Smaug damage
 
-### P2: Win Inevitability & Compactness (Tier `A`) — 15 Cards
+### P2: Win Inevitability & Compactness (Tier `B`) — 15 Cards
 - **Blazing Sunsteel**: Damage reflection equipment enabling infinite damage and treasure loop
 - **Marionette Master**: Drains target opponent for 4 life per treasure cracked
 - **Mirkwood Bats**: Drains each opponent 1 life on token creation and sacrifice
@@ -152,7 +153,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Broadside Bombardiers**: Boasts sacrifice to fling damage to any target
 - **Pain for All**: Deals Smaug power on entry and reflects all damage to opponents
 
-### R2: Card Flow & Replenishment (Tier `B`) — 7 Cards
+### R2: Card Flow & Replenishment (Tier `C`) — 7 Cards
 - **Deadly Dispute**: Instant sacrifice draw 2 and treasure creation
 - **Faithless Looting**: 1 CMC card filtering with flashback
 - **Pirate's Pillage**: Rummage draw 2 and creates 2 treasures
@@ -161,12 +162,12 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Professional Face-Breaker**: Impulsive card advantage off treasure sacrifices
 - **The Sackville-Bagginses**: Sacrifice draw and treasure generation
 
-### A1: Selection & Redundancy (Tier `A`) — 3 Cards
+### A1: Selection & Redundancy (Tier `B`) — 3 Cards
 - **Magda, Brazen Outlaw**: Tutors dragons or artifacts directly to battlefield for 5 treasures
 - **There and Back Again**: Tutors Mountain land, tempts Ring, creates Smaug token
 - **Rivaz of the Claw**: Graveyard dragon casting recursion and mana
 
-### P3: Exposure & Predictability (Tier `A`) — 2 Cards
+### P3: Exposure & Predictability (Tier `B`) — 2 Cards
 - **Dictate of the Twin Gods**: Flash damage doubler accelerating lethal burst
 - **Descent into Avernus**: Accelerates global damage and treasures every upkeep
 
@@ -178,7 +179,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Hellish Rebuke**: Combat trap punishing attackers with permanent sacrifice
 - **Red Elemental Blast**: 1 CMC counter or destruction against blue
 
-### I2: Proactive Denial & Restriction (Tier `B`) — 1 Cards
+### I2: Proactive Denial & Restriction (Tier `C`) — 1 Cards
 - **Orcish Bowmasters**: Game Changer punishing opponent card draws with pings and Army tokens
 
 ### S1: Plan Shielding & Protection (Tier `B`) — 4 Cards
@@ -187,7 +188,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Ricochet Trap**: Single-target removal redirection trap
 - **Pariah's Shield**: Redirects all damage to player onto indestructible Smaug
 
-### S2: Engine Recovery (Tier `A`) — 1 Cards
+### S2: Engine Recovery (Tier `C`) — 1 Cards
 - **Rivaz of the Claw**: Recasts Dragon creature spells directly from the graveyard
 
 ### S3: Independence & Backup Plans (Tier `B`) — 2 Cards

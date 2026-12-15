@@ -1,6 +1,6 @@
 # DTI Power & Threat Evaluation: The Borg Queen (Phase 1 Bracket 3 Upgrade)
 
-> **Evaluated Bracket: Bracket 3** | **Threat Score: 38 / 96** | **Velocity: 21 / 48** | **Suppression: 15 / 40**
+> **Evaluated Bracket: Bracket 3** | **Threat Score: 37 / 96** | **Velocity: 20 / 48** | **Suppression: 17 / 40**
 > **Archetype:** Esper ({W}{U}{B}) Artifact Creature Swarm, Double Strike & Assimilate Midrange · **Threat Onset:** turn 6 · **Engine Ready:** turn 5 · **Response Cycles:** 1
 
 ---
@@ -8,11 +8,11 @@
 ## 1. Executive Summary & Tactical Overview
 
 * **Final Placement:** **Bracket 3**
-* **DTI Threat Index:** `38 / 96` (Score Floor: Bracket 3)
-* **Clock Speed (Velocity Vector):** `21 / 48`
-* **Opponent Stifle (Suppression Vector):** `15 / 40`
-* **WotC Statutory Compliance:** 1 / 3 Game Changers (Floor: Bracket 3)
-  * *Game Changers detected:* Teferi's Protection
+* **DTI Threat Index:** `37 / 96` (Score Floor: Bracket 3)
+* **Clock Speed (Velocity Vector):** `20 / 48`
+* **Opponent Stifle (Suppression Vector):** `17 / 40`
+* **WotC Statutory Compliance:** 2 / 3 Game Changers (Floor: Bracket 3)
+  * *Game Changers detected:* Teferi's Protection, Displacer Kitten
 
 ### Tactical Overview
 Phase 1 Bracket 3 upgrade of The Borg Queen ({4}{W}{U}{B}) Esper Artifact Creature Swarm deck (0 / 3 Game Changers). Retaining The Borg Queen's +2/+2 anthem and Assimilate engine alongside Queen's Diamond and Locutus of Borg, this 15-card overhaul cuts Skycloud Expanse, sluggish 4-CMC rocks, and off-plan nonbos to inject untapped Battlebond fixing (Sea of Clouds), 2-CMC velocity (Fellwar Stone, Etherium Sculptor, Antagonist Incorporator), flash speed (Liberator, Urza's Battlethopter), artifact token multipliers (Sai, Master Thopterist, Illustrious Wanderglyph, Urza, Lord High Artificer), asymmetrical Improvise removal (Organic Extinction, Path to Exile, The Flesh Is Weak), and decisive flying/double-strike finishers (Primary Unimatrix Adjunct, Cyberdrive Awakener, Akroma's Will).
@@ -71,16 +71,16 @@ Phase 1 Bracket 3 upgrade of The Borg Queen ({4}{W}{U}{B}) Esper Artifact Creatu
 
 | Code | Benchmark | Domain | Tier | Points | Contextual Rationale |
 |---|---|---|:---:|:---:|---|
-| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **5/10** | Strong 38-land base (replacing Skycloud Expanse with untapped Sea of Clouds) backed by 16 ramp/cost-reduction/untap pieces including Sol Ring, Arcane Signet, all three Talismans, Fellwar Stone, Etherium Sculptor, Wayfarer's Bauble, Everflowing Chalice, Astral Cornucopia, Commander's Sphere, Queen's Diamond, Urza, Lord High Artificer, Type-03 Borg Vessel, Võx, Child of the Collective, and Unwinding Clock — enabling Turn 3–6 Borg Queen lines (60% T<=7 readiness in Bracket 3 goldfish). |
-| **A2** | Assembly Velocity | Access | `A` | **5/10** | Deploys 2-CMC mana rocks, Etherium Sculptor, Antagonist Incorporator, and Maturation Chamber on Turns 2–3, establishing Urza, Sai, Conquest Mission, or Liberator flash velocity by Turns 4–5. |
-| **P1** | Critical Onset & Lethality | Pressure | `B` | **2/10** | Critical threat onset shifts up to Turn 6 when Illustrious Wanderglyph (+2/+2), Primary Unimatrix Adjunct (double strike), Cyberdrive Awakener (flying + 4/4 rocks), Akroma's Will, or The Borg Queen converts wide artifact armies into lethal multi-player combat pressure. |
-| **P2** | Win Inevitability & Compactness | Pressure | `A` | **5/10** | Compact 1-response-cycle closing power through Cyberdrive Awakener mass rock animation, Primary Unimatrix Adjunct double strike, Akroma's Will (choosing both modes with The Borg Queen out), and One, Borg Evolved. |
-| **R2** | Card Flow & Replenishment | Resources | `A` | **4/8** | High-velocity artifact draw engine featuring Skullclamp, Thoughtcast, Voyage Home, Thirst for Knowledge, Co-Option Adjutant, Sai, Master Thopterist, Seven of Nine, Tertiary Adjunct, Reclamation Specialist, The Immortal Sun, Collective Override, and Urza, Lord High Artificer's repeatable {5} library impulse. |
+| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **6/10** | Strong 38-land base (replacing Skycloud Expanse with untapped Sea of Clouds) backed by 16 ramp/cost-reduction/untap pieces including Sol Ring, Arcane Signet, all three Talismans, Fellwar Stone, Etherium Sculptor, Wayfarer's Bauble, Everflowing Chalice, Astral Cornucopia, Commander's Sphere, Queen's Diamond, Urza, Lord High Artificer, Type-03 Borg Vessel, Võx, Child of the Collective, and Unwinding Clock — enabling Turn 3–6 Borg Queen lines (60% T<=7 readiness in Bracket 3 goldfish). |
+| **A2** | Assembly Velocity | Access | `B` | **3/10** | Deploys 2-CMC mana rocks, Etherium Sculptor, Antagonist Incorporator, and Maturation Chamber on Turns 2–3, establishing Urza, Sai, Conquest Mission, or Liberator flash velocity by Turns 4–5. |
+| **P1** | Critical Onset & Lethality | Pressure | `B` | **3/10** | Critical threat onset shifts up to Turn 6 when Illustrious Wanderglyph (+2/+2), Primary Unimatrix Adjunct (double strike), Cyberdrive Awakener (flying + 4/4 rocks), Akroma's Will, or The Borg Queen converts wide artifact armies into lethal multi-player combat pressure. |
+| **P2** | Win Inevitability & Compactness | Pressure | `B` | **3/10** | Compact 1-response-cycle closing power through Cyberdrive Awakener mass rock animation, Primary Unimatrix Adjunct double strike, Akroma's Will (choosing both modes with The Borg Queen out), and One, Borg Evolved. |
+| **R2** | Card Flow & Replenishment | Resources | `A` | **5/8** | High-velocity artifact draw engine featuring Skullclamp, Thoughtcast, Voyage Home, Thirst for Knowledge, Co-Option Adjutant, Sai, Master Thopterist, Seven of Nine, Tertiary Adjunct, Reclamation Specialist, The Immortal Sun, Collective Override, and Urza, Lord High Artificer's repeatable {5} library impulse. |
 | **A1** | Selection & Redundancy | Access | `B` | **2/8** | Tight functional redundancy across Borg and artifact-token generators (Locutus of Borg, Antagonist Incorporator, Illustrious Wanderglyph, Sai, Master Thopterist, Conquest Mission, Maturation Chamber, Class-4 Tactical Cube) paired with multiple +2/+2 lords and keyword finishers (Tempered Steel, Primary Unimatrix Adjunct, One, Borg Evolved, Akroma's Will). |
-| **P3** | Exposure & Predictability | Pressure | `B` | **2/8** | Combat damage still funnels through the combat step and visible board buildup, though Liberator, Urza's Battlethopter grants flash deployment speed on opponents' end steps to shrink opponent response windows. |
-| **I1** | Reactive Disruption | Interaction | `A` | **4/8** | Upgraded Esper interaction package pairing Path to Exile, Dispatch, Bitter Triumph, Anguished Unmaking, Disallow, and Deliver from Chaos with three scalable sweepers (Toxic Deluge, Battle of Wolf 359, Organic Extinction). |
-| **I2** | Proactive Denial & Restriction | Interaction | `B` | **2/8** | Asymmetrical suppression led by Organic Extinction (Improvise wipe sparing all artifact creatures), Battle of Wolf 359, The Flesh Is Weak (continuous -1/-1 against nonartifact creatures), and The Immortal Sun. |
-| **S1** | Plan Shielding & Protection | Resilience | `A` | **4/8** | Premier instant-speed shielding across Akroma's Will (indestructible + protection from all colors), Emergency Regeneration (team hexproof + indestructible), Borg Incursion, Swiftfoot Boots, One, Borg Evolved (ward {2}), and Liberator flash timing. |
+| **P3** | Exposure & Predictability | Pressure | `C` | **1/8** | Combat damage still funnels through the combat step and visible board buildup, though Liberator, Urza's Battlethopter grants flash deployment speed on opponents' end steps to shrink opponent response windows. |
+| **I1** | Reactive Disruption | Interaction | `A` | **5/8** | Upgraded Esper interaction package pairing Path to Exile, Dispatch, Bitter Triumph, Anguished Unmaking, Disallow, and Deliver from Chaos with three scalable sweepers (Toxic Deluge, Battle of Wolf 359, Organic Extinction). |
+| **I2** | Proactive Denial & Restriction | Interaction | `C` | **1/8** | Asymmetrical suppression led by Organic Extinction (Improvise wipe sparing all artifact creatures), Battle of Wolf 359, The Flesh Is Weak (continuous -1/-1 against nonartifact creatures), and The Immortal Sun. |
+| **S1** | Plan Shielding & Protection | Resilience | `A` | **5/8** | Premier instant-speed shielding across Akroma's Will (indestructible + protection from all colors), Emergency Regeneration (team hexproof + indestructible), Borg Incursion, Swiftfoot Boots, One, Borg Evolved (ward {2}), and Liberator flash timing. |
 | **S2** | Engine Recovery | Resilience | `B` | **1/4** | Steady post-wipe recovery via Academy Ruins, Illustrious Wanderglyph creating a Gnome every upkeep (4 per table cycle), Sai, Master Thopterist rebuilding flying Thopters on artifact casts, and Voyage Home refilling three cards. |
 | **S3** | Independence & Backup Plans | Resilience | `A` | **2/4** | Resilient commander-independent win paths via Urza, Lord High Artificer, Illustrious Wanderglyph, Cyberdrive Awakener, Primary Unimatrix Adjunct, Locutus of Borg, and One, Borg Evolved even when The Borg Queen is taxed out. |
 
@@ -112,7 +112,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **The Immortal Sun**: Reduces all spell costs by {1}
 - **Sea of Clouds**: Untapped Battlebond Azorius dual smoothing early Esper curves
 
-### A2: Assembly Velocity (Tier `A`) — 8 Cards
+### A2: Assembly Velocity (Tier `B`) — 8 Cards
 - **Etherium Sculptor**: Accelerates Turn 2–4 artifact chains and commander deployment
 - **Liberator, Urza's Battlethopter**: Grants flash to all artifact and colorless spells
 - **Sai, Master Thopterist**: Turn 3 engine turning every subsequent rock into a flyer
@@ -135,7 +135,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Supplementation Node**: Stacks permanent +1/+1 counters on combat hits
 - **Urza, Lord High Artificer**: Generates an oversized Construct scaling with total artifact count
 
-### P2: Win Inevitability & Compactness (Tier `A`) — 6 Cards
+### P2: Win Inevitability & Compactness (Tier `B`) — 6 Cards
 - **Cyberdrive Awakener**: Turns wide mana rocks and tokens into immediate 4/4 flying lethal
 - **Akroma's Will**: Zero-response flying, double strike, protection-from-all-colors combat kill
 - **Primary Unimatrix Adjunct**: Halves lethal clock via team-wide double strike
@@ -169,7 +169,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Hugh, First of Many**: Grants replicate {2}{U} to artifact spells
 - **Optimization Annex**: Increases charge counters placed on artifacts by 1
 
-### P3: Exposure & Predictability (Tier `B`) — 3 Cards
+### P3: Exposure & Predictability (Tier `C`) — 3 Cards
 - **Liberator, Urza's Battlethopter**: Enables opponent end-step deployment to ambush blockers/sweepers
 - **Command Subadjunct**: Grants vigilance so attackers stay up on defense
 - **Locutus, the One Who Speaks**: Early 2-CMC +1/+1 Borg lord
@@ -183,7 +183,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Deliver from Chaos**: Exile removal converting mana value into Borg tokens
 - **Toxic Deluge**: Efficient scalable creature sweeper
 
-### I2: Proactive Denial & Restriction (Tier `B`) — 4 Cards
+### I2: Proactive Denial & Restriction (Tier `C`) — 4 Cards
 - **Organic Extinction**: Improvise asymmetrical board wipe destroying all nonartifact creatures
 - **Battle of Wolf 359**: Asymmetrical -X/-X wipe sparing artifact creatures
 - **The Flesh Is Weak**: Static -1/-1 suppression shutting down opposing X/1 tokens and mana dorks

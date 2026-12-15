@@ -11,8 +11,9 @@ deck_status: main
 ## Commander Strategy
 **Marchesa, the Black Rose**
 *   **Archetype:** Grixis Aristocrats / "Entry-Insured" Loops
-*   **Bracket:** 3 (Upgraded Casual)
-*   **DTI Threat Index:** **37 / 96** (Bracket 3 | Velocity: **19/48** | Suppression: **13/40** | Gates: All Passed | [DTI Report](dti_report.html))
+*   **Bracket:** 4 (High-Power - 0/6 Game Changers; Combo Rules Triggered)
+*   **Bracket Determination Notes (Dec 14, 2026):** Reclassified from Bracket 3 to **Bracket 4 (High-Power)** under the Dec 14, 2026 Commander Brackets Beta Update and DeckCheck.co's bracket card rules check (triggered by the deck's persist / +1/+1 counter sacrifice loop with **Murderous Redcap** + **Metallic Mimic** / **Thran Vigil** / **Uncivil Unrest** + free sac outlets).
+*   **DTI Threat Index:** **25 / 96** (DeckCheck Threat Index 7.0 Omni-Score & Local DTI | Bracket 4 via combo rules | [DTI Report](dti_report.html))
 *   **Core Goal:** Create an immortal board state by ensuring every creature enters the battlefield with a +1/+1 counter. By prioritizing passive enablers (Graft, Undying, Persist), we remove the "window of vulnerability" and make the deck independent of the Combat phase and Dethrone triggers.
 
 ---

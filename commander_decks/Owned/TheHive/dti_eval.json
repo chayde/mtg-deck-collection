@@ -88,18 +88,18 @@
     }
   ],
   "grades": {
-    "r1": "A",
-    "r2": "S",
-    "a1": "S",
-    "a2": "A",
-    "p1": "A",
-    "p2": "A",
-    "p3": "B",
-    "i1": "B",
-    "i2": "B",
+    "r1": "B",
+    "r2": "B",
+    "a1": "A",
+    "a2": "B",
+    "p1": "B",
+    "p2": "B",
+    "p3": "C",
+    "i1": "C",
+    "i2": "C",
     "s1": "A",
-    "s2": "A",
-    "s3": "A"
+    "s2": "B",
+    "s3": "B"
   },
   "justifications": {
     "r1": "5-color mana base accelerated by Gemhide and Manaweft Slivers alongside green landramp and flawless fetch/shock/triome fixing.",
@@ -117,124 +117,412 @@
   },
   "card_ledger": {
     "r1": [
-      {"card": "Gemhide Sliver", "role": "Universal mana dork for all slivers"},
-      {"card": "Manaweft Sliver", "role": "Universal mana dork for all slivers"},
-      {"card": "Birds of Paradise", "role": "1-mana 5-color ramp dork"},
-      {"card": "Sol Ring", "role": "Positive mana rock (+1 mana)"},
-      {"card": "Arcane Signet", "role": "2-mana 5-color rock"},
-      {"card": "Chromatic Lantern", "role": "Full 5-color mana fixing and ramp"},
-      {"card": "Pillar of Origins", "role": "2-mana tribal mana rock"},
-      {"card": "Farseek", "role": "Fetches Shocklands/Triomes"},
-      {"card": "Nature's Lore", "role": "Untapped Forest/Shockland ramp"},
-      {"card": "Three Visits", "role": "Untapped Forest/Shockland ramp"},
-      {"card": "Cultivate", "role": "Double basic ramp and smoothing"},
-      {"card": "Kodama's Reach", "role": "Double basic ramp and smoothing"},
-      {"card": "Urza's Incubator", "role": "Reduces all sliver casting costs by 2"},
-      {"card": "Herald's Horn", "role": "Reduces sliver casting costs by 1"},
-      {"card": "Command Tower", "role": "Flawless 5-color land"},
-      {"card": "Sliver Hive", "role": "5-color tribal land"},
-      {"card": "Path of Ancestry", "role": "5-color tribal land with scrying"},
-      {"card": "Unclaimed Territory", "role": "5-color tribal fixing land"},
-      {"card": "Exotic Orchard", "role": "Multicolor land"},
-      {"card": "Blood Crypt", "role": "Fetchable Rakdos shockland"},
-      {"card": "Breeding Pool", "role": "Fetchable Simic shockland"},
-      {"card": "Overgrown Tomb", "role": "Fetchable Golgari shockland"},
-      {"card": "Stomping Ground", "role": "Fetchable Gruul shockland"},
-      {"card": "Temple Garden", "role": "Fetchable Selesnya shockland"},
-      {"card": "Jetmir's Garden", "role": "Fetchable Naya triome"},
-      {"card": "Ketria Triome", "role": "Fetchable Temur triome"},
-      {"card": "Spara's Headquarters", "role": "Fetchable Bant triome"},
-      {"card": "Zagoth Triome", "role": "Fetchable Sultai triome"},
-      {"card": "Ziatora's Proving Ground", "role": "Fetchable Jund triome"},
-      {"card": "Arid Mesa", "role": "Fetchland fixing"},
-      {"card": "Bloodstained Mire", "role": "Fetchland fixing"},
-      {"card": "Flooded Strand", "role": "Fetchland fixing"},
-      {"card": "Marsh Flats", "role": "Fetchland fixing"},
-      {"card": "Misty Rainforest", "role": "Fetchland fixing"},
-      {"card": "Polluted Delta", "role": "Fetchland fixing"},
-      {"card": "Scalding Tarn", "role": "Fetchland fixing"},
-      {"card": "Verdant Catacombs", "role": "Fetchland fixing"},
-      {"card": "Windswept Heath", "role": "Fetchland fixing"},
-      {"card": "Wooded Foothills", "role": "Fetchland fixing"}
+      {
+        "card": "Gemhide Sliver",
+        "role": "Universal mana dork for all slivers"
+      },
+      {
+        "card": "Manaweft Sliver",
+        "role": "Universal mana dork for all slivers"
+      },
+      {
+        "card": "Birds of Paradise",
+        "role": "1-mana 5-color ramp dork"
+      },
+      {
+        "card": "Sol Ring",
+        "role": "Positive mana rock (+1 mana)"
+      },
+      {
+        "card": "Arcane Signet",
+        "role": "2-mana 5-color rock"
+      },
+      {
+        "card": "Chromatic Lantern",
+        "role": "Full 5-color mana fixing and ramp"
+      },
+      {
+        "card": "Pillar of Origins",
+        "role": "2-mana tribal mana rock"
+      },
+      {
+        "card": "Farseek",
+        "role": "Fetches Shocklands/Triomes"
+      },
+      {
+        "card": "Nature's Lore",
+        "role": "Untapped Forest/Shockland ramp"
+      },
+      {
+        "card": "Three Visits",
+        "role": "Untapped Forest/Shockland ramp"
+      },
+      {
+        "card": "Cultivate",
+        "role": "Double basic ramp and smoothing"
+      },
+      {
+        "card": "Kodama's Reach",
+        "role": "Double basic ramp and smoothing"
+      },
+      {
+        "card": "Urza's Incubator",
+        "role": "Reduces all sliver casting costs by 2"
+      },
+      {
+        "card": "Herald's Horn",
+        "role": "Reduces sliver casting costs by 1"
+      },
+      {
+        "card": "Command Tower",
+        "role": "Flawless 5-color land"
+      },
+      {
+        "card": "Sliver Hive",
+        "role": "5-color tribal land"
+      },
+      {
+        "card": "Path of Ancestry",
+        "role": "5-color tribal land with scrying"
+      },
+      {
+        "card": "Unclaimed Territory",
+        "role": "5-color tribal fixing land"
+      },
+      {
+        "card": "Exotic Orchard",
+        "role": "Multicolor land"
+      },
+      {
+        "card": "Blood Crypt",
+        "role": "Fetchable Rakdos shockland"
+      },
+      {
+        "card": "Breeding Pool",
+        "role": "Fetchable Simic shockland"
+      },
+      {
+        "card": "Overgrown Tomb",
+        "role": "Fetchable Golgari shockland"
+      },
+      {
+        "card": "Stomping Ground",
+        "role": "Fetchable Gruul shockland"
+      },
+      {
+        "card": "Temple Garden",
+        "role": "Fetchable Selesnya shockland"
+      },
+      {
+        "card": "Jetmir's Garden",
+        "role": "Fetchable Naya triome"
+      },
+      {
+        "card": "Ketria Triome",
+        "role": "Fetchable Temur triome"
+      },
+      {
+        "card": "Spara's Headquarters",
+        "role": "Fetchable Bant triome"
+      },
+      {
+        "card": "Zagoth Triome",
+        "role": "Fetchable Sultai triome"
+      },
+      {
+        "card": "Ziatora's Proving Ground",
+        "role": "Fetchable Jund triome"
+      },
+      {
+        "card": "Arid Mesa",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Bloodstained Mire",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Flooded Strand",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Marsh Flats",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Misty Rainforest",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Polluted Delta",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Scalding Tarn",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Verdant Catacombs",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Windswept Heath",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Wooded Foothills",
+        "role": "Fetchland fixing"
+      }
     ],
     "r2": [
-      {"card": "The First Sliver", "role": "Cascade engine casting free cards on every sliver cast"},
-      {"card": "Synapse Sliver", "role": "Draws a card on every sliver combat connection"},
-      {"card": "Guardian Project", "role": "Draws a card on every nontoken sliver ETB"},
-      {"card": "Vanquisher's Banner", "role": "Draws a card on every sliver cast"},
-      {"card": "Herald's Horn", "role": "Topdeck sliver advantage upkeep trigger"},
-      {"card": "Descendants' Path", "role": "Free topdeck sliver casts on upkeep"},
-      {"card": "Reflections of Littjara", "role": "Copies every sliver spell on cast"}
+      {
+        "card": "The First Sliver",
+        "role": "Cascade engine casting free cards on every sliver cast"
+      },
+      {
+        "card": "Synapse Sliver",
+        "role": "Draws a card on every sliver combat connection"
+      },
+      {
+        "card": "Guardian Project",
+        "role": "Draws a card on every nontoken sliver ETB"
+      },
+      {
+        "card": "Vanquisher's Banner",
+        "role": "Draws a card on every sliver cast"
+      },
+      {
+        "card": "Herald's Horn",
+        "role": "Topdeck sliver advantage upkeep trigger"
+      },
+      {
+        "card": "Descendants' Path",
+        "role": "Free topdeck sliver casts on upkeep"
+      },
+      {
+        "card": "Reflections of Littjara",
+        "role": "Copies every sliver spell on cast"
+      }
     ],
     "a1": [
-      {"card": "Homing Sliver", "role": "Universal slivercycling (tutor any sliver for 3 mana)"},
-      {"card": "Sliver Overlord", "role": "Repeatable 3-mana tutor directly to hand"},
-      {"card": "Eladamri's Call", "role": "Instant-speed creature tutor to hand"},
-      {"card": "The First Sliver", "role": "Cascade library digging into functional pieces"},
-      {"card": "Sinew Sliver", "role": "Redundant +1/+1 lord"},
-      {"card": "Predatory Sliver", "role": "Redundant +1/+1 lord"},
-      {"card": "Muscle Sliver", "role": "Redundant +1/+1 lord"}
+      {
+        "card": "Homing Sliver",
+        "role": "Universal slivercycling (tutor any sliver for 3 mana)"
+      },
+      {
+        "card": "Sliver Overlord",
+        "role": "Repeatable 3-mana tutor directly to hand"
+      },
+      {
+        "card": "Eladamri's Call",
+        "role": "Instant-speed creature tutor to hand"
+      },
+      {
+        "card": "The First Sliver",
+        "role": "Cascade library digging into functional pieces"
+      },
+      {
+        "card": "Sinew Sliver",
+        "role": "Redundant +1/+1 lord"
+      },
+      {
+        "card": "Predatory Sliver",
+        "role": "Redundant +1/+1 lord"
+      },
+      {
+        "card": "Muscle Sliver",
+        "role": "Redundant +1/+1 lord"
+      }
     ],
     "a2": [
-      {"card": "Gemhide Sliver", "role": "Accelerates commander and multi-spell turns"},
-      {"card": "Manaweft Sliver", "role": "Accelerates commander and multi-spell turns"},
-      {"card": "Cloudshredder Sliver", "role": "Grants haste for immediate turn-4/5 attacks"},
-      {"card": "Heart Sliver", "role": "Grants haste to entire swarm"},
-      {"card": "Blur Sliver", "role": "Grants haste to entire swarm"},
-      {"card": "Quick Sliver", "role": "Grants flash to assemble at opponent end step"},
-      {"card": "Rhythm of the Wild", "role": "Riot haste enabler"}
+      {
+        "card": "Gemhide Sliver",
+        "role": "Accelerates commander and multi-spell turns"
+      },
+      {
+        "card": "Manaweft Sliver",
+        "role": "Accelerates commander and multi-spell turns"
+      },
+      {
+        "card": "Cloudshredder Sliver",
+        "role": "Grants haste for immediate turn-4/5 attacks"
+      },
+      {
+        "card": "Heart Sliver",
+        "role": "Grants haste to entire swarm"
+      },
+      {
+        "card": "Blur Sliver",
+        "role": "Grants haste to entire swarm"
+      },
+      {
+        "card": "Quick Sliver",
+        "role": "Grants flash to assemble at opponent end step"
+      },
+      {
+        "card": "Rhythm of the Wild",
+        "role": "Riot haste enabler"
+      }
     ],
     "p1": [
-      {"card": "The First Sliver", "role": "Explosive cascade board flood on turn 5"},
-      {"card": "Cloudshredder Sliver", "role": "Grants flying + haste for immediate lethal combat"},
-      {"card": "Megantic Sliver", "role": "+3/+3 anthem creating game-ending power"},
-      {"card": "Bonescythe Sliver", "role": "Double strike doubling all damage output"},
-      {"card": "Sliver Queen", "role": "Token generation engine scaling into infinite swarm"},
-      {"card": "Brood Sliver", "role": "Doubles swarm count upon combat damage"}
+      {
+        "card": "The First Sliver",
+        "role": "Explosive cascade board flood on turn 5"
+      },
+      {
+        "card": "Cloudshredder Sliver",
+        "role": "Grants flying + haste for immediate lethal combat"
+      },
+      {
+        "card": "Megantic Sliver",
+        "role": "+3/+3 anthem creating game-ending power"
+      },
+      {
+        "card": "Bonescythe Sliver",
+        "role": "Double strike doubling all damage output"
+      },
+      {
+        "card": "Sliver Queen",
+        "role": "Token generation engine scaling into infinite swarm"
+      },
+      {
+        "card": "Brood Sliver",
+        "role": "Doubles swarm count upon combat damage"
+      }
     ],
     "p2": [
-      {"card": "Shifting Sliver", "role": "Blanket unblockability eliminating table within 1 untap cycle"},
-      {"card": "Bonescythe Sliver", "role": "Halves combat math to eliminate opponents instantly"},
-      {"card": "Horned Sliver", "role": "Trample pushes over chump blockers"},
-      {"card": "Lavabelly Sliver", "role": "Direct life-drain triggers on sliver ETBs"}
+      {
+        "card": "Shifting Sliver",
+        "role": "Blanket unblockability eliminating table within 1 untap cycle"
+      },
+      {
+        "card": "Bonescythe Sliver",
+        "role": "Halves combat math to eliminate opponents instantly"
+      },
+      {
+        "card": "Horned Sliver",
+        "role": "Trample pushes over chump blockers"
+      },
+      {
+        "card": "Lavabelly Sliver",
+        "role": "Direct life-drain triggers on sliver ETBs"
+      }
     ],
     "p3": [
-      {"card": "The First Sliver", "role": "Creature-based board presence with telegraphed combat"},
-      {"card": "Sinew Sliver", "role": "Visible stat-boosting lord"}
+      {
+        "card": "The First Sliver",
+        "role": "Creature-based board presence with telegraphed combat"
+      },
+      {
+        "card": "Sinew Sliver",
+        "role": "Visible stat-boosting lord"
+      }
     ],
     "i1": [
-      {"card": "Necrotic Sliver", "role": "Repeatable Vindicate destroying any target permanent"},
-      {"card": "Harmonic Sliver", "role": "Repeatable Naturalize destroying artifact/enchantment on ETB"},
-      {"card": "Swords to Plowshares", "role": "1-mana instant spot exile"},
-      {"card": "Path to Exile", "role": "1-mana instant spot exile"},
-      {"card": "Beast Within", "role": "Universal instant permanent removal"},
-      {"card": "Blasphemous Act", "role": "1-mana emergency board reset"}
+      {
+        "card": "Necrotic Sliver",
+        "role": "Repeatable Vindicate destroying any target permanent"
+      },
+      {
+        "card": "Harmonic Sliver",
+        "role": "Repeatable Naturalize destroying artifact/enchantment on ETB"
+      },
+      {
+        "card": "Swords to Plowshares",
+        "role": "1-mana instant spot exile"
+      },
+      {
+        "card": "Path to Exile",
+        "role": "1-mana instant spot exile"
+      },
+      {
+        "card": "Beast Within",
+        "role": "Universal instant permanent removal"
+      },
+      {
+        "card": "Blasphemous Act",
+        "role": "1-mana emergency board reset"
+      }
     ],
     "i2": [
-      {"card": "Harmonic Sliver", "role": "Denies opponents mana rocks and key engines systematically"},
-      {"card": "Diffusion Sliver", "role": "Ward-like tax of 2 mana on all opposing targeting"},
-      {"card": "Necrotic Sliver", "role": "Denial pressure on opposing key utility lands/engines"}
+      {
+        "card": "Harmonic Sliver",
+        "role": "Denies opponents mana rocks and key engines systematically"
+      },
+      {
+        "card": "Diffusion Sliver",
+        "role": "Ward-like tax of 2 mana on all opposing targeting"
+      },
+      {
+        "card": "Necrotic Sliver",
+        "role": "Denial pressure on opposing key utility lands/engines"
+      }
     ],
     "s1": [
-      {"card": "Crystalline Sliver", "role": "Grants blanket shroud to all slivers"},
-      {"card": "Sliver Hivelord", "role": "Grants indestructible to all slivers"},
-      {"card": "Steely Resolve", "role": "Grants blanket shroud naming Slivers"},
-      {"card": "Heroic Intervention", "role": "Instant hexproof + indestructible against wipes"},
-      {"card": "Root Sliver", "role": "Sliver spells cannot be countered"},
-      {"card": "Rhythm of the Wild", "role": "Creature spells cannot be countered"},
-      {"card": "Hibernation Sliver", "role": "Bounces slivers to hand for 2 life to dodge wipes"},
-      {"card": "Ward Sliver", "role": "Protection from chosen color to blank removal and blocks"}
+      {
+        "card": "Crystalline Sliver",
+        "role": "Grants blanket shroud to all slivers"
+      },
+      {
+        "card": "Sliver Hivelord",
+        "role": "Grants indestructible to all slivers"
+      },
+      {
+        "card": "Steely Resolve",
+        "role": "Grants blanket shroud naming Slivers"
+      },
+      {
+        "card": "Heroic Intervention",
+        "role": "Instant hexproof + indestructible against wipes"
+      },
+      {
+        "card": "Root Sliver",
+        "role": "Sliver spells cannot be countered"
+      },
+      {
+        "card": "Rhythm of the Wild",
+        "role": "Creature spells cannot be countered"
+      },
+      {
+        "card": "Hibernation Sliver",
+        "role": "Bounces slivers to hand for 2 life to dodge wipes"
+      },
+      {
+        "card": "Ward Sliver",
+        "role": "Protection from chosen color to blank removal and blocks"
+      }
     ],
     "s2": [
-      {"card": "Patriarch's Bidding", "role": "Mass reanimates all slivers from graveyard to battlefield"},
-      {"card": "Sliver Gravemother", "role": "Encore ability reanimates token army from graveyard"},
-      {"card": "Dregscape Sliver", "role": "Unearth ability brings back fallen slivers for 2 mana"}
+      {
+        "card": "Patriarch's Bidding",
+        "role": "Mass reanimates all slivers from graveyard to battlefield"
+      },
+      {
+        "card": "Sliver Gravemother",
+        "role": "Encore ability reanimates token army from graveyard"
+      },
+      {
+        "card": "Dregscape Sliver",
+        "role": "Unearth ability brings back fallen slivers for 2 mana"
+      }
     ],
     "s3": [
-      {"card": "Sliver Overlord", "role": "Alternative commander and tutor engine"},
-      {"card": "Sliver Hivelord", "role": "Alternative defensive commander"},
-      {"card": "Sliver Gravemother", "role": "Alternative graveyard commander"},
-      {"card": "Sliver Queen", "role": "Alternative combo/swarm centerpiece"}
+      {
+        "card": "Sliver Overlord",
+        "role": "Alternative commander and tutor engine"
+      },
+      {
+        "card": "Sliver Hivelord",
+        "role": "Alternative defensive commander"
+      },
+      {
+        "card": "Sliver Gravemother",
+        "role": "Alternative graveyard commander"
+      },
+      {
+        "card": "Sliver Queen",
+        "role": "Alternative combo/swarm centerpiece"
+      }
     ]
   }
 }

@@ -13,8 +13,8 @@ deck_status: main
 ## Commander Strategy
 **The Great Goblin**
 *   **Archetype:** Rakdos ({B}{R}) Goblins / Counter Burn & Aristocrats Impulse Velocity
-*   **Bracket:** 3 (Upgraded Casual — 0 Game Changers)
-*   **DTI Threat Index:** **41 / 96** (Bracket 3 | Velocity: **19/48** | Suppression: **13/40** | Gates: All Passed | [DTI Report](dti_report.html))
+*   **Bracket:** 2 (Battlecruiser - high 2 | 0 Game Changers | Note: packs 3-card **Putrid Goblin** + **First Day of Class** + free sac outlet combo)
+*   **DTI Threat Index:** **30 / 96** (DeckCheck Threat Index 7.0 Omni-Score & Local DTI | Bracket 2 - high 2 | Velocity: **13/48** | Suppression: **11/40** | Gates: All Passed | [DTI Report](dti_report.html))
 *   **Core Goal:** Exploit The Great Goblin's dual engine: whenever you put one or more counters on a Goblin, Orc, or Army you control, deal 2 damage to target opponent; and whenever another Goblin, Orc, or Army you control dies, exile the top card of your library to play until the end of your next turn. Combine free sacrifice outlets, counter placement (+1/+1, -1/-1, quest counters), and recursive loops to burn out the table while maintaining relentless card velocity.
 
 ### Three Interlocking Engines & Win Conditions

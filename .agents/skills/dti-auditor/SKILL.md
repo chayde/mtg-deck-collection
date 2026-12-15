@@ -115,13 +115,17 @@ Run the evaluator script from the repository root:
 python scripts/dti_evaluator.py "<deck_dir>"
 ```
 
-### Step 6: Review the 4 Hard Gatekeepers & WotC Floor
+### Step 6: Review the Hard Gatekeepers & WotC Statutory Floor
 Check the output report to ensure no gatekeeper was unintentionally tripped:
-1. **Velocity Gate ($\text{Velocity} = R1 + A2 + P1 + P2 + S1 \ge 28$):** Mandates **Bracket 4** regardless of total score.
-2. **Early Finish Gate (Zero-Untap Override / Table Elimination by Turn 5):** Triggered when $P1 = S$, or $P1/A2 \in \{S, A\}$ with $P2 = S$ (zero untap steps) $\rightarrow$ Mandates **Bracket 4**. Decks with onset on Turn 5 that afford 1+ untap cycles ($P2 \in \{A, B\}$) eliminate the table on Turn 6+ and remain in Bracket 3.
-3. **Suppression Gate ($I2 = S$):** Deploys hard asymmetric locks / stax (*Winter Orb*, *Static Orb*, *Stasis*) $\rightarrow$ Mandates **Bracket 4**. Note: High-attrition decks ($I2: A$, such as *Maha* + sweepers) remain in Bracket 3 if overall score is $\le 51/96$.
-4. **cEDH Gate (Peak Vector $\ge 40$, $P1 \in \{S, A\}$, $P2 = S$):** Mandates **Bracket 5**.
-5. **WotC Floor:** Game Changers count (0 for B1–2, $\le 3$ for B3, unlimited for B4–5). *Remember: DTI only pushes UP, never down.*
+1. **Velocity Gate ($\text{Velocity} = R1 + A2 + P1 + P2 + S1 \ge 28$):** Mandates **Bracket 4 (High-Power)** regardless of total score.
+2. **Early Finish Gate (Zero-Untap Override / Table Elimination by Turn 5):** Triggered when $P1 = S$, or $P1/A2 \in \{S, A\}$ with $P2 = S$ (zero untap steps) -> Mandates **Bracket 4 (High-Power)**.
+3. **Suppression Gate ($I2 = S$):** Deploys hard asymmetric locks / stax (*Winter Orb*, *Static Orb*, *Stasis*) -> Mandates **Bracket 4 (High-Power)** (or **Bracket 5 (Unlimited)** if classified as Mass Land Denial). Note: High-attrition decks ($I2: A$) remain in Bracket 3 if overall score is `<= 41/96`.
+4. **Unlimited / cEDH Gate (Peak Vector $\ge 40$, $P1 \in \{S, A\}$, $P2 = S$):** Mandates **Bracket 5 (Unlimited)**.
+5. **WotC Statutory Floor (Dec 14, 2026):**
+   - **B1-2:** 0 Game Changers, no 2-card combos, no intent for multiple extra turns, no MLD.
+   - **B3 (Clash):** Up to 3 Game Changers, **0 Permanent Fast Mana GCs**, **no 2-card combos**, no intent for multiple extra turns, no MLD.
+   - **B4 (High-Power):** Up to 6 Game Changers (max 3 Permanent Fast Mana GCs), combos & extra turns allowed, no MLD.
+   - **B5 (Unlimited):** No restrictions (7+ GCs, 4+ Fast Mana GCs, or MLD). *Remember: DTI only pushes UP, never down.*
 
 ### Step 7: Deliver the Results
 Provide the user with:

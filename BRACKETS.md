@@ -1,5 +1,6 @@
+# Brackets
 
-# Brackets 
+> **Official Baseline:** Updated to reflect the **Commander Brackets Beta Update (December 14, 2026)**.
 
 ----
 
@@ -10,150 +11,142 @@
 
 #### The Difference
 
-*How’s this different from Bracket 2 – Core?*
-“Moving to Core introduces mechanical staples and more reliable interaction, shifting away from pure flavor toward functional gameplay.”
+*How is this different from Bracket 2 - Battlecruiser?*
+"Moving to Battlecruiser introduces mechanical staples and more reliable interaction, shifting away from pure flavor toward functional gameplay."
 
 #### Philosophy & Intent
-Decks built to show off something unusual — a specific story, creature type, or wacky mechanic. Winning is secondary to the experience.
+Decks built to show off something unusual - a specific story, creature type, or wacky mechanic. Winning is secondary to the experience. Flexible format rules (such as non-legal commanders or playtest/silver-bordered cards) can be agreed upon by the table.
 
 #### Game Pace
 Expected Game Length: **10+ Turns**
-Every player at the table must complete at least **9** full turns before any player can win. The earliest possible win could occur on the 10th turn. This ensures slow, thematic gameplay where winning is secondary to the experience. Note: this does not account for rare perfect opening hands and/or draws that may allow a deck to explode past its usual potential.
+Around **9** full turns of setup before losing. The earliest expected win occurs around Turn 10. This ensures slow, thematic gameplay where winning is secondary to the experience.
 
 #### Defining the Restrictions
 
-- **NO Game Changers** - Game Changers are a curated list of high-impact cards maintained by the Commander Format Panel that dramatically warp casual games. Brackets 1 and 2 prohibit all Game Changers.
-
-- **NO Mass Land Denial** - Cards or strategies that regularly destroy, exile, bounce, keep tapped, or change what mana is produced by four or more lands per player without replacing them. This includes classic MLD like Armageddon and Ruination, as well as stax effects like Winter Orb and Blood Moon. Single-target land removal (e.g., Strip Mine) is not MLD unless the effect can be looped.
-
-- **No Extra Turns** - Extra-turn spells and abilities are not allowed at this bracket. Even a single extra turn can be too disruptive for purely thematic play.
-
-- **No 2-Card Combos** - An intentional combination of exactly two cards that creates an infinite loop, locks out the game, or instantly wins. Examples include Thassa’s Oracle + Demonic Consultation. Brackets 1 and 2 prohibit these entirely.
+- **NO Game Changers** - Game Changers are a curated list of 59 high-impact cards maintained by the Commander Format Panel. Brackets 1 and 2 prohibit all Game Changers.
+- **NO Mass Land Denial** - Cards or strategies that regularly destroy, exile, bounce, keep tapped, or change what mana is produced by four or more lands per player without replacing them (e.g., Armageddon, Ruination, Winter Orb, Blood Moon). Single-target land removal (e.g., Strip Mine) is not MLD unless looped.
+- **NO Intent to Take Multiple Extra Turns** - Do not build to take more than one additional turn (heuristic: at most 1 extra-turn card, and avoid them in decks with heavy spell recursion).
+- **NO 2-Card Combos** - No intentional combinations of two cards that create an infinite loop, lock out the game, or win on the spot.
 
 #### Power Feel
-Lands are basics-heavy or thematically chosen over efficient duals. Ramp is slow or creature-based. Card draw is sparse and often tied to the deck’s theme. Synergies exist but are incidental — the deck is built around a story or creature type, not around winning. A Bracket 1 deck should feel like it could have been built by someone who only owns cards related to their theme.
+Lands are basics-heavy or thematically chosen over efficient duals. Ramp is slow or creature-based. Card draw is sparse and tied to the deck's theme. Synergies are incidental - the deck is built around a story or theme, not around winning.
 
 ----
 
-### Bracket 2 - Core
+### Bracket 2 - Battlecruiser
 
 - Casual Mindset
 - Creativity & Entertainment
 
 #### The Difference
 
-*How’s this different from Bracket 1 – Exhibition?*
-“Core decks differ from Exhibition by prioritizing mechanical cohesion and reliable card choices over purely thematic elements.”
+*How is this different from Bracket 1 - Exhibition?*
+"Battlecruiser decks differ from Exhibition by prioritizing mechanical cohesion, a focused game plan, and reliable card choices over purely thematic elements."
 
-*How’s this different from Bracket 3 – Upgraded?*
-“Upgraded decks introduce access to Game Changers (up to 3) and allow late-game 2-card combos, shifting toward proactive threats and efficient finishers.”
+*How is this different from Bracket 3 - Clash?*
+"Clash decks introduce access to Game Changers (up to 3, excluding Permanent Fast Mana), higher consistency, and tighter interaction."
 
 #### Philosophy & Intent
-The baseline casual Commander experience. Decks are mechanically coherent and interactive without ending the game abruptly.
+Traditional "battlecruiser" Commander Magic. Decks have a focused game plan and are mechanically coherent and interactive, with low early-game pressure and wins that are incremental and set up over several turns. (Decoupled from preconstructed-deck-only baselines.)
 
 #### Game Pace
 Expected Game Length: **9+ Turns**
-Every player at the table must complete at least 8 full turns before any player can win. The earliest possible win could occur on the 9th turn. Decks are mechanically coherent but not built to close games quickly. Note: this does not account for rare perfect opening hands and/or draws that may allow a deck to explode past its usual potential.
+Around **8** full turns of setup before losing. The earliest expected win occurs around Turn 9. Decks are mechanically coherent but not built to close games abruptly.
 
 #### Defining the Restrictions
 
-- **NO Game Changers** - Game Changers are a curated list of high-impact cards maintained by the Commander Format Panel that dramatically warp casual games. Brackets 1 and 2 prohibit all Game Changers.
-
-- **NO Mass Land Denial** - Cards or strategies that regularly destroy, exile, bounce, keep tapped, or change what mana is produced by four or more lands per player without replacing them. This includes classic MLD like Armageddon and Ruination, as well as stax effects like Winter Orb and Blood Moon. Single-target land removal (e.g., Strip Mine) is not MLD unless the effect can be looped.
-
-- **No Chaining Extra Turns** - Extra-turn cards are allowed in low quantities, but they must not be chained in succession or looped. A single extra turn is fine; building a deck to recur or copy extra turn spells for multiple consecutive turns is not.
-
-- **No 2-Card Combos** - An intentional combination of exactly two cards that creates an infinite loop, locks out the game, or instantly wins. Examples include Thassa’s Oracle + Demonic Consultation. Brackets 1 and 2 prohibit these entirely.
+- **NO Game Changers** - Brackets 1 and 2 prohibit all Game Changers.
+- **NO Mass Land Denial** - Prohibited.
+- **NO Intent to Take Multiple Extra Turns** - "Do you intend to take more than one additional turn?" Including a single extra-turn spell is fine if you do not intend to recur or copy it; at most 1 extra-turn card is the standard heuristic.
+- **NO 2-Card Combos** - Prohibited. (Accidental combos discovered via opponents' cards are not violations, though etiquette is not to win with them.)
 
 #### Power Feel
-This is where most "kitchen table" Commander decks live. Lands work but aren’t optimized (a few duals, mostly basics or tap-lands). Ramp is present but leans on Signets, Talismans, and basic land fetchers — not explosive rocks. Card draw exists but isn’t relentless. Synergies are real and functional but not maximally tight. **Passing the Bracket 2 restriction checklist is not enough to classify a deck as Bracket 2.** A deck with a fully optimized mana base, 10 efficient ramp pieces, 12 draw engines, and tightly tuned synergies is a Bracket 3 deck even if it contains zero Game Changers — it simply plays above the bracket’s expected power level at the table.
+Focused casual decks with functional mana bases, standard ramp, and real synergies, but without relentless optimization or explosive early pressure. **Passing the Bracket 2 restriction checklist is not enough to classify a deck as Bracket 2.** A deck with a hyper-optimized mana base, 10 efficient ramp pieces, 12 draw engines, and tightly tuned synergies plays like Bracket 3 (Clash) even with zero Game Changers.
 
 ----
 
-### Bracket 3 - Upgraded
+### Bracket 3 - Clash
 
 - Casual Mindset
-- Synergy & Quality
+- Synergy, Disruption & Consistency
 
 #### The Difference
 
-*How’s this different from Bracket 2 – Core?*
-“The leap from Core to Upgraded introduces access to Game Changers and late-game 2-card combos. Decks become less ‘fair’ and more explosive.”
+*How is this different from Bracket 2 - Battlecruiser?*
+"The leap from Battlecruiser to Clash introduces access to up to 3 non-fast-mana Game Changers, stronger disruption, and more consistent engines."
 
-*How’s this different from Bracket 4 – Optimized?*
-“Optimized decks remove all bracket restrictions. Mass Land Denial, early combos, and unlimited Game Changers are all on the table.”
+*How is this different from Bracket 4 - High-Power?*
+"High-Power decks allow up to 6 Game Changers (including up to 3 Permanent Fast Mana), 2-card combos, and intentional multiple extra turns."
 
 #### Philosophy & Intent
-Souped-up decks with careful card selection and efficient staples. Players expect strong plays, meaningful interaction, and access to a limited number of Game Changers.
+Tuned, synergistic decks with careful card selection, meaningful interaction, and strong staples, without crossing into fast-mana snowballing or 2-card instant-win combos.
 
 #### Game Pace
 Expected Game Length: **7+ Turns**
-Every player at the table must complete at least 6 full turns before any player can win. The earliest possible win could occur on the 7th turn. Decks can be efficient, but combos and decisive plays should not resolve before this threshold. Note: this does not account for rare perfect opening hands and/or draws that may allow a deck to explode past its usual potential.
+Around **7** full turns of setup before losing.
 
 #### Defining the Restrictions
 
-- **0-3 Game Changers** - Bracket 3 allows a maximum of three cards from the Game Changers list. This provides access to powerful staples like Demonic Tutor or Cyclonic Rift while keeping the overall density of game-warping effects in check.
-
-- **NO Mass Land Denial** - Cards or strategies that regularly destroy, exile, bounce, keep tapped, or change what mana is produced by four or more lands per player without replacing them. This includes classic MLD like Armageddon and Ruination, as well as stax effects like Winter Orb and Blood Moon. Single-target land removal (e.g., Strip Mine) is not MLD unless the effect can be looped.
-
-- **No Chaining Extra Turns** - Extra-turn cards are allowed in low quantities, but they must not be chained in succession or looped. A single extra turn is fine; building a deck to recur or copy extra turn spells for multiple consecutive turns is not.
-
-- **No 2-Card Combos** - An intentional combination of exactly two cards that creates an infinite loop, locks out the game, or instantly wins. Examples include Thassa’s Oracle + Demonic Consultation. Brackets 1 and 2 prohibit these entirely.
+- **0-3 Game Changers** - Maximum of 3 cards from the Game Changers list.
+- **NO Permanent Fast Mana Game Changers** - All 12 cards in the Permanent Fast Mana category (Ancient Tomb, Chrome Mox, Gaea's Cradle, Gemstone Caverns, Grim Monolith, Lion's Eye Diamond, Mana Vault, Mishra's Workshop, Mox Amber, Mox Diamond, Mox Opal, Serra's Sanctum) are **banned** in Bracket 3. *(Sol Ring remains legal as 1 per deck across all brackets.)*
+- **NO 2-Card Combos** - All intentional 2-card infinite or instant-win combos are prohibited in Bracket 3 (the old "not before turn 6" exception has been removed; 2-card combos require Bracket 4+).
+- **NO Intent to Take Multiple Extra Turns** - Do not intend to take more than one additional turn (heuristic: at most 1 extra-turn card, no recursion loops).
+- **NO Mass Land Denial** - Prohibited.
 
 #### Power Feel
-Decks are consciously optimized: efficient mana base (shocks, fetches, or budget equivalents), consistent ramp, reliable card advantage, and synergies that actually form an engine. Players have made deliberate choices to maximize each card slot. This is where most "I tuned my deck" Commander decks actually land, even when the builder was aiming for Bracket 2. The presence of 0–3 Game Changers is a signal, but so is overall construction quality — a deck built with the intent to reliably execute its gameplan by turn 6–7 belongs here regardless of its Game Changer count.
+Decks are consciously optimized: efficient mana base (shocks, fetches, or strong duals), consistent ramp, reliable card advantage, and cohesive engines. Expect strong interaction and up to 3 non-fast-mana Game Changers.
 
 ----
 
-### Bracket 4 - Optimized
+### Bracket 4 - High-Power
 
-- Competetive Mindset
-- Lethal & Consistent
+- Competitive / High-Power Mindset
+- Explosive, Tuned & Combo-Capable
 
 #### The Difference
 
-*How’s this different from Bracket 3 – Upgraded?*
-“Optimized decks remove all bracket restrictions. Mass Land Denial, unlimited Game Changers, and early 2-card combos are all allowed.”
+*How is this different from Bracket 3 - Clash?*
+"High-Power unlocks up to 6 Game Changers (including up to 3 Permanent Fast Mana), 2-card combos, and multiple extra turns."
 
-*How’s this different from Bracket 5 – cEDH?*
-“cEDH adds a competitive, metagame-focused mindset. Decks are tuned to interact with specific tier-0 strategies using zero-cost interaction and hyper-efficient loops.”
+*How is this different from Bracket 5 - Unlimited?*
+"Unlimited removes all restrictions, including Mass Land Denial, the 6-card Game Changer cap, and the 3-card Permanent Fast Mana cap."
 
 #### Philosophy & Intent
-The highest-power Commander decks most players will encounter. No bracket restrictions apply — any legal card and strategy is fair game.
+Explosive, well-tuned high-power decks (including former "Bracket 3.5" lists) that want to cast powerful spells, run 2-card combos, and use limited fast mana without stepping into full unrestricted cEDH.
 
 #### Game Pace
-Expected Game Length: **5+ Turns** 
-Every player at the table must complete at least 4 full turns before any player can win. The earliest possible win could occur on the 5th turn. Beyond this threshold, any legal strategy is fair game. Note: this does not account for rare perfect opening hands and/or draws that may allow a deck to explode past its usual potential.
+Expected Game Length: **5+ Turns**
+Around **5** full turns of setup before losing.
 
 #### Defining the Restrictions
 
-- **No Deck Restrictions** - No bracket-specific restrictions on card selection. Any card legal in the Commander format is allowed, and efficiency is the primary deckbuilding metric.
+- **Up to 6 Game Changers (Max 3 Permanent Fast Mana)** - Maximum of 6 total Game Changers, of which at most 3 may come from the **Permanent Fast Mana** category.
+- **2-Card Combos Allowed** - Early or late 2-card combos are allowed.
+- **Extra Turns Allowed** - Multiple extra turns and chaining/recursion are allowed.
+- **NO Mass Land Denial** - Mass Land Denial remains prohibited in Bracket 4.
 
 #### Power Feel
-Decks are built against a known competitive metagame. Card choices are informed by tier lists, known combo lines, and interaction density. Zero-cost interaction (Force of Will, Fierce Guardianship), hyper-efficient loops, and the ability to win or stop a win on any turn are baseline expectations.
-
-#### Power Feel
-Every card is pulling maximum weight. Mana base is near-perfect, ramp is fast (Mana Vault, Ancient Tomb tier), tutors are plentiful, and the deck is built to close games quickly and consistently. No card earns its slot through flavor or fun — everything is there to win.
+Fast, cohesive, and lethal. Mana bases are near-perfect, tutors and free/efficient interaction are common, and decks can threaten 2-card combos or explosive wins around Turn 5 while still respecting the MLD and 6-GC / 3-Fast-Mana guardrails.
 
 ----
 
-### Bracket 5 - cEDH
+### Bracket 5 - Unlimited
 
-- Competetive Mindset
-- Meticulous & Strategic
+- Competitive Mindset
+- Unrestricted / Build to Win
 
 #### The Difference
 
-*How’s this different from Bracket 4 – Optimized?*
-“While Optimized decks are powerful, cEDH decks are built specifically to interact with the metagame — tuned for tier-0 combos, zero-cost interaction, and hyper-efficient resource loops.”
+*How is this different from Bracket 4 - High-Power?*
+"Unlimited removes every restriction: unlimited Game Changers, unlimited Permanent Fast Mana, Mass Land Denial, and turn-1+ win clocks."
 
 #### Philosophy & Intent
-The ceiling of the format. Combines the highest power level with a competitive, metagame-focused mindset. Games could end on any turn.
+The ceiling of the format. Includes cEDH metagame decks as well as any unrestricted high-power deck prioritizing victory over everything.
 
 #### Game Pace
-Expected Game Length: **None** 
-There is no turn restriction. A player can win on any turn, including turn 1. Games are expected to be fast, and every deck should be prepared to interact from the very first turn cycle.
+Expected Game Length: **None**
+No turn expectations. A player can win on any turn, including Turn 1. Every deck should be prepared to interact from the first turn cycle.
 
 #### Defining the Restrictions
 
-- **No Deck Restrictions** - No bracket-specific restrictions on card selection. Any card legal in the Commander format is allowed, and efficiency is the primary deckbuilding metric.
+- **No Deck Restrictions** - No bracket-specific restrictions on card selection. Any card legal in the Commander format is allowed.

@@ -11,8 +11,9 @@ deck_status: main
 ## Commander Strategy
 **Bruce Banner // The Incredible Hulk** ({U} // {2}{R}{R}{G}{G})
 *   **Archetype:** Temur ({U}{R}{G}) Stompy / +1/+1 Counters & Combat Combo
-*   **Bracket:** 3 (Upgraded Casual — 1 Game Changer: *Cyclonic Rift*)
-*   **DTI Threat Index:** **32 / 96** (Bracket 3 | Velocity: **18/48** | Suppression: **14/40** | Clock: Engine T5, Onset T5, 2 Untap Cycles | Gates: All Passed | [DTI Report](dti_report.html))
+*   **Bracket:** 4 (High-Power - 1/6 Game Changers: **Cyclonic Rift**; 2-Card Infinite Combo: **Bruce Banner // The Incredible Hulk** + **Caltrops**)
+*   **Bracket Determination Notes (Dec 14, 2026):** Reclassified from Bracket 3 to **Bracket 4 (High-Power)** under the Dec 14, 2026 Commander Brackets Beta Update. Bracket 3 (Clash) now prohibits all 2-card combos (removing the old "late-game / after Turn 6" exception), and **The Incredible Hulk** + **Caltrops** forms an infinite combat / infinite +1/+1 counter loop whenever he attacks.
+*   **DTI Threat Index:** **22 / 96** (DeckCheck Threat Index 7.0 Omni-Score & Local DTI | Bracket 4 via 2-card combo rule | [DTI Report](dti_report.html))
 *   **Core Goal:** Deploy Banner on Turn 1 as a card-advantage engine, accelerate green-based mana, and pay {2}{R}{R}{G}{G} by Turn 4–5 to transform into *The Incredible Hulk*. Synergize with counter multipliers (Branching Evolution, Hardened Scales) and execute an infinite combat loop with *Caltrops*, or close out games via scaling trample damage (Kalonian Hydra), fight spells, and *Chandra's Ignition*.
 
 ### 🎯 Tactical Overview & Mulligan Guide

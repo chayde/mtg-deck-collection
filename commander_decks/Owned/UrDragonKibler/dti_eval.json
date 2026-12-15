@@ -1,7 +1,7 @@
 {
   "grades": {
-    "r1": "A",
-    "r2": "A",
+    "r1": "B",
+    "r2": "B",
     "a1": "B",
     "a2": "B",
     "p1": "B",
@@ -11,7 +11,7 @@
     "i2": "C",
     "s1": "B",
     "s2": "B",
-    "s3": "A"
+    "s3": "B"
   },
   "justifications": {
     "r1": "Eminence reduces all dragon costs by {1} all game; optimized fetch/shock ramp lands and rocks.",

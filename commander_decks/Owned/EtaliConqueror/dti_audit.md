@@ -1,14 +1,14 @@
 # DTI Power & Threat Evaluation: EtaliConqueror
 
-> **Evaluated Bracket: Bracket 3** | **Threat Score: 40 / 96** | **Velocity: 18 / 48** | **Suppression: 12 / 40**
+> **Evaluated Bracket: Bracket 3** | **Threat Score: 36 / 96** | **Velocity: 23 / 48** | **Suppression: 12 / 40**
 
 ---
 
 ## 1. Executive Summary & Tactical Overview
 
 * **Final Placement:** **Bracket 3**
-* **DTI Threat Index:** `40 / 96` (Score Floor: Bracket 3)
-* **Clock Speed (Velocity Vector):** `18 / 48`
+* **DTI Threat Index:** `36 / 96` (Score Floor: Bracket 3)
+* **Clock Speed (Velocity Vector):** `23 / 48`
 * **Opponent Stifle (Suppression Vector):** `12 / 40`
 * **WotC Statutory Compliance:** 0 / 3 Game Changers (Floor: Bracket 2)
 
@@ -73,18 +73,18 @@ This Gruul deck is an explosive big-mana stompy strategy built around Etali, Pri
 
 | Code | Benchmark | Domain | Tier | Points | Contextual Rationale |
 |---|---|---|:---:|:---:|---|
-| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **5/10** | Dense 1-mana dorks, wild growth enablers, 2-mana land fetchers, and burst ramp (Somberwald Sage, Selvala, Mana Geyser) enabling 7 mana by Turn 4. |
-| **A2** | Assembly Velocity | Access | `A` | **5/10** | Engine comes online consistently on Turn 4 via explosive dork acceleration and cost reducers. |
-| **P1** | Critical Onset & Lethality | Pressure | `A` | **5/10** | Critical onset hits immediately on Turn 4 with Etali's initial cast flooding the board with stolen spells and hasty token copies. |
-| **P2** | Win Inevitability & Compactness | Pressure | `B` | **2/10** | Requires 2 opponent response cycles to conclude games through combat damage or transforming into Etali, Primal Sickness for 11 poison. |
-| **R2** | Card Flow & Replenishment | Resources | `S` | **8/8** | S-tier card flow from Etali casting up to 4 free nonland spells from all players per entry, amplified by Rishkar's Expertise and Return of the Wildspeaker. |
-| **A1** | Selection & Redundancy | Access | `S` | **8/8** | S-tier redundancy with 15+ dedicated ETB clone and flicker spells (Twinflame, Heat Shimmer, Orthion, Panharmonicon, Delina, Conjurer's Closet). |
+| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **6/10** | Dense 1-mana dorks, wild growth enablers, 2-mana land fetchers, and burst ramp (Somberwald Sage, Selvala, Mana Geyser) enabling 7 mana by Turn 4. |
+| **A2** | Assembly Velocity | Access | `A` | **6/10** | Engine comes online consistently on Turn 4 via explosive dork acceleration and cost reducers. |
+| **P1** | Critical Onset & Lethality | Pressure | `A` | **6/10** | Critical onset hits immediately on Turn 4 with Etali's initial cast flooding the board with stolen spells and hasty token copies. |
+| **P2** | Win Inevitability & Compactness | Pressure | `B` | **3/10** | Requires 2 opponent response cycles to conclude games through combat damage or transforming into Etali, Primal Sickness for 11 poison. |
+| **R2** | Card Flow & Replenishment | Resources | `A` | **5/8** | S-tier card flow from Etali casting up to 4 free nonland spells from all players per entry, amplified by Rishkar's Expertise and Return of the Wildspeaker. |
+| **A1** | Selection & Redundancy | Access | `A` | **5/8** | S-tier redundancy with 15+ dedicated ETB clone and flicker spells (Twinflame, Heat Shimmer, Orthion, Panharmonicon, Delina, Conjurer's Closet). |
 | **P3** | Exposure & Predictability | Pressure | `B` | **2/8** | Exiled spells and command zone presence are public knowledge, telegraphing impending big turns. |
-| **I1** | Reactive Disruption | Interaction | `C` | **1/8** | Low disruption suite limited to Beast Within, Chaos Warp, and Blasphemous Act (C tier). |
+| **I1** | Reactive Disruption | Interaction | `F` | **0/8** | Low disruption suite limited to Beast Within, Chaos Warp, and Blasphemous Act (C tier). |
 | **I2** | Proactive Denial & Restriction | Interaction | `F` | **0/8** | Completely devoid of stax, taxing effects, or resource denial (F tier). |
-| **S1** | Plan Shielding & Protection | Resilience | `C` | **1/8** | Fragile plan shielding: vulnerable to Rule of Law effects, Drannith Magistrate, and counterspells on the initial 7-mana cast (C tier). |
-| **S2** | Engine Recovery | Resilience | `A` | **2/4** | High recovery through Temur Sabertooth bouncing, Eternal Witness recursion, and Hellkite Courser bypassing commander tax. |
-| **S3** | Independence & Backup Plans | Resilience | `B` | **1/4** | Moderately reliant on Etali to generate card advantage, though clone targets and big stompy threats offer backup pressure (B tier). |
+| **S1** | Plan Shielding & Protection | Resilience | `B` | **2/8** | Fragile plan shielding: vulnerable to Rule of Law effects, Drannith Magistrate, and counterspells on the initial 7-mana cast (C tier). |
+| **S2** | Engine Recovery | Resilience | `B` | **1/4** | High recovery through Temur Sabertooth bouncing, Eternal Witness recursion, and Hellkite Courser bypassing commander tax. |
+| **S3** | Independence & Backup Plans | Resilience | `C` | **0/4** | Moderately reliant on Etali to generate card advantage, though clone targets and big stompy threats offer backup pressure (B tier). |
 
 ---
 
@@ -161,7 +161,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Orthion, Hero of Lavabrink**: Mass token overrun requiring combat step
 - **Rogue's Passage**: Makes Etali unblockable for guaranteed poison finish
 
-### R2: Card Flow & Replenishment (Tier `S`) — 8 Cards
+### R2: Card Flow & Replenishment (Tier `A`) — 8 Cards
 - **Etali, Primal Conqueror**: Exiles and casts up to 4 free nonland spells from all players on ETB
 - **Etali, Primal Storm**: Exiles and casts free spells from all players on attack
 - **Rishkar's Expertise**: Draws 7 cards off Etali's power and casts free 5-CMC spell
@@ -171,7 +171,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Disciple of Freyalise**: MDFC creature sacrificing a creature to draw cards
 - **Chandra, Flameshaper**: Impulse card exile or sweeper
 
-### A1: Selection & Redundancy (Tier `S`) — 15 Cards
+### A1: Selection & Redundancy (Tier `A`) — 15 Cards
 - **Twinflame**: Sorcery creating hasty token copies of Etali
 - **Heat Shimmer**: Sorcery creating hasty token copy of Etali
 - **Electroduplicate**: Sorcery creating token copies
@@ -192,25 +192,25 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Etali, Primal Conqueror**: Visible commander and exiled cards are public knowledge
 - **Panharmonicon**: Board-visible artifact telegraphing trigger explosions
 
-### I1: Reactive Disruption (Tier `C`) — 3 Cards
+### I1: Reactive Disruption (Tier `F`) — 3 Cards
 - **Beast Within**: Instant permanent destruction
 - **Chaos Warp**: Instant permanent tuck removal
 - **Blasphemous Act**: 1-mana creature damage sweeper
 
-### S1: Plan Shielding & Protection (Tier `C`) — 5 Cards
+### S1: Plan Shielding & Protection (Tier `B`) — 5 Cards
 - **Swiftfoot Boots**: Grants hexproof and haste
 - **Tamiyo's Safekeeping**: Instant hexproof and indestructible protection
 - **Rhythm of the Wild**: Prevents creature spells from being countered
 - **Temur Sabertooth**: Bounces Etali to hand to dodge removal
 - **Voyager Staff**: Exiles Etali until end step to dodge board wipes
 
-### S2: Engine Recovery (Tier `A`) — 4 Cards
+### S2: Engine Recovery (Tier `B`) — 4 Cards
 - **Eternal Witness**: Returns any card from graveyard to hand
 - **Reclaim**: Puts card from graveyard on top of library
 - **Temur Sabertooth**: Bounces Etali to hand to replay and re-trigger
 - **Hellkite Courser**: Cheats Etali from command zone ignoring commander tax
 
-### S3: Independence & Backup Plans (Tier `B`) — 3 Cards
+### S3: Independence & Backup Plans (Tier `C`) — 3 Cards
 - **Etali, Primal Storm**: Autonomous free spell exile engine on attack
 - **Savage Ventmaw**: Autonomous mana and air threat
 - **Delina, Wild Mage**: Autonomous token generation with other creatures

@@ -57,13 +57,13 @@ except ImportError:
 
 # --- DTI SCORING RULES & SPECIFICATION ---
 BENCHMARK_META = {
-    # Terminal Clock (Max 10 pts: S=10, A=5, B=2, C=1, F=0)
+    # Terminal Clock (Max 10 pts: S=10, A=6, B=3, C=1, F=0)
     "r1": {"domain": "Resources", "name": "Mana Velocity & Sufficiency", "group": "clock", "max": 10},
     "a2": {"domain": "Access", "name": "Assembly Velocity", "group": "clock", "max": 10},
     "p1": {"domain": "Pressure", "name": "Critical Onset & Lethality", "group": "clock", "max": 10},
     "p2": {"domain": "Pressure", "name": "Win Inevitability & Compactness", "group": "clock", "max": 10},
 
-    # Execution Modifiers (Max 8 pts: S=8, A=4, B=2, C=1, F=0)
+    # Execution Modifiers (Max 8 pts: S=8, A=5, B=2, C=1, F=0)
     "r2": {"domain": "Resources", "name": "Card Flow & Replenishment", "group": "modifier", "max": 8},
     "a1": {"domain": "Access", "name": "Selection & Redundancy", "group": "modifier", "max": 8},
     "p3": {"domain": "Pressure", "name": "Exposure & Predictability", "group": "modifier", "max": 8},
@@ -77,34 +77,52 @@ BENCHMARK_META = {
 }
 
 TIER_POINTS = {
-    "clock":    {"S": 10, "A": 5, "B": 2, "C": 1, "F": 0},
-    "modifier": {"S": 8,  "A": 4, "B": 2, "C": 1, "F": 0},
+    "clock":    {"S": 10, "A": 6, "B": 3, "C": 1, "F": 0},
+    "modifier": {"S": 8,  "A": 5, "B": 2, "C": 1, "F": 0},
     "buffer":   {"S": 4,  "A": 2, "B": 1, "C": 0, "F": 0},
 }
 
-# Calibrated DTI Score Bands (Post 2 Calibration)
+# Calibrated DTI Score Bands (Threat Index 7.0 - Updated Dec 14, 2026)
 BRACKET_THRESHOLDS = [
-    (68, 5, "Bracket 5 (cEDH)"),
-    (52, 4, "Bracket 4 (Optimized)"),
-    (32, 3, "Bracket 3 (Upgraded Casual)"),
-    (16, 2, "Bracket 2 (Core / Precon)"),
+    (68, 5, "Bracket 5 (Unlimited)"),
+    (42, 4, "Bracket 4 (High-Power)"),
+    (32, 3, "Bracket 3 (Clash)"),
+    (16, 2, "Bracket 2 (Battlecruiser)"),
     (0,  1, "Bracket 1 (Exhibition)"),
 ]
 
-# Known Game Changers from COMMANDER_DECKBUILDING_RULES.md
-KNOWN_GAME_CHANGERS = {
-    "drannith magistrate", "consecrated sphinx", "thassa's oracle", "braids, cabal minion",
-    "opposition agent", "orcish bowmasters", "tergrid, god of fright", "seedborn muse",
-    "grand arbiter augustin iv", "notion thief", "humility", "smothering tithe",
-    "rhystic study", "necropotence", "underworld breach", "survival of the fittest",
-    "aura shards", "serra's sanctum", "gaea's cradle", "ancient tomb", "field of the dead",
-    "glacial chasm", "mishra's workshop", "the tabernacle at pendrell vale",
-    "enlightened tutor", "teferi's protection", "cyclonic rift", "force of will",
-    "fierce guardianship", "gifts ungiven", "intuition", "mystical tutor",
-    "ad nauseam", "vampiric tutor", "crop rotation", "worldly tutor",
-    "narset, parter of veils", "bolas's citadel", "chrome mox", "grim monolith",
-    "lion's eye diamond", "mana vault", "the one ring"
+# Authoritative Game Changers by Category (59 cards - Dec 14, 2026 Beta Update)
+GAME_CHANGER_CATEGORIES = {
+    "Disruption": {
+        "aura shards", "braids, cabal minion", "cyclonic rift", "drannith magistrate",
+        "farewell", "fierce guardianship", "force of will", "glacial chasm",
+        "grand arbiter augustin iv", "humility", "narset, parter of veils",
+        "notion thief", "opposition agent", "orcish bowmasters", "teferi's protection",
+        "tergrid, god of fright", "the tabernacle at pendrell vale",
+    },
+    "Tutors": {
+        "crop rotation", "demonic consultation", "demonic tutor", "enlightened tutor",
+        "entomb", "gamble", "gifts ungiven", "imperial seal", "intuition",
+        "mystical tutor", "natural order", "survival of the fittest", "tainted pact",
+        "vampiric tutor", "worldly tutor",
+    },
+    "Resource Advantage": {
+        "bolas's citadel", "field of the dead", "griselbrand", "jeska's will",
+        "mana drain", "necropotence", "rhystic study", "seedborn muse",
+        "smothering tithe", "sylvan primordial", "the one ring",
+    },
+    "Permanent Fast Mana": {
+        "ancient tomb", "chrome mox", "gaea's cradle", "gemstone caverns",
+        "grim monolith", "lion's eye diamond", "mana vault", "mishra's workshop",
+        "mox amber", "mox diamond", "mox opal", "serra's sanctum",
+    },
+    "Combo Pieces": {
+        "ad nauseam", "displacer kitten", "thassa's oracle", "underworld breach",
+    },
 }
+
+PERMANENT_FAST_MANA_GCS = GAME_CHANGER_CATEGORIES["Permanent Fast Mana"]
+KNOWN_GAME_CHANGERS = set().union(*GAME_CHANGER_CATEGORIES.values())
 
 # Known Mass Land Denial (MLD) cards banned in Brackets 1-3 under WotC rules
 KNOWN_MLD_CARDS = {
@@ -179,6 +197,27 @@ def count_game_changers(card_names: List[str]) -> Tuple[int, List[str]]:
     return len(detected), detected
 
 
+def count_fast_mana_game_changers(card_names: List[str]) -> Tuple[int, List[str]]:
+    """Counts Permanent Fast Mana Game Changers (banned in B1-B3, max 3 in B4)."""
+    detected = []
+    for c in card_names:
+        norm = c.lower().strip()
+        if norm in PERMANENT_FAST_MANA_GCS:
+            detected.append(c)
+    return len(detected), detected
+
+
+def get_gc_limit_label(bracket: int) -> str:
+    """Returns the Game Changer cap display string for a bracket."""
+    if bracket <= 2:
+        return "0"
+    if bracket == 3:
+        return "3"
+    if bracket == 4:
+        return "6"
+    return "Unlimited"
+
+
 def parse_goldfish_telemetry(deck_dir: Path) -> Optional[Dict[str, Any]]:
     """Extracts recent Goldfish simulation metrics from GOLDFISH_LOG.md if present."""
     log_file = deck_dir / "GOLDFISH_LOG.md"
@@ -234,9 +273,11 @@ class DTIEvaluation:
                  archetype: Optional[str] = None,
                  threat_onset: Optional[str] = None,
                  engine_ready: Optional[str] = None,
-                 response_cycles: Optional[int] = None):
+                 response_cycles: Optional[int] = None,
+                 two_card_combos: Optional[List[str]] = None):
         self.deck_name = deck_name
         self.thematic_restriction = thematic_restriction
+        self.two_card_combos = two_card_combos or []
         self.justifications = justifications or {}
         self.card_ledger = card_ledger or {}
         self.overview = overview
@@ -344,21 +385,27 @@ class DTIEvaluation:
         self.wotc_floor = 1
         self.game_changers_count = 0
         self.game_changers_list = []
+        self.fast_mana_gcs_count = 0
+        self.fast_mana_gcs_list = []
         self.mld_list = []
         self.final_bracket = self.dti_bracket
 
     def apply_wotc_rules(self, card_names: List[str]):
-        """Cross-references Game Changers, MLD, and sets statutory floor."""
+        """Cross-references Game Changers, Permanent Fast Mana, MLD, and sets statutory floor."""
         count, gc_list = count_game_changers(card_names)
         self.game_changers_count = count
         self.game_changers_list = gc_list
 
+        fm_count, fm_list = count_fast_mana_game_changers(card_names)
+        self.fast_mana_gcs_count = fm_count
+        self.fast_mana_gcs_list = fm_list
+
         mld_matches = [c for c in card_names if c.lower() in KNOWN_MLD_CARDS]
         self.mld_list = mld_matches
 
-        if mld_matches:
-            self.wotc_floor = 4
-        elif count > 3:
+        if mld_matches or count > 6 or fm_count > 3:
+            self.wotc_floor = 5
+        elif count > 3 or fm_count >= 1 or self.two_card_combos:
             self.wotc_floor = 4
         elif count >= 1:
             self.wotc_floor = 3
@@ -457,10 +504,15 @@ def render_ascii_dashboard(eval_obj: DTIEvaluation, telemetry: Optional[Dict[str
     lines.append(f"  Suppression Vec: {eval_obj.suppression_vector:>2} / 40  (Denial & Disruption)")
     lines.append(f"  Score Floor:     Bracket {eval_obj.score_bracket}")
     lines.append(f"  Final Placement: {b_label.upper()}")
+    gc_cap_lbl = get_gc_limit_label(eval_obj.final_bracket)
     if eval_obj.game_changers_count > 0:
-        lines.append(f"  Game Changers:   {eval_obj.game_changers_count} / 3 limit (WotC Floor: B{eval_obj.wotc_floor})")
+        lines.append(f"  Game Changers:   {eval_obj.game_changers_count} / {gc_cap_lbl} limit (WotC Floor: B{eval_obj.wotc_floor})")
+    if getattr(eval_obj, "fast_mana_gcs_count", 0) > 0:
+        lines.append(f"  Fast Mana GCs:   {eval_obj.fast_mana_gcs_count} ({', '.join(eval_obj.fast_mana_gcs_list)}) -> Min B4")
+    if getattr(eval_obj, "two_card_combos", None):
+        lines.append(f"  2-Card Combos:   {'; '.join(eval_obj.two_card_combos)} -> Min B4")
     if getattr(eval_obj, "mld_list", None):
-        lines.append(f"  Mass Land Denial: {', '.join(eval_obj.mld_list)} (WotC Floor: B4)")
+        lines.append(f"  Mass Land Denial: {', '.join(eval_obj.mld_list)} (WotC Floor: B5)")
     lines.append("-" * 76)
 
     # Domain Breakdown
@@ -526,11 +578,16 @@ def render_markdown_audit(eval_obj: DTIEvaluation, telemetry: Optional[Dict[str,
     md.append(f"* **DTI Threat Index:** `{eval_obj.threat_score} / 96` (Score Floor: Bracket {eval_obj.score_bracket})")
     md.append(f"* **Clock Speed (Velocity Vector):** `{eval_obj.velocity_vector} / 48`")
     md.append(f"* **Opponent Stifle (Suppression Vector):** `{eval_obj.suppression_vector} / 40`")
-    md.append(f"* **WotC Statutory Compliance:** {eval_obj.game_changers_count} / 3 Game Changers (Floor: Bracket {eval_obj.wotc_floor})")
+    gc_cap_lbl = get_gc_limit_label(eval_obj.final_bracket)
+    md.append(f"* **WotC Statutory Compliance:** {eval_obj.game_changers_count} / {gc_cap_lbl} Game Changers (Floor: Bracket {eval_obj.wotc_floor})")
     if eval_obj.game_changers_list:
         md.append(f"  * *Game Changers detected:* {', '.join(eval_obj.game_changers_list)}")
+    if getattr(eval_obj, "fast_mana_gcs_count", 0) > 0:
+        md.append(f"  * *Permanent Fast Mana GCs (Min Bracket 4):* {', '.join(eval_obj.fast_mana_gcs_list)}")
+    if getattr(eval_obj, "two_card_combos", None):
+        md.append(f"  * *2-Card Combos (Min Bracket 4):* {'; '.join(eval_obj.two_card_combos)}")
     if getattr(eval_obj, "mld_list", None):
-        md.append(f"  * *Mass Land Denial detected (Floor: Bracket 4):* {', '.join(eval_obj.mld_list)}")
+        md.append(f"  * *Mass Land Denial detected (Floor: Bracket 5):* {', '.join(eval_obj.mld_list)}")
     md.append("")
 
     if eval_obj.overview:
@@ -1107,9 +1164,9 @@ def generate_html_report(eval_obj: DTIEvaluation, output_file: Path, telemetry: 
             </div>
             <div class="metric-card">
                 <div class="metric-title">Game Changers</div>
-                <div class="metric-value">{eval_obj.game_changers_count} <span style="font-size:16px;color:var(--text-sub);">/ 3</span></div>
-                <div class="metric-sub">WotC Statutory Limit Floor: B{eval_obj.wotc_floor}</div>
-                <div class="progress-bar"><div class="progress-fill" style="width: {(eval_obj.game_changers_count / 3.0) * 100}%;"></div></div>
+                <div class="metric-value">{eval_obj.game_changers_count} <span style="font-size:16px;color:var(--text-sub);">/ {get_gc_limit_label(eval_obj.final_bracket)}</span></div>
+                <div class="metric-sub">Fast Mana: {getattr(eval_obj, 'fast_mana_gcs_count', 0)} | WotC Floor: B{eval_obj.wotc_floor}</div>
+                <div class="progress-bar"><div class="progress-fill" style="width: {min(100.0, (eval_obj.game_changers_count / 6.0) * 100)}%;"></div></div>
             </div>
         </div>
 
@@ -1260,7 +1317,8 @@ def main():
         archetype=eval_data.get("archetype"),
         threat_onset=eval_data.get("threat_onset"),
         engine_ready=eval_data.get("engine_ready"),
-        response_cycles=eval_data.get("response_cycles")
+        response_cycles=eval_data.get("response_cycles"),
+        two_card_combos=eval_data.get("two_card_combos")
     )
 
     # Apply WotC rules & Game Changers
@@ -1280,6 +1338,8 @@ def main():
             "final_bracket": eval_obj.final_bracket,
             "wotc_floor": eval_obj.wotc_floor,
             "game_changers": eval_obj.game_changers_list,
+            "fast_mana_game_changers": getattr(eval_obj, "fast_mana_gcs_list", []),
+            "two_card_combos": getattr(eval_obj, "two_card_combos", []),
             "grades": eval_obj.grades,
             "scores": eval_obj.scores,
             "gates_triggered": eval_obj.gates_triggered

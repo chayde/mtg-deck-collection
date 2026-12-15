@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Multi-Color Commander Research Report — Scryfall &amp; EDHREC</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #181c26;
+    --border: #2a3142;
+    --text: #e6e9ef;
+    --muted: #9aa3b2;
+    --accent: #60a5fa;
+    --gold: #f59e0b;
+    --green: #34d399;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .container { max-width: 1400px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 1.9rem; }
+  .subtitle { color: var(--muted); margin-bottom: 24px; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+  }
+  .stat-val { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+  .stat-lbl { font-size: 0.85rem; color: var(--muted); }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+    background: var(--card); border: 1px solid var(--border); padding: 14px; border-radius: 10px;
+  }
+  .filter-btn {
+    background: #232838; color: var(--text); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+  }
+  .filter-btn.active { background: var(--accent); color: #09111e; font-weight: 600; border-color: var(--accent); }
+  input[type="text"] {
+    background: #10131b; color: var(--text); border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: 8px; min-width: 240px; margin-left: auto;
+  }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { background: #141822; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  tr:hover { background: #1e2330; }
+  .rank-col { font-weight: 700; color: var(--gold); width: 55px; }
+  .decks-col { font-size: 1.05rem; color: var(--green); }
+  .card-cell { display: flex; gap: 12px; align-items: center; }
+  .thumb { width: 54px; height: 75px; object-fit: cover; border-radius: 5px; transition: transform 0.18s ease; cursor: zoom-in; }
+  .thumb:hover { transform: scale(3.2); z-index: 99; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+  .card-name { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 1rem; }
+  .card-name:hover { text-decoration: underline; }
+  .card-sub { font-size: 0.8rem; color: var(--muted); }
+  .oracle-preview { font-size: 0.78rem; color: #b7c0cf; max-width: 420px; margin-top: 3px; }
+  .ci-badge { background: #262c3d; padding: 3px 8px; border-radius: 6px; font-weight: 600; font-size: 0.82rem; }
+  .tag { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin: 2px 3px 2px 0; }
+  .tag-card-advantage { background: rgba(96, 165, 250, 0.18); color: #93c5fd; }
+  .tag-tap-for-mana { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+  .tag-indestructible, .tag-grants-indestructible { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+  .theme { display: inline-block; background: #232838; color: #cbd5e1; padding: 2px 7px; border-radius: 5px; font-size: 0.74rem; margin: 2px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Multi-Color Commander Research Report</h1>
+  <div class="subtitle">Scryfall &amp; EDHREC Analysis &middot; Minimum 2 Colors &middot; Criteria: Tap for Mana, Card Advantage/Draw, or Indestructible</div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-val">716+</div><div class="stat-lbl">Total Scryfall Qualifying Commanders</div></div>
+    <div class="stat-card"><div class="stat-val">97</div><div class="stat-lbl">Top Candidates Audited on EDHREC</div></div>
+    <div class="stat-card"><div class="stat-val">23</div><div class="stat-lbl">Tap-for-Mana Commanders Audited</div></div>
+    <div class="stat-card"><div class="stat-val">17</div><div class="stat-lbl">Indestructible Commanders Audited</div></div>
+  </div>
+
+  <div class="controls">
+    <button class="filter-btn active" onclick="filterRows('all', this)">All (97)</button>
+    <button class="filter-btn" onclick="filterRows('top20', this)">Top 20</button>
+    <button class="filter-btn" onclick="filterRows('card-advantage', this)">Card Advantage</button>
+    <button class="filter-btn" onclick="filterRows('tap-for-mana', this)">Tap for Mana</button>
+    <button class="filter-btn" onclick="filterRows('indestructible', this)">Indestructible</button>
+    <input type="text" id="searchBox" placeholder="Search commander or color (e.g. WUB, Atraxa)..." oninput="applySearch()" />
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Commander</th>
+        <th>Color ID</th>
+        <th>CMC</th>
+        <th>Qualifying Traits</th>
+        <th>EDHREC Decks</th>
+        <th>Scryfall Global Rank</th>
+        <th>Top EDHREC Themes</th>
+      </tr>
+    </thead>
+    <tbody id="cmdBody">
+      
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BUW" data-name="y'shtola, night's blessed" data-rank="1">
+      <td class="rank-col">#1</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/c/7/c7f2c2d5-e052-49e8-b5de-712858c2ea78.jpg?1783906373" alt="Y'shtola, Night's Blessed" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/fic/7/yshtola-nights-blessed?utm_source=api" target="_blank" class="card-name">Y'shtola, Night's Blessed</a>
+            <div class="card-sub">{1}{W}{U}{B} &middot; Legendary Creature — Cat Warlock</div>
+            <div class="oracle-preview" title="Vigilance | At the beginning of each end step, if a player lost 4 or more life this turn, you draw a card. | Whenever you cast a noncreature spell with mana value 3 or greater, Y'shtola deals 2 damage to each opponent and you gain 2 life.">Vigilance | At the beginning of each end step, if a player lost 4 or more life this turn, you draw a card. | Whenever you cast a noncreature...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BUW</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>60,352</strong></td>
+      <td>#2,454</td>
+      <td><span class="theme">control</span><span class="theme">spellslinger</span><span class="theme">lifegain</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BGRUW" data-name="the ur-dragon" data-rank="2">
+      <td class="rank-col">#2</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/1/0/10d42b35-844f-4a64-9981-c6118d45e826.jpg?1783915607" alt="The Ur-Dragon" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/cmm/361/the-ur-dragon?utm_source=api" target="_blank" class="card-name">The Ur-Dragon</a>
+            <div class="card-sub">{4}{W}{U}{B}{R}{G} &middot; Legendary Creature — Dragon Avatar</div>
+            <div class="oracle-preview" title="Eminence — As long as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast. | Flying | Whenever one or more Dragons you control attack, draw that many cards, then you may put a permanent card from your hand onto the battlefield.">Eminence — As long as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast. | Flyi...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGRUW</span></td>
+      <td>9</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>51,874</strong></td>
+      <td>#2,715</td>
+      <td><span class="theme">dragons</span><span class="theme">flying</span><span class="theme">aggro</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BGU" data-name="teval, the balanced scale" data-rank="3">
+      <td class="rank-col">#3</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/b/5/b5d1955a-9ff0-4f8b-9af8-341371957299.jpg?1783907184" alt="Teval, the Balanced Scale" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/tdc/8/teval-the-balanced-scale?utm_source=api" target="_blank" class="card-name">Teval, the Balanced Scale</a>
+            <div class="card-sub">{1}{B}{G}{U} &middot; Legendary Creature — Spirit Dragon</div>
+            <div class="oracle-preview" title="Flying | Whenever Teval attacks, mill three cards. Then you may return a land card from your graveyard to the battlefield tapped. | Whenever one or more cards leave your graveyard, create a 2/2 black Zombie Druid creature token.">Flying | Whenever Teval attacks, mill three cards. Then you may return a land card from your graveyard to the battlefield tapped. | Whenever...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>41,835</strong></td>
+      <td>#2,579</td>
+      <td><span class="theme">reanimator</span><span class="theme">lands-matter</span><span class="theme">mill</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BRU" data-name="sauron, the dark lord" data-rank="4">
+      <td class="rank-col">#4</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/0/3/034e0929-b2c7-4b5f-94f2-8eaf4fb1a2a1.jpg?1783916249" alt="Sauron, the Dark Lord" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/ltr/224/sauron-the-dark-lord?utm_source=api" target="_blank" class="card-name">Sauron, the Dark Lord</a>
+            <div class="card-sub">{3}{U}{B}{R} &middot; Legendary Creature — Avatar Horror</div>
+            <div class="oracle-preview" title="Ward—Sacrifice a legendary artifact or legendary creature. | Whenever an opponent casts a spell, amass Orcs 1. | Whenever an Army you control deals combat damage to a player, the Ring tempts you. | Whenever the Ring tempts you, you may discard your hand. If you do, draw four cards.">Ward—Sacrifice a legendary artifact or legendary creature. | Whenever an opponent casts a spell, amass Orcs 1. | Whenever an Army you contro...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BRU</span></td>
+      <td>6</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>41,782</strong></td>
+      <td>#3,191</td>
+      <td><span class="theme">reanimator</span><span class="theme">amass</span><span class="theme">plus-1-plus-1-counters</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GRW" data-name="pantlaza, sun-favored" data-rank="5">
+      <td class="rank-col">#5</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/2/5/2524645e-b066-4351-885b-10faa8d819d7.jpg?1783913937" alt="Pantlaza, Sun-Favored" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/lcc/4/pantlaza-sun-favored?utm_source=api" target="_blank" class="card-name">Pantlaza, Sun-Favored</a>
+            <div class="card-sub">{2}{R}{G}{W} &middot; Legendary Creature — Dinosaur</div>
+            <div class="oracle-preview" title="Whenever Pantlaza or another Dinosaur you control enters, you may discover X, where X is that creature's toughness. Do this only once each turn. (Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)">Whenever Pantlaza or another Dinosaur you control enters, you may discover X, where X is that creature's toughness. Do this only once each t...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GRW</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>38,315</strong></td>
+      <td>#2,479</td>
+      <td><span class="theme">dinosaurs</span><span class="theme">discover</span><span class="theme">ramp</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GUW" data-name="ms. bumbleflower" data-rank="6">
+      <td class="rank-col">#6</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/4/2/42bbedc1-6b83-46b4-8b3b-a4e05ce77d87.jpg?1783910739" alt="Ms. Bumbleflower" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/blc/3/ms-bumbleflower?utm_source=api" target="_blank" class="card-name">Ms. Bumbleflower</a>
+            <div class="card-sub">{1}{G}{W}{U} &middot; Legendary Creature — Rabbit Citizen</div>
+            <div class="oracle-preview" title="Vigilance | Whenever you cast a spell, target opponent draws a card. Put a +1/+1 counter on target creature. It gains flying until end of turn. If this is the second time this ability has resolved this turn, you draw two cards.">Vigilance | Whenever you cast a spell, target opponent draws a card. Put a +1/+1 counter on target creature. It gains flying until end of tu...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GUW</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>38,186</strong></td>
+      <td>#3,204</td>
+      <td><span class="theme">plus-1-plus-1-counters</span><span class="theme">group-hug</span><span class="theme">card-draw</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BRU" data-name="kefka, court mage // kefka, ruler of ruin" data-rank="7">
+      <td class="rank-col">#7</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/8/f/8fcf3fbb-1ddd-437e-81c1-f5a3133f5ee8.jpg?1783906572" alt="Kefka, Court Mage // Kefka, Ruler of Ruin" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/fin/231/kefka-court-mage-kefka-ruler-of-ruin?utm_source=api" target="_blank" class="card-name">Kefka, Court Mage // Kefka, Ruler of Ruin</a>
+            <div class="card-sub">{2}{U}{B}{R} &middot; Legendary Creature — Human Wizard // Legendary Creature — Avatar Wizard</div>
+            <div class="oracle-preview" title="Whenever Kefka enters or attacks, each player discards a card. Then you draw a card for each card type among cards discarded this way. | {8}: Each opponent sacrifices a permanent of their choice. Transform Kefka. Activate only as a sorcery. // Flying | Whenever an opponent loses life during your turn, you draw that many cards.">Whenever Kefka enters or attacks, each player discards a card. Then you draw a card for each card type among cards discarded this way. | {8}...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BRU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>33,702</strong></td>
+      <td>#2,805</td>
+      <td><span class="theme">discard</span><span class="theme">combo</span><span class="theme">control</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BRU" data-name="nekusar, the mindrazer" data-rank="8">
+      <td class="rank-col">#8</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/4/a/4afdc65d-3c97-47af-83fa-df340389802e.jpg?1783915612" alt="Nekusar, the Mindrazer" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/cmm/349/nekusar-the-mindrazer?utm_source=api" target="_blank" class="card-name">Nekusar, the Mindrazer</a>
+            <div class="card-sub">{2}{U}{B}{R} &middot; Legendary Creature — Zombie Wizard</div>
+            <div class="oracle-preview" title="At the beginning of each player's draw step, that player draws an additional card. | Whenever an opponent draws a card, Nekusar deals 1 damage to that player.">At the beginning of each player's draw step, that player draws an additional card. | Whenever an opponent draws a card, Nekusar deals 1 dama...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BRU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>33,005</strong></td>
+      <td>#3,824</td>
+      <td><span class="theme">wheels</span><span class="theme">group-slug</span><span class="theme">burn</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BGRUW" data-name="kenrith, the returned king" data-rank="9">
+      <td class="rank-col">#9</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/0/e/0e259db1-14db-4314-998c-6a076a28d8cb.jpg?1783916113" alt="Kenrith, the Returned King" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/plst/ELD-303/kenrith-the-returned-king?utm_source=api" target="_blank" class="card-name">Kenrith, the Returned King</a>
+            <div class="card-sub">{4}{W} &middot; Legendary Creature — Human Noble</div>
+            <div class="oracle-preview" title="{R}: All creatures gain trample and haste until end of turn. | {1}{G}: Put a +1/+1 counter on target creature. | {2}{W}: Target player gains 5 life. | {3}{U}: Target player draws a card. | {4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control.">{R}: All creatures gain trample and haste until end of turn. | {1}{G}: Put a +1/+1 counter on target creature. | {2}{W}: Target player gains...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGRUW</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>32,567</strong></td>
+      <td>#3,112</td>
+      <td><span class="theme">group-hug</span><span class="theme">combo</span><span class="theme">reanimator</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BU" data-name="yuriko, the tiger's shadow" data-rank="10">
+      <td class="rank-col">#10</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/f/e/fe9be3e0-076c-4703-9750-2a6b0a178bc9.jpg?1791803568" alt="Yuriko, the Tiger's Shadow" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/cmm/364/yuriko-the-tigers-shadow?utm_source=api" target="_blank" class="card-name">Yuriko, the Tiger's Shadow</a>
+            <div class="card-sub">{1}{U}{B} &middot; Legendary Creature — Human Ninja</div>
+            <div class="oracle-preview" title="Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.) | Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.">Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or th...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BU</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>31,761</strong></td>
+      <td>#2,581</td>
+      <td><span class="theme">ninjutsu</span><span class="theme">ninjas</span><span class="theme">aggro</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BR" data-name="valgavoth, harrower of souls" data-rank="11">
+      <td class="rank-col">#11</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/8/d/8d7c1f6c-af45-4449-8cf8-e13830b3df8a.jpg?1783909662" alt="Valgavoth, Harrower of Souls" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dsc/6/valgavoth-harrower-of-souls?utm_source=api" target="_blank" class="card-name">Valgavoth, Harrower of Souls</a>
+            <div class="card-sub">{2}{B}{R} &middot; Legendary Creature — Elder Demon</div>
+            <div class="oracle-preview" title="Flying | Ward—Pay 2 life. | Whenever an opponent loses life for the first time during each of their turns, put a +1/+1 counter on Valgavoth and draw a card.">Flying | Ward—Pay 2 life. | Whenever an opponent loses life for the first time during each of their turns, put a +1/+1 counter on Valgavoth ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BR</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>29,201</strong></td>
+      <td>#2,364</td>
+      <td><span class="theme">group-slug</span><span class="theme">burn</span><span class="theme">plus-1-plus-1-counters</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="BGRUW" data-name="esika, god of the tree // the prismatic bridge" data-rank="12">
+      <td class="rank-col">#12</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/f/6/f6cd7465-9dd0-473c-ac5e-dd9e2f22f5f6.jpg?1783928221" alt="Esika, God of the Tree // The Prismatic Bridge" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/khm/168/esika-god-of-the-tree-the-prismatic-bridge?utm_source=api" target="_blank" class="card-name">Esika, God of the Tree // The Prismatic Bridge</a>
+            <div class="card-sub">{1}{G}{G} &middot; Legendary Creature — God // Legendary Enchantment</div>
+            <div class="oracle-preview" title="Vigilance | {T}: Add one mana of any color. | Other legendary creatures you control have vigilance and &quot;{T}: Add one mana of any color.&quot; // At the beginning of your upkeep, reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.">Vigilance | {T}: Add one mana of any color. | Other legendary creatures you control have vigilance and &quot;{T}: Add one mana of any color....</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGRUW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>26,929</strong></td>
+      <td>#2,506</td>
+      <td><span class="theme">planeswalkers</span><span class="theme">legends</span><span class="theme">gods</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GR" data-name="bello, bard of the brambles" data-rank="13">
+      <td class="rank-col">#13</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/3/1/31e4b7a1-b377-49d2-a92e-4bcb0db35f16.jpg?1783910738" alt="Bello, Bard of the Brambles" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/blc/1/bello-bard-of-the-brambles?utm_source=api" target="_blank" class="card-name">Bello, Bard of the Brambles</a>
+            <div class="card-sub">{1}{R}{G} &middot; Legendary Creature — Raccoon Bard</div>
+            <div class="oracle-preview" title="During your turn, each non-Equipment artifact and non-Aura enchantment you control with mana value 4 or greater is a 4/4 Elemental creature in addition to its other types and has indestructible, haste, and &quot;Whenever this creature deals combat damage to a player, draw a card.&quot;">During your turn, each non-Equipment artifact and non-Aura enchantment you control with mana value 4 or greater is a 4/4 Elemental creature ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GR</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>26,854</strong></td>
+      <td>#3,771</td>
+      <td><span class="theme">enchantress</span><span class="theme">artifacts</span><span class="theme">unnatural</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BGU" data-name="muldrotha, the gravetide" data-rank="14">
+      <td class="rank-col">#14</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/7/0/705b4d97-2f50-47f7-9053-d748f4337553.jpg?1783904538" alt="Muldrotha, the Gravetide" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/ecc/128/muldrotha-the-gravetide?utm_source=api" target="_blank" class="card-name">Muldrotha, the Gravetide</a>
+            <div class="card-sub">{3}{B}{G}{U} &middot; Legendary Creature — Elemental Avatar</div>
+            <div class="oracle-preview" title="During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)">During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multipl...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGU</span></td>
+      <td>6</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>25,716</strong></td>
+      <td>#1,099</td>
+      <td><span class="theme">reanimator</span><span class="theme">graveyard</span><span class="theme">mill</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BG" data-name="meren of clan nel toth" data-rank="15">
+      <td class="rank-col">#15</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/5/0/508b1442-bf2c-4ad6-9bcf-bd894e081ab6.jpg?1783907026" alt="Meren of Clan Nel Toth" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/tdc/297/meren-of-clan-nel-toth?utm_source=api" target="_blank" class="card-name">Meren of Clan Nel Toth</a>
+            <div class="card-sub">{2}{B}{G} &middot; Legendary Creature — Human Shaman</div>
+            <div class="oracle-preview" title="Whenever another creature you control dies, you get an experience counter. | At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.">Whenever another creature you control dies, you get an experience counter. | At the beginning of your end step, choose target creature card ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BG</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>22,830</strong></td>
+      <td>#1,504</td>
+      <td><span class="theme">reanimator</span><span class="theme">aristocrats</span><span class="theme">graveyard</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BGR" data-name="korvold, fae-cursed king" data-rank="16">
+      <td class="rank-col">#16</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/0/607c1793-8e5a-4ebf-87c6-7f9c99bbd29a.jpg?1783906027" alt="Korvold, Fae-Cursed King" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/eoc/120/korvold-fae-cursed-king?utm_source=api" target="_blank" class="card-name">Korvold, Fae-Cursed King</a>
+            <div class="card-sub">{2}{B}{R}{G} &middot; Legendary Creature — Dragon Noble</div>
+            <div class="oracle-preview" title="Flying | Whenever Korvold enters or attacks, sacrifice another permanent. | Whenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card.">Flying | Whenever Korvold enters or attacks, sacrifice another permanent. | Whenever you sacrifice a permanent, put a +1/+1 counter on Korvo...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGR</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>21,944</strong></td>
+      <td>#1,817</td>
+      <td><span class="theme">sacrifice</span><span class="theme">aristocrats</span><span class="theme">treasure</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GRW" data-name="gishath, sun's avatar" data-rank="17">
+      <td class="rank-col">#17</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/b/c/bc4a65de-23b5-48f0-b8b7-94608eaced3e.jpg?1783913733" alt="Gishath, Sun's Avatar" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/lci/229/gishath-suns-avatar?utm_source=api" target="_blank" class="card-name">Gishath, Sun's Avatar</a>
+            <div class="card-sub">{5}{R}{G}{W} &middot; Legendary Creature — Dinosaur Avatar</div>
+            <div class="oracle-preview" title="Vigilance, trample, haste | Whenever Gishath deals combat damage to a player, reveal that many cards from the top of your library. Put any number of Dinosaur creature cards from among them onto the battlefield and the rest on the bottom of your library in a random order.">Vigilance, trample, haste | Whenever Gishath deals combat damage to a player, reveal that many cards from the top of your library. Put any n...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GRW</span></td>
+      <td>8</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>21,541</strong></td>
+      <td>#2,458</td>
+      <td><span class="theme">dinosaurs</span><span class="theme">ramp</span><span class="theme">aggro</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="UW" data-name="shorikai, genesis engine" data-rank="18">
+      <td class="rank-col">#18</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/9/6/969ac7dd-f3aa-4888-9ff0-d16a31b5e7a9.jpg?1783923999" alt="Shorikai, Genesis Engine" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/nec/4/shorikai-genesis-engine?utm_source=api" target="_blank" class="card-name">Shorikai, Genesis Engine</a>
+            <div class="card-sub">{2}{W}{U} &middot; Legendary Artifact — Vehicle</div>
+            <div class="oracle-preview" title="{1}, {T}: Draw two cards, then discard a card. Create a 1/1 colorless Pilot creature token with &quot;This token crews Vehicles as though its power were 2 greater.&quot; | Crew 8 (Tap any number of creatures you control with total power 8 or more: This Vehicle becomes an artifact creature until end of turn.)">{1}, {T}: Draw two cards, then discard a card. Create a 1/1 colorless Pilot creature token with &quot;This token crews Vehicles as though it...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">UW</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>21,255</strong></td>
+      <td>#2,305</td>
+      <td><span class="theme">vehicles</span><span class="theme">artifacts</span><span class="theme">control</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="GUW" data-name="helga, skittish seer" data-rank="19">
+      <td class="rank-col">#19</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/4/0/40339715-22d0-4f99-822b-a00d9824f27a.jpg?1783910795" alt="Helga, Skittish Seer" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/blb/217/helga-skittish-seer?utm_source=api" target="_blank" class="card-name">Helga, Skittish Seer</a>
+            <div class="card-sub">{G}{W}{U} &middot; Legendary Creature — Frog Druid</div>
+            <div class="oracle-preview" title="Whenever you cast a creature spell with mana value 4 or greater, you draw a card, gain 1 life, and put a +1/+1 counter on Helga. | {T}: Add X mana of any one color, where X is Helga's power. Spend this mana only to cast creature spells with mana value 4 or greater or creature spells with {X} in their mana costs.">Whenever you cast a creature spell with mana value 4 or greater, you draw a card, gain 1 life, and put a +1/+1 counter on Helga. | {T}: Add ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GUW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>20,971</strong></td>
+      <td>#4,413</td>
+      <td><span class="theme">plus-1-plus-1-counters</span><span class="theme">ramp</span><span class="theme">keruga-companion</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage indestructible" data-ci="BGU" data-name="kotis, the fangkeeper" data-rank="20">
+      <td class="rank-col">#20</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/d/3/d3736f17-f80b-4b2c-b919-2c963bc14682.jpg?1783907308" alt="Kotis, the Fangkeeper" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/tdm/202/kotis-the-fangkeeper?utm_source=api" target="_blank" class="card-name">Kotis, the Fangkeeper</a>
+            <div class="card-sub">{1}{B}{G}{U} &middot; Legendary Creature — Zombie Warrior</div>
+            <div class="oracle-preview" title="Indestructible | Whenever Kotis deals combat damage to a player, exile the top X cards of their library, where X is the amount of damage dealt. You may cast any number of spells with mana value X or less from among them without paying their mana costs.">Indestructible | Whenever Kotis deals combat damage to a player, exile the top X cards of their library, where X is the amount of damage dea...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>20,954</strong></td>
+      <td>#5,261</td>
+      <td><span class="theme">voltron</span><span class="theme">theft</span><span class="theme">equipment</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="BGU" data-name="zaxara, the exemplary" data-rank="21">
+      <td class="rank-col">#21</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/d/6dc390da-75f8-490a-a724-c12d21cfe578.jpg?1783921401" alt="Zaxara, the Exemplary" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dmc/176/zaxara-the-exemplary?utm_source=api" target="_blank" class="card-name">Zaxara, the Exemplary</a>
+            <div class="card-sub">{1}{B}{G}{U} &middot; Legendary Creature — Nightmare Hydra</div>
+            <div class="oracle-preview" title="Deathtouch | {T}: Add two mana of any one color. | Whenever you cast a spell with {X} in its mana cost, create a 0/0 green Hydra creature token, then put X +1/+1 counters on it.">Deathtouch | {T}: Add two mana of any one color. | Whenever you cast a spell with {X} in its mana cost, create a 0/0 green Hydra creature to...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>20,511</strong></td>
+      <td>#5,905</td>
+      <td><span class="theme">x-spells</span><span class="theme">plus-1-plus-1-counters</span><span class="theme">hydras</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BGRUW" data-name="the first sliver" data-rank="22">
+      <td class="rank-col">#22</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/0/6/06d4fbe1-8a2f-4958-bb85-1a1e5f1e8d87.jpg?1783933086" alt="The First Sliver" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mh1/200/the-first-sliver?utm_source=api" target="_blank" class="card-name">The First Sliver</a>
+            <div class="card-sub">{W}{U}{B}{R}{G} &middot; Legendary Creature — Sliver</div>
+            <div class="oracle-preview" title="Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.) | Sliver spells you cast have cascade.">Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGRUW</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>20,299</strong></td>
+      <td>#4,293</td>
+      <td><span class="theme">slivers</span><span class="theme">cascade</span><span class="theme">aggro</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BGR" data-name="henzie "toolbox" torre" data-rank="23">
+      <td class="rank-col">#23</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/e/e/ee228dcc-3170-4c24-80bc-28bcee07cb43.jpg?1783923381" alt="Henzie "Toolbox" Torre" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/ncc/2/henzie-toolbox-torre?utm_source=api" target="_blank" class="card-name">Henzie "Toolbox" Torre</a>
+            <div class="card-sub">{B}{R}{G} &middot; Legendary Creature — Devil Rogue</div>
+            <div class="oracle-preview" title="Each creature spell you cast with mana value 4 or greater has blitz. The blitz cost is equal to its mana cost. (You may choose to cast that spell for its blitz cost. If you do, it gains haste and &quot;When this creature dies, draw a card.&quot; Sacrifice it at the beginning of the next end step.) | Blitz costs you pay cost {1} less for each time you've cast your commander from the command zone this game.">Each creature spell you cast with mana value 4 or greater has blitz. The blitz cost is equal to its mana cost. (You may choose to cast that ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGR</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>19,005</strong></td>
+      <td>#7,138</td>
+      <td><span class="theme">reanimator</span><span class="theme">aggro</span><span class="theme">umori-companion</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BGUW" data-name="atraxa, grand unifier" data-rank="24">
+      <td class="rank-col">#24</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/4/a/4a1f905f-1d55-4d02-9d24-e58070793d3f.jpg?1783918003" alt="Atraxa, Grand Unifier" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/one/196/atraxa-grand-unifier?utm_source=api" target="_blank" class="card-name">Atraxa, Grand Unifier</a>
+            <div class="card-sub">{3}{G}{W}{U}{B} &middot; Legendary Creature — Phyrexian Angel</div>
+            <div class="oracle-preview" title="Flying, vigilance, deathtouch, lifelink | When Atraxa enters, reveal the top ten cards of your library. For each card type, you may put a card of that type from among the revealed cards into your hand. Put the rest on the bottom of your library in a random order. (Artifact, battle, creature, enchantment, instant, land, planeswalker, and sorcery are card types.)">Flying, vigilance, deathtouch, lifelink | When Atraxa enters, reveal the top ten cards of your library. For each card type, you may put a ca...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGUW</span></td>
+      <td>7</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>17,777</strong></td>
+      <td>#3,583</td>
+      <td><span class="theme">blink</span><span class="theme">combo</span><span class="theme">midrange</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BUW" data-name="zur the enchanter" data-rank="25">
+      <td class="rank-col">#25</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/5/6/561cfc04-65ea-49a4-8638-b4631a7cf828.jpg?1783918424" alt="Zur the Enchanter" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dmr/206/zur-the-enchanter?utm_source=api" target="_blank" class="card-name">Zur the Enchanter</a>
+            <div class="card-sub">{1}{W}{U}{B} &middot; Legendary Creature — Human Wizard</div>
+            <div class="oracle-preview" title="Flying | Whenever Zur attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle.">Flying | Whenever Zur attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, t...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BUW</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>17,718</strong></td>
+      <td>#2,832</td>
+      <td><span class="theme">enchantress</span><span class="theme">control</span><span class="theme">stax</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="GR" data-name="etali, primal conqueror // etali, primal sickness" data-rank="26">
+      <td class="rank-col">#26</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/9/5/95c14c4d-6c16-4826-8d93-d89ad04aee09.jpg?1783916997" alt="Etali, Primal Conqueror // Etali, Primal Sickness" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mom/137/etali-primal-conqueror-etali-primal-sickness?utm_source=api" target="_blank" class="card-name">Etali, Primal Conqueror // Etali, Primal Sickness</a>
+            <div class="card-sub">{5}{R}{R} &middot; Legendary Creature — Elder Dinosaur // Legendary Creature — Phyrexian Elder Dinosaur</div>
+            <div class="oracle-preview" title="Trample | When Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs. | {9}{G/P}: Transform Etali. Activate only as a sorcery. // Trample, indestructible | Whenever Etali deals combat damage to a player, they get that many poison counters. (A player with ten or more poison counters loses the game.)">Trample | When Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GR</span></td>
+      <td>7</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>17,704</strong></td>
+      <td>#820</td>
+      <td><span class="theme">clones</span><span class="theme">combo</span><span class="theme">ramp</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GU" data-name="aesi, tyrant of gyre strait" data-rank="27">
+      <td class="rank-col">#27</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/7/673c21f8-02b6-4ac4-b2fc-df065b4ac662.jpg?1783909597" alt="Aesi, Tyrant of Gyre Strait" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dsc/210/aesi-tyrant-of-gyre-strait?utm_source=api" target="_blank" class="card-name">Aesi, Tyrant of Gyre Strait</a>
+            <div class="card-sub">{4}{G}{U} &middot; Legendary Creature — Serpent</div>
+            <div class="oracle-preview" title="You may play an additional land on each of your turns. | Landfall — Whenever a land you control enters, you may draw a card.">You may play an additional land on each of your turns. | Landfall — Whenever a land you control enters, you may draw a card.</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>6</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>17,589</strong></td>
+      <td>#855</td>
+      <td><span class="theme">lands-matter</span><span class="theme">landfall</span><span class="theme">ramp</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="RU" data-name="niv-mizzet, parun" data-rank="28">
+      <td class="rank-col">#28</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/8/6/86c5c337-d25f-4c3e-9762-09ed0c2d36d7.jpg?1783911897" alt="Niv-Mizzet, Parun" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/otc/235/niv-mizzet-parun?utm_source=api" target="_blank" class="card-name">Niv-Mizzet, Parun</a>
+            <div class="card-sub">{U}{U}{U}{R}{R}{R} &middot; Legendary Creature — Dragon Wizard</div>
+            <div class="oracle-preview" title="This spell can't be countered. | Flying | Whenever you draw a card, Niv-Mizzet deals 1 damage to any target. | Whenever a player casts an instant or sorcery spell, you draw a card.">This spell can't be countered. | Flying | Whenever you draw a card, Niv-Mizzet deals 1 damage to any target. | Whenever a player casts an in...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RU</span></td>
+      <td>6</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>15,456</strong></td>
+      <td>#822</td>
+      <td><span class="theme">spellslinger</span><span class="theme">combo</span><span class="theme">burn</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BR" data-name="prosper, tome-bound" data-rank="29">
+      <td class="rank-col">#29</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/d/7/d743336e-d5c7-4053-a23d-92ec7581f74e.jpg?1783926259" alt="Prosper, Tome-Bound" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/afc/2/prosper-tome-bound?utm_source=api" target="_blank" class="card-name">Prosper, Tome-Bound</a>
+            <div class="card-sub">{2}{B}{R} &middot; Legendary Creature — Tiefling Warlock</div>
+            <div class="oracle-preview" title="Deathtouch | Mystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card. | Pact Boon — Whenever you play a card from exile, create a Treasure token.">Deathtouch | Mystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you ma...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BR</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>14,542</strong></td>
+      <td>#2,170</td>
+      <td><span class="theme">treasure</span><span class="theme">exile</span><span class="theme">artifacts</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GW" data-name="sythis, harvest's hand" data-rank="30">
+      <td class="rank-col">#30</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/8/9/89511ab5-8ea6-4f07-a80b-c1ec7e89924e.jpg?1783915411" alt="Sythis, Harvest's Hand" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/cmm/938/sythis-harvests-hand?utm_source=api" target="_blank" class="card-name">Sythis, Harvest's Hand</a>
+            <div class="card-sub">{G}{W} &middot; Legendary Enchantment Creature — Nymph</div>
+            <div class="oracle-preview" title="Whenever you cast an enchantment spell, you gain 1 life and draw a card.">Whenever you cast an enchantment spell, you gain 1 life and draw a card.</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GW</span></td>
+      <td>2</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>14,429</strong></td>
+      <td>#1,049</td>
+      <td><span class="theme">enchantress</span><span class="theme">auras</span><span class="theme">lifegain</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BGRUW" data-name="tiamat" data-rank="31">
+      <td class="rank-col">#31</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/d/6dd0b9b0-55f4-4ce7-a916-6f23687f3fe4.jpg?1783926443" alt="Tiamat" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/afr/235/tiamat?utm_source=api" target="_blank" class="card-name">Tiamat</a>
+            <div class="card-sub">{2}{W}{U}{B}{R}{G} &middot; Legendary Creature — Dragon God</div>
+            <div class="oracle-preview" title="Flying | When Tiamat enters, if you cast it, search your library for up to five Dragon cards not named Tiamat that each have different names, reveal them, put them into your hand, then shuffle.">Flying | When Tiamat enters, if you cast it, search your library for up to five Dragon cards not named Tiamat that each have different names...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGRUW</span></td>
+      <td>7</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>14,385</strong></td>
+      <td>#3,103</td>
+      <td><span class="theme">dragons</span><span class="theme">flying</span><span class="theme">combo</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="GUW" data-name="yuna, grand summoner" data-rank="32">
+      <td class="rank-col">#32</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/3/1/31572625-b4a8-4ac0-8f08-999d6a6636d7.jpg?1783904638" alt="Yuna, Grand Summoner" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/pw25/16/yuna-grand-summoner?utm_source=api" target="_blank" class="card-name">Yuna, Grand Summoner</a>
+            <div class="card-sub">{1}{G}{W}{U} &middot; Legendary Creature — Human Cleric</div>
+            <div class="oracle-preview" title="Grand Summon — {T}: Add one mana of any color. When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it. | Whenever another permanent you control is put into a graveyard from the battlefield, if it had one or more counters on it, you may put that number of +1/+1 counters on target creature.">Grand Summon — {T}: Add one mana of any color. When you next cast a creature spell this turn, that creature enters with two additional +1/+1...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GUW</span></td>
+      <td>4</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>12,581</strong></td>
+      <td>#3,431</td>
+      <td><span class="theme">plus-1-plus-1-counters</span><span class="theme">combo</span><span class="theme">enchantress</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="BG" data-name="hazel of the rootbloom" data-rank="33">
+      <td class="rank-col">#33</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/1/2/1269ca79-907e-4932-9e77-a9a5d2929060.jpg?1783910738" alt="Hazel of the Rootbloom" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/blc/2/hazel-of-the-rootbloom?utm_source=api" target="_blank" class="card-name">Hazel of the Rootbloom</a>
+            <div class="card-sub">{2}{B}{G} &middot; Legendary Creature — Squirrel Druid</div>
+            <div class="oracle-preview" title="{T}, Pay 2 life, Tap X untapped tokens you control: Add X mana in any combination of colors. | At the beginning of your end step, create a token that's a copy of target token you control. If that token is a Squirrel, instead create two tokens that are copies of it.">{T}, Pay 2 life, Tap X untapped tokens you control: Add X mana in any combination of colors. | At the beginning of your end step, create a t...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BG</span></td>
+      <td>4</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>12,358</strong></td>
+      <td>#3,241</td>
+      <td><span class="theme">tokens</span><span class="theme">squirrels</span><span class="theme">aristocrats</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage indestructible" data-ci="BW" data-name="ketramose, the new dawn" data-rank="34">
+      <td class="rank-col">#34</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/c/f/cffae8d0-7b4e-42ed-8124-24a86b38f490.jpg?1783907856" alt="Ketramose, the New Dawn" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dft/209/ketramose-the-new-dawn?utm_source=api" target="_blank" class="card-name">Ketramose, the New Dawn</a>
+            <div class="card-sub">{1}{W}{B} &middot; Legendary Creature — God</div>
+            <div class="oracle-preview" title="Menace, lifelink, indestructible | Ketramose can't attack or block unless there are seven or more cards in exile. | Whenever one or more cards are put into exile from graveyards and/or the battlefield during your turn, you draw a card and lose 1 life.">Menace, lifelink, indestructible | Ketramose can't attack or block unless there are seven or more cards in exile. | Whenever one or more car...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>11,004</strong></td>
+      <td>#7,410</td>
+      <td><span class="theme">exile</span><span class="theme">blink</span><span class="theme">control</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BUW" data-name="raffine, scheming seer" data-rank="35">
+      <td class="rank-col">#35</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/7/1/716a44b4-f6b0-4f14-a270-6442aed3251f.jpg?1783923074" alt="Raffine, Scheming Seer" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/snc/213/raffine-scheming-seer?utm_source=api" target="_blank" class="card-name">Raffine, Scheming Seer</a>
+            <div class="card-sub">{W}{U}{B} &middot; Legendary Creature — Sphinx Demon</div>
+            <div class="oracle-preview" title="Flying, ward {1} | Whenever you attack, target attacking creature connives X, where X is the number of attacking creatures. (Draw X cards, then discard X cards. Put a +1/+1 counter on that creature for each nonland card discarded this way.)">Flying, ward {1} | Whenever you attack, target attacking creature connives X, where X is the number of attacking creatures. (Draw X cards, t...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BUW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>10,557</strong></td>
+      <td>#4,818</td>
+      <td><span class="theme">reanimator</span><span class="theme">plus-1-plus-1-counters</span><span class="theme">discard</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BG" data-name="the gitrog monster" data-rank="36">
+      <td class="rank-col">#36</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/4/0/40489e28-878d-44a2-847f-07beef1aa0f8.jpg?1783906028" alt="The Gitrog Monster" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/eoc/117/the-gitrog-monster?utm_source=api" target="_blank" class="card-name">The Gitrog Monster</a>
+            <div class="card-sub">{3}{B}{G} &middot; Legendary Creature — Frog Horror</div>
+            <div class="oracle-preview" title="Deathtouch | At the beginning of your upkeep, sacrifice The Gitrog Monster unless you sacrifice a land. | You may play an additional land on each of your turns. | Whenever one or more land cards are put into your graveyard from anywhere, draw a card.">Deathtouch | At the beginning of your upkeep, sacrifice The Gitrog Monster unless you sacrifice a land. | You may play an additional land on...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BG</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>10,359</strong></td>
+      <td>#909</td>
+      <td><span class="theme">lands-matter</span><span class="theme">dredge</span><span class="theme">combo</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GR" data-name="tannuk, memorial ensign" data-rank="37">
+      <td class="rank-col">#37</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/5/2/52498b7b-0389-4e7b-b29f-7ac86aab9229.jpg?1783905921" alt="Tannuk, Memorial Ensign" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/eoe/233/tannuk-memorial-ensign?utm_source=api" target="_blank" class="card-name">Tannuk, Memorial Ensign</a>
+            <div class="card-sub">{1}{R}{G} &middot; Legendary Creature — Kavu Pilot</div>
+            <div class="oracle-preview" title="Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.">Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GR</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>10,158</strong></td>
+      <td>#1,665</td>
+      <td><span class="theme">lands-matter</span><span class="theme">burn</span><span class="theme">landfall</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="GR" data-name="roxanne, starfall savant" data-rank="38">
+      <td class="rank-col">#38</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/1/1/11fbe52f-febd-49fc-8391-28d3efe9c3eb.jpg?1783911786" alt="Roxanne, Starfall Savant" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/otj/228/roxanne-starfall-savant?utm_source=api" target="_blank" class="card-name">Roxanne, Starfall Savant</a>
+            <div class="card-sub">{3}{R}{G} &middot; Legendary Creature — Cat Druid</div>
+            <div class="oracle-preview" title="Whenever Roxanne enters or attacks, create a tapped colorless artifact token named Meteorite with &quot;When this token enters, it deals 2 damage to any target&quot; and &quot;{T}: Add one mana of any color.&quot; | Whenever you tap an artifact token for mana, add one mana of any type that artifact token produced.">Whenever Roxanne enters or attacks, create a tapped colorless artifact token named Meteorite with &quot;When this token enters, it deals 2 d...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GR</span></td>
+      <td>5</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>9,942</strong></td>
+      <td>#3,224</td>
+      <td><span class="theme">tokens</span><span class="theme">treasure</span><span class="theme">artifacts</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GUW" data-name="chulane, teller of tales" data-rank="39">
+      <td class="rank-col">#39</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/d/1/d1499a4b-1af1-4913-8e26-57d0707264db.jpg?1783912982" alt="Chulane, Teller of Tales" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mkc/202/chulane-teller-of-tales?utm_source=api" target="_blank" class="card-name">Chulane, Teller of Tales</a>
+            <div class="card-sub">{2}{G}{W}{U} &middot; Legendary Creature — Human Druid</div>
+            <div class="oracle-preview" title="Vigilance | Whenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield. | {3}, {T}: Return target creature you control to its owner's hand.">Vigilance | Whenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield. | {3}, {T}: R...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GUW</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>9,835</strong></td>
+      <td>#2,676</td>
+      <td><span class="theme">combo</span><span class="theme">lands-matter</span><span class="theme">ramp</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GU" data-name="tatyova, benthic druid" data-rank="40">
+      <td class="rank-col">#40</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/e/a/eabc978a-0666-472d-bdc6-d4b29d29eca4.jpg?1783909051" alt="Tatyova, Benthic Druid" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/fdn/247/tatyova-benthic-druid?utm_source=api" target="_blank" class="card-name">Tatyova, Benthic Druid</a>
+            <div class="card-sub">{3}{G}{U} &middot; Legendary Creature — Merfolk Druid</div>
+            <div class="oracle-preview" title="Landfall — Whenever a land you control enters, you gain 1 life and draw a card.">Landfall — Whenever a land you control enters, you gain 1 life and draw a card.</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>9,794</strong></td>
+      <td>#484</td>
+      <td><span class="theme">lands-matter</span><span class="theme">landfall</span><span class="theme">ramp</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="BU" data-name="phenax, god of deception" data-rank="41">
+      <td class="rank-col">#41</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/8/d/8dfcb129-4665-40e4-b5cb-a79f3f40ae5c.jpg?1783939522" alt="Phenax, God of Deception" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/bng/152/phenax-god-of-deception?utm_source=api" target="_blank" class="card-name">Phenax, God of Deception</a>
+            <div class="card-sub">{3}{U}{B} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to blue and black is less than seven, Phenax isn't a creature. | Creatures you control have &quot;{T}: Target player mills X cards, where X is this creature's toughness.&quot;">Indestructible | As long as your devotion to blue and black is less than seven, Phenax isn't a creature. | Creatures you control have &quot;...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>9,335</strong></td>
+      <td>#5,134</td>
+      <td><span class="theme">mill</span><span class="theme">toughness-matters</span><span class="theme">combo</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BU" data-name="toxrill, the corrosive" data-rank="42">
+      <td class="rank-col">#42</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/8/4/84e64f38-b1f3-47cd-8cfb-a4861369aca3.jpg?1783924850" alt="Toxrill, the Corrosive" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/vow/132/toxrill-the-corrosive?utm_source=api" target="_blank" class="card-name">Toxrill, the Corrosive</a>
+            <div class="card-sub">{5}{B}{B} &middot; Legendary Creature — Slug Horror</div>
+            <div class="oracle-preview" title="At the beginning of each end step, put a slime counter on each creature you don't control. | Creatures you don't control get -1/-1 for each slime counter on them. | Whenever a creature you don't control with a slime counter on it dies, create a 1/1 black Slug creature token. | {U}{B}, Sacrifice a Slug: Draw a card.">At the beginning of each end step, put a slime counter on each creature you don't control. | Creatures you don't control get -1/-1 for each ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BU</span></td>
+      <td>7</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>9,300</strong></td>
+      <td>#2,269</td>
+      <td><span class="theme">minus-1-minus-1-counters</span><span class="theme">control</span><span class="theme">group-slug</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="BW" data-name="athreos, god of passage" data-rank="43">
+      <td class="rank-col">#43</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/5/2/52705c53-883e-4b6a-9c08-3fa35f6f17d5.jpg?1783939406" alt="Athreos, God of Passage" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/jou/146/athreos-god-of-passage?utm_source=api" target="_blank" class="card-name">Athreos, God of Passage</a>
+            <div class="card-sub">{1}{W}{B} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to white and black is less than seven, Athreos isn't a creature. | Whenever another creature you own dies, return it to your hand unless target opponent pays 3 life.">Indestructible | As long as your devotion to white and black is less than seven, Athreos isn't a creature. | Whenever another creature you o...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>9,183</strong></td>
+      <td>#3,081</td>
+      <td><span class="theme">aristocrats</span><span class="theme">shadowborn-apostles</span><span class="theme">reanimator</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="BGRUW" data-name="codie, vociferous codex" data-rank="44">
+      <td class="rank-col">#44</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/e/a/ea476ee1-67d9-4dd8-a5ac-f68a155eb18b.jpg?1783927281" alt="Codie, Vociferous Codex" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/stx/253/codie-vociferous-codex?utm_source=api" target="_blank" class="card-name">Codie, Vociferous Codex</a>
+            <div class="card-sub">{3} &middot; Legendary Artifact Creature — Book Construct</div>
+            <div class="oracle-preview" title="You can't cast permanent spells. | {4}, {T}: Add {W}{U}{B}{R}{G}. When you next cast a spell this turn, exile cards from the top of your library until you exile an instant or sorcery card with lesser mana value. Until end of turn, you may cast that card without paying its mana cost. Put each other card exiled this way on the bottom of your library in a random order.">You can't cast permanent spells. | {4}, {T}: Add {W}{U}{B}{R}{G}. When you next cast a spell this turn, exile cards from the top of your lib...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGRUW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>9,078</strong></td>
+      <td>#11,923</td>
+      <td><span class="theme">spellslinger</span><span class="theme">combo</span><span class="theme">cascade</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="GR" data-name="xenagos, god of revels" data-rank="45">
+      <td class="rank-col">#45</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/f/6f1bc3bb-46da-492a-850c-f1f588ad8d18.jpg?1783913842" alt="Xenagos, God of Revels" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/lcc/295/xenagos-god-of-revels?utm_source=api" target="_blank" class="card-name">Xenagos, God of Revels</a>
+            <div class="card-sub">{3}{R}{G} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to red and green is less than seven, Xenagos isn't a creature. | At the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power.">Indestructible | As long as your devotion to red and green is less than seven, Xenagos isn't a creature. | At the beginning of combat on you...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GR</span></td>
+      <td>5</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>8,917</strong></td>
+      <td>#1,239</td>
+      <td><span class="theme">aggro</span><span class="theme">extra-combats</span><span class="theme">ramp</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BRU" data-name="kess, dissident mage" data-rank="46">
+      <td class="rank-col">#46</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/e/8/e83e6d7a-3af0-4955-8004-2310f051e306.jpg?1783923225" alt="Kess, Dissident Mage" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/ncc/344/kess-dissident-mage?utm_source=api" target="_blank" class="card-name">Kess, Dissident Mage</a>
+            <div class="card-sub">{1}{U}{B}{R} &middot; Legendary Creature — Human Wizard</div>
+            <div class="oracle-preview" title="Flying | Once during each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.">Flying | Once during each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BRU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>8,732</strong></td>
+      <td>#3,244</td>
+      <td><span class="theme">spellslinger</span><span class="theme">combo</span><span class="theme">reanimator</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GRU" data-name="maelstrom wanderer" data-rank="47">
+      <td class="rank-col">#47</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/5/6/5685b28a-b943-4143-b9ed-4796c1ffbf9c.jpg?1783904536" alt="Maelstrom Wanderer" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/ecc/127/maelstrom-wanderer?utm_source=api" target="_blank" class="card-name">Maelstrom Wanderer</a>
+            <div class="card-sub">{5}{G}{U}{R} &middot; Legendary Creature — Elemental</div>
+            <div class="oracle-preview" title="Creatures you control have haste. | Cascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)">Creatures you control have haste. | Cascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a n...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GRU</span></td>
+      <td>8</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>8,233</strong></td>
+      <td>#1,596</td>
+      <td><span class="theme">cascade</span><span class="theme">ramp</span><span class="theme">keruga-companion</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BU" data-name="talion, the kindly lord" data-rank="48">
+      <td class="rank-col">#48</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/2/62a6b452-c796-45c6-b4d1-0ae3d675e38e.jpg?1783915070" alt="Talion, the Kindly Lord" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/woe/215/talion-the-kindly-lord?utm_source=api" target="_blank" class="card-name">Talion, the Kindly Lord</a>
+            <div class="card-sub">{2}{U}{B} &middot; Legendary Creature — Faerie Noble</div>
+            <div class="oracle-preview" title="Flying | As Talion enters, choose a number between 1 and 10. | Whenever an opponent casts a spell with mana value, power, or toughness equal to the chosen number, that player loses 2 life and you draw a card.">Flying | As Talion enters, choose a number between 1 and 10. | Whenever an opponent casts a spell with mana value, power, or toughness equal...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>7,899</strong></td>
+      <td>#1,800</td>
+      <td><span class="theme">control</span><span class="theme">faeries</span><span class="theme">clones</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="RUW" data-name="commodore guff" data-rank="49">
+      <td class="rank-col">#49</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/9/2/92870fc6-a6bc-4198-bb31-397e07e0e835.jpg?1783915490" alt="Commodore Guff" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/cmm/706/commodore-guff?utm_source=api" target="_blank" class="card-name">Commodore Guff</a>
+            <div class="card-sub">{1}{U}{R}{W} &middot; Legendary Planeswalker — Guff</div>
+            <div class="oracle-preview" title="At the beginning of your end step, put a loyalty counter on another target planeswalker you control. | +1: Create a 1/1 red Wizard creature token with &quot;{T}: Add {R}. Spend this mana only to cast a planeswalker spell.&quot; | −3: You draw X cards and Commodore Guff deals X damage to each opponent, where X is the number of planeswalkers you control. | Commodore Guff can be your commander.">At the beginning of your end step, put a loyalty counter on another target planeswalker you control. | +1: Create a 1/1 red Wizard creature ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RUW</span></td>
+      <td>4</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>7,816</strong></td>
+      <td>#6,061</td>
+      <td><span class="theme">planeswalkers</span><span class="theme">control</span><span class="theme">proliferate</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="GW" data-name="brigid, clachan's heart // brigid, doun's mind" data-rank="50">
+      <td class="rank-col">#50</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/c/b/cb7d5bbb-4f68-4e38-8bb0-a95af21b24c8.jpg?1783904517" alt="Brigid, Clachan's Heart // Brigid, Doun's Mind" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/ecl/7/brigid-clachans-heart-brigid-douns-mind?utm_source=api" target="_blank" class="card-name">Brigid, Clachan's Heart // Brigid, Doun's Mind</a>
+            <div class="card-sub">{2}{W} &middot; Legendary Creature — Kithkin Warrior // Legendary Creature — Kithkin Soldier</div>
+            <div class="oracle-preview" title="Whenever this creature enters or transforms into Brigid, Clachan's Heart, create a 1/1 green and white Kithkin creature token. | At the beginning of your first main phase, you may pay {G}. If you do, transform Brigid. // {T}: Add X {G} or X {W}, where X is the number of other creatures you control. | At the beginning of your first main phase, you may pay {W}. If you do, transform Brigid.">Whenever this creature enters or transforms into Brigid, Clachan's Heart, create a 1/1 green and white Kithkin creature token. | At the begi...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>7,618</strong></td>
+      <td>#5,300</td>
+      <td><span class="theme">tokens</span><span class="theme">combo</span><span class="theme">kithkin</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="RU" data-name="niv-mizzet, visionary" data-rank="51">
+      <td class="rank-col">#51</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/7/a/7a69a618-d588-4745-8ede-0ff0a9f356f1.jpg?1783909092" alt="Niv-Mizzet, Visionary" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/fdn/123/niv-mizzet-visionary?utm_source=api" target="_blank" class="card-name">Niv-Mizzet, Visionary</a>
+            <div class="card-sub">{4}{U}{R} &middot; Legendary Creature — Dragon Wizard</div>
+            <div class="oracle-preview" title="Flying | You have no maximum hand size. | Whenever a source you control deals noncombat damage to an opponent, you draw that many cards.">Flying | You have no maximum hand size. | Whenever a source you control deals noncombat damage to an opponent, you draw that many cards.</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RU</span></td>
+      <td>6</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>7,333</strong></td>
+      <td>#2,187</td>
+      <td><span class="theme">burn</span><span class="theme">spellslinger</span><span class="theme">dragons-approach</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="UW" data-name="kwain, itinerant meddler" data-rank="52">
+      <td class="rank-col">#52</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/f/5/f571fef1-1fd2-4355-b803-5edccb6f4b94.jpg?1783928771" alt="Kwain, Itinerant Meddler" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/cmr/284/kwain-itinerant-meddler?utm_source=api" target="_blank" class="card-name">Kwain, Itinerant Meddler</a>
+            <div class="card-sub">{W}{U} &middot; Legendary Creature — Rabbit Wizard</div>
+            <div class="oracle-preview" title="{T}: Each player may draw a card, then each player who drew a card this way gains 1 life.">{T}: Each player may draw a card, then each player who drew a card this way gains 1 life.</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">UW</span></td>
+      <td>2</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>7,275</strong></td>
+      <td>#2,141</td>
+      <td><span class="theme">group-hug</span><span class="theme">wheels</span><span class="theme">card-draw</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="RU" data-name="jhoira, weatherlight captain" data-rank="53">
+      <td class="rank-col">#53</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/7/7/776f490a-2f75-4c18-8164-56bd65bb09c6.jpg?1783906028" alt="Jhoira, Weatherlight Captain" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/eoc/118/jhoira-weatherlight-captain?utm_source=api" target="_blank" class="card-name">Jhoira, Weatherlight Captain</a>
+            <div class="card-sub">{2}{U}{R} &middot; Legendary Creature — Human Artificer</div>
+            <div class="oracle-preview" title="Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)">Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>7,260</strong></td>
+      <td>#1,061</td>
+      <td><span class="theme">artifacts</span><span class="theme">storm</span><span class="theme">combo</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="RU" data-name="the emperor of palamecia // the lord master of hell" data-rank="54">
+      <td class="rank-col">#54</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/3/d/3d75e8fd-6139-4b10-9ce3-195b47d72e0c.jpg?1783906579" alt="The Emperor of Palamecia // The Lord Master of Hell" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/fin/219/the-emperor-of-palamecia-the-lord-master-of-hell?utm_source=api" target="_blank" class="card-name">The Emperor of Palamecia // The Lord Master of Hell</a>
+            <div class="card-sub">{U}{R} &middot; Legendary Creature — Human Noble Wizard // Legendary Creature — Demon Noble Wizard</div>
+            <div class="oracle-preview" title="{T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell. | Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it. // Starfall — Whenever The Lord Master of Hell attacks, it deals X damage to each opponent, where X is the number of noncreature, nonland cards in your graveyard.">{T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell. | Whenever you cast a noncreature spell, if at least four mana was sp...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RU</span></td>
+      <td>2</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>6,943</strong></td>
+      <td>#4,269</td>
+      <td><span class="theme">spellslinger</span><span class="theme">burn</span><span class="theme">self-mill</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="RU" data-name="the locust god" data-rank="55">
+      <td class="rank-col">#55</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/7/e/7e599847-8ab0-4fd6-b2c0-cb44a7669aa5.jpg?1783917124" alt="The Locust God" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/moc/335/the-locust-god?utm_source=api" target="_blank" class="card-name">The Locust God</a>
+            <div class="card-sub">{4}{U}{R} &middot; Legendary Creature — God</div>
+            <div class="oracle-preview" title="Flying | Whenever you draw a card, create a 1/1 blue and red Insect creature token with flying and haste. | {2}{U}{R}: Draw a card, then discard a card. | When The Locust God dies, return it to its owner's hand at the beginning of the next end step.">Flying | Whenever you draw a card, create a 1/1 blue and red Insect creature token with flying and haste. | {2}{U}{R}: Draw a card, then dis...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RU</span></td>
+      <td>6</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>6,930</strong></td>
+      <td>#1,768</td>
+      <td><span class="theme">wheels</span><span class="theme">tokens</span><span class="theme">card-draw</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="GW" data-name="karametra, god of harvests" data-rank="56">
+      <td class="rank-col">#56</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/2/b/2bd9d26e-984c-4cf8-8c46-447f9776668f.jpg?1783931146" alt="Karametra, God of Harvests" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/c20/218/karametra-god-of-harvests?utm_source=api" target="_blank" class="card-name">Karametra, God of Harvests</a>
+            <div class="card-sub">{3}{G}{W} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to green and white is less than seven, Karametra isn't a creature. | Whenever you cast a creature spell, you may search your library for a Forest or Plains card, put it onto the battlefield tapped, then shuffle.">Indestructible | As long as your devotion to green and white is less than seven, Karametra isn't a creature. | Whenever you cast a creature ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GW</span></td>
+      <td>5</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>6,791</strong></td>
+      <td>#3,243</td>
+      <td><span class="theme">lands-matter</span><span class="theme">landfall</span><span class="theme">ramp</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="GRU" data-name="loot, the pathfinder" data-rank="57">
+      <td class="rank-col">#57</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/3/3/33c59c04-4c0b-4a60-826e-3a7757d0b2a2.jpg?1783907856" alt="Loot, the Pathfinder" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dft/212/loot-the-pathfinder?utm_source=api" target="_blank" class="card-name">Loot, the Pathfinder</a>
+            <div class="card-sub">{2}{G}{U}{R} &middot; Legendary Creature — Beast Noble</div>
+            <div class="oracle-preview" title="Double strike, vigilance, haste | Exhaust — {G}, {T}: Add three mana of any one color. (Activate each exhaust ability only once.) | Exhaust — {U}, {T}: Draw three cards. | Exhaust — {R}, {T}: Loot deals 3 damage to any target.">Double strike, vigilance, haste | Exhaust — {G}, {T}: Add three mana of any one color. (Activate each exhaust ability only once.) | Exhaust ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GRU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>6,608</strong></td>
+      <td>#10,143</td>
+      <td><span class="theme">blink</span><span class="theme">combo</span><span class="theme">midrange</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="BR" data-name="rivaz of the claw" data-rank="58">
+      <td class="rank-col">#58</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/9/a/9a47573a-601e-4738-acef-16118289f939.jpg?1783921278" alt="Rivaz of the Claw" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dmu/215/rivaz-of-the-claw?utm_source=api" target="_blank" class="card-name">Rivaz of the Claw</a>
+            <div class="card-sub">{1}{B}{R} &middot; Legendary Creature — Lizard Warlock</div>
+            <div class="oracle-preview" title="Menace | {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells. | Once during each of your turns, you may cast a Dragon creature spell from your graveyard. | Whenever you cast a Dragon creature spell from your graveyard, it gains &quot;When this creature dies, exile it.&quot;">Menace | {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells. | Once during each of your tur...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BR</span></td>
+      <td>3</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>6,215</strong></td>
+      <td>#3,037</td>
+      <td><span class="theme">dragons</span><span class="theme">reanimator</span><span class="theme">flying</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="GU" data-name="arixmethes, slumbering isle" data-rank="59">
+      <td class="rank-col">#59</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/b/f/bf561379-4e5f-486a-bcdf-6e08e105316e.jpg?1783909596" alt="Arixmethes, Slumbering Isle" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dsc/211/arixmethes-slumbering-isle?utm_source=api" target="_blank" class="card-name">Arixmethes, Slumbering Isle</a>
+            <div class="card-sub">{2}{G}{U} &middot; Legendary Creature — Kraken</div>
+            <div class="oracle-preview" title="Arixmethes enters tapped with five slumber counters on it. | As long as Arixmethes has a slumber counter on it, it's a land. (It's not a creature.) | Whenever you cast a spell, you may remove a slumber counter from Arixmethes. | {T}: Add {G}{U}.">Arixmethes enters tapped with five slumber counters on it. | As long as Arixmethes has a slumber counter on it, it's a land. (It's not a cre...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>6,204</strong></td>
+      <td>#2,065</td>
+      <td><span class="theme">sea-creatures</span><span class="theme">ramp</span><span class="theme">lands-matter</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GU" data-name="imoti, celebrant of bounty" data-rank="60">
+      <td class="rank-col">#60</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/8/a/8afceb13-877a-4256-9ba6-851b6924ffd9.jpg?1783928775" alt="Imoti, Celebrant of Bounty" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/cmr/280/imoti-celebrant-of-bounty?utm_source=api" target="_blank" class="card-name">Imoti, Celebrant of Bounty</a>
+            <div class="card-sub">{3}{G}{U} &middot; Legendary Creature — Snake Druid</div>
+            <div class="oracle-preview" title="Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.) | Spells you cast with mana value 6 or greater have cascade.">Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>6,143</strong></td>
+      <td>#2,633</td>
+      <td><span class="theme">cascade</span><span class="theme">keruga-companion</span><span class="theme">big-mana</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BG" data-name="jarad, golgari lich lord" data-rank="61">
+      <td class="rank-col">#61</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/8/6870b355-e53d-4fa2-887b-0f0445bcd9c5.jpg?1783907026" alt="Jarad, Golgari Lich Lord" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/tdc/293/jarad-golgari-lich-lord?utm_source=api" target="_blank" class="card-name">Jarad, Golgari Lich Lord</a>
+            <div class="card-sub">{B}{B}{G}{G} &middot; Legendary Creature — Zombie Elf</div>
+            <div class="oracle-preview" title="Jarad gets +1/+1 for each creature card in your graveyard. | {1}{B}{G}, Sacrifice another creature: Each opponent loses life equal to the sacrificed creature's power. | Sacrifice a Swamp and a Forest: Return this card from your graveyard to your hand.">Jarad gets +1/+1 for each creature card in your graveyard. | {1}{B}{G}, Sacrifice another creature: Each opponent loses life equal to the sa...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BG</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>5,925</strong></td>
+      <td>#1,802</td>
+      <td><span class="theme">reanimator</span><span class="theme">graveyard</span><span class="theme">dredge</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="UW" data-name="the council of four" data-rank="62">
+      <td class="rank-col">#62</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/0/8/0873cfa8-046c-4b14-ae22-3fd6a691f763.jpg?1783922695" alt="The Council of Four" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/clb/271/the-council-of-four?utm_source=api" target="_blank" class="card-name">The Council of Four</a>
+            <div class="card-sub">{3}{W}{U} &middot; Legendary Creature — Human Noble</div>
+            <div class="oracle-preview" title="Whenever a player draws their second card during their turn, you draw a card. | Whenever a player casts their second spell during their turn, you create a 2/2 white Knight creature token.">Whenever a player draws their second card during their turn, you draw a card. | Whenever a player casts their second spell during their turn...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">UW</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>5,184</strong></td>
+      <td>#2,042</td>
+      <td><span class="theme">tokens</span><span class="theme">group-hug</span><span class="theme">control</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="GR" data-name="ruby, daring tracker" data-rank="63">
+      <td class="rank-col">#63</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/f/e/fe3e7dd2-b66d-4218-9fde-f84bec26b7bf.jpg?1783909051" alt="Ruby, Daring Tracker" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/fdn/245/ruby-daring-tracker?utm_source=api" target="_blank" class="card-name">Ruby, Daring Tracker</a>
+            <div class="card-sub">{R}{G} &middot; Legendary Creature — Human Scout</div>
+            <div class="oracle-preview" title="Haste (This creature can attack and {T} as soon as it comes under your control.) | Whenever Ruby attacks while you control a creature with power 4 or greater, Ruby gets +2/+2 until end of turn. | {T}: Add {R} or {G}.">Haste (This creature can attack and {T} as soon as it comes under your control.) | Whenever Ruby attacks while you control a creature with p...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GR</span></td>
+      <td>2</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>5,067</strong></td>
+      <td>#2,157</td>
+      <td><span class="theme">ramp</span><span class="theme">cascade</span><span class="theme">aggro</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BR" data-name="alesha, who laughs at fate" data-rank="64">
+      <td class="rank-col">#64</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/a/9/a93e3406-4e29-4bc0-ae52-cbd2ac1f99a4.jpg?1783909093" alt="Alesha, Who Laughs at Fate" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/fdn/115/alesha-who-laughs-at-fate?utm_source=api" target="_blank" class="card-name">Alesha, Who Laughs at Fate</a>
+            <div class="card-sub">{1}{B}{R} &middot; Legendary Creature — Human Warrior</div>
+            <div class="oracle-preview" title="First strike | Whenever Alesha attacks, put a +1/+1 counter on it. | Raid — At the beginning of your end step, if you attacked this turn, return target creature card with mana value less than or equal to Alesha's power from your graveyard to the battlefield.">First strike | Whenever Alesha attacks, put a +1/+1 counter on it. | Raid — At the beginning of your end step, if you attacked this turn, re...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BR</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>4,944</strong></td>
+      <td>#1,647</td>
+      <td><span class="theme">reanimator</span><span class="theme">aggro</span><span class="theme">aristocrats</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="BR" data-name="mogis, god of slaughter" data-rank="65">
+      <td class="rank-col">#65</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/5/2/521911e5-9ce5-4d55-bfc4-fbfeba4047fe.jpg?1783909637" alt="Mogis, God of Slaughter" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dsc/89/mogis-god-of-slaughter?utm_source=api" target="_blank" class="card-name">Mogis, God of Slaughter</a>
+            <div class="card-sub">{2}{B}{R} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to black and red is less than seven, Mogis isn't a creature. | At the beginning of each opponent's upkeep, Mogis deals 2 damage to that player unless they sacrifice a creature of their choice.">Indestructible | As long as your devotion to black and red is less than seven, Mogis isn't a creature. | At the beginning of each opponent's...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BR</span></td>
+      <td>4</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>4,880</strong></td>
+      <td>#2,586</td>
+      <td><span class="theme">group-slug</span><span class="theme">burn</span><span class="theme">enchantress</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="RU" data-name="galazeth prismari" data-rank="66">
+      <td class="rank-col">#66</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/a/b/abdd3b41-6bdd-4b35-998c-0358ba72ca12.jpg?1783903751" alt="Galazeth Prismari" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/soc/311/galazeth-prismari?utm_source=api" target="_blank" class="card-name">Galazeth Prismari</a>
+            <div class="card-sub">{2}{U}{R} &middot; Legendary Creature — Elder Dragon</div>
+            <div class="oracle-preview" title="Flying | When Galazeth Prismari enters, create a Treasure token. | Artifacts you control have &quot;{T}: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.&quot;">Flying | When Galazeth Prismari enters, create a Treasure token. | Artifacts you control have &quot;{T}: Add one mana of any color. Spend th...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>4,862</strong></td>
+      <td>#5,619</td>
+      <td><span class="theme">spellslinger</span><span class="theme">artifacts</span><span class="theme">treasure</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="GU" data-name="kruphix, god of horizons" data-rank="67">
+      <td class="rank-col">#67</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/2/7/27427233-da58-45af-ade8-e0727929efaa.jpg?1783939404" alt="Kruphix, God of Horizons" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/jou/152/kruphix-god-of-horizons?utm_source=api" target="_blank" class="card-name">Kruphix, God of Horizons</a>
+            <div class="card-sub">{3}{G}{U} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to green and blue is less than seven, Kruphix isn't a creature. | You have no maximum hand size. | If you would lose unspent mana, that mana becomes colorless instead.">Indestructible | As long as your devotion to green and blue is less than seven, Kruphix isn't a creature. | You have no maximum hand size. |...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>4,765</strong></td>
+      <td>#4,919</td>
+      <td><span class="theme">ramp</span><span class="theme">big-mana</span><span class="theme">x-spells</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GW" data-name="kutzil, malamet exemplar" data-rank="68">
+      <td class="rank-col">#68</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/c/9/c9f88a40-a6ed-4c1f-a309-011aca1acddd.jpg?1783913732" alt="Kutzil, Malamet Exemplar" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/lci/232/kutzil-malamet-exemplar?utm_source=api" target="_blank" class="card-name">Kutzil, Malamet Exemplar</a>
+            <div class="card-sub">{1}{G}{W} &middot; Legendary Creature — Cat Warrior</div>
+            <div class="oracle-preview" title="Your opponents can't cast spells during your turn. | Whenever one or more creatures you control each with power greater than its base power deals combat damage to a player, draw a card.">Your opponents can't cast spells during your turn. | Whenever one or more creatures you control each with power greater than its base power ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>4,385</strong></td>
+      <td>#397</td>
+      <td><span class="theme">plus-1-plus-1-counters</span><span class="theme">kaheera-companion</span><span class="theme">aggro</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage indestructible" data-ci="GU" data-name="sab-sunen, luxa embodied" data-rank="69">
+      <td class="rank-col">#69</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/2/e/2ef555b1-666d-4386-8983-0e88f9b6cdec.jpg?1783907852" alt="Sab-Sunen, Luxa Embodied" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dft/221/sab-sunen-luxa-embodied?utm_source=api" target="_blank" class="card-name">Sab-Sunen, Luxa Embodied</a>
+            <div class="card-sub">{3}{G}{U} &middot; Legendary Creature — God</div>
+            <div class="oracle-preview" title="Reach, trample, indestructible | Sab-Sunen can't attack or block unless it has an even number of counters on it. (Zero is even.) | At the beginning of your first main phase, put a +1/+1 counter on Sab-Sunen. Then if it has an odd number of counters on it, draw two cards.">Reach, trample, indestructible | Sab-Sunen can't attack or block unless it has an even number of counters on it. (Zero is even.) | At the be...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>4,261</strong></td>
+      <td>#5,384</td>
+      <td><span class="theme">plus-1-plus-1-counters</span><span class="theme">voltron</span><span class="theme">ramp</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="BRU" data-name="cormela, glamour thief" data-rank="70">
+      <td class="rank-col">#70</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/2/2/221ac34a-94ed-4c49-afad-b19cac541731.jpg?1783923089" alt="Cormela, Glamour Thief" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/snc/177/cormela-glamour-thief?utm_source=api" target="_blank" class="card-name">Cormela, Glamour Thief</a>
+            <div class="card-sub">{1}{U}{B}{R} &middot; Legendary Creature — Vampire Rogue</div>
+            <div class="oracle-preview" title="Haste | {1}, {T}: Add {U}{B}{R}. Spend this mana only to cast instant and/or sorcery spells. | When Cormela dies, return up to one target instant or sorcery card from your graveyard to your hand.">Haste | {1}, {T}: Add {U}{B}{R}. Spend this mana only to cast instant and/or sorcery spells. | When Cormela dies, return up to one target in...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BRU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>3,974</strong></td>
+      <td>#6,495</td>
+      <td><span class="theme">spellslinger</span><span class="theme">combo</span><span class="theme">control</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GW" data-name="samwise gamgee" data-rank="71">
+      <td class="rank-col">#71</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/a/1/a1b6f13e-63d0-46bf-aa57-23c2dbdf62dd.jpg?1783916249" alt="Samwise Gamgee" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/ltr/222/samwise-gamgee?utm_source=api" target="_blank" class="card-name">Samwise Gamgee</a>
+            <div class="card-sub">{G}{W} &middot; Legendary Creature — Halfling Peasant</div>
+            <div class="oracle-preview" title="Whenever another nontoken creature you control enters, create a Food token. (It's an artifact with &quot;{2}, {T}, Sacrifice this token: You gain 3 life.&quot;) | Sacrifice three Foods: Return target historic card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)">Whenever another nontoken creature you control enters, create a Food token. (It's an artifact with &quot;{2}, {T}, Sacrifice this token: You...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GW</span></td>
+      <td>2</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>3,555</strong></td>
+      <td>#2,385</td>
+      <td><span class="theme">tokens</span><span class="theme">lifegain</span><span class="theme">food</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BR" data-name="chainer, nightmare adept" data-rank="72">
+      <td class="rank-col">#72</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/d/8/d8089e7f-7619-43fe-8e0b-31ce5d988a1b.jpg?1783926779" alt="Chainer, Nightmare Adept" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mh2/289/chainer-nightmare-adept?utm_source=api" target="_blank" class="card-name">Chainer, Nightmare Adept</a>
+            <div class="card-sub">{2}{B}{R} &middot; Legendary Creature — Human Minion</div>
+            <div class="oracle-preview" title="Discard a card: You may cast a creature spell from your graveyard this turn. Activate only once each turn. | Whenever a nontoken creature you control enters, if you didn't cast it from your hand, it gains haste until your next turn.">Discard a card: You may cast a creature spell from your graveyard this turn. Activate only once each turn. | Whenever a nontoken creature yo...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BR</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>3,501</strong></td>
+      <td>#1,653</td>
+      <td><span class="theme">reanimator</span><span class="theme">discard</span><span class="theme">graveyard</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="RW" data-name="iroas, god of victory" data-rank="73">
+      <td class="rank-col">#73</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/b/4/b4036bb7-835d-4690-aca1-1ab566776e9a.jpg?1783937048" alt="Iroas, God of Victory" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/c16/205/iroas-god-of-victory?utm_source=api" target="_blank" class="card-name">Iroas, God of Victory</a>
+            <div class="card-sub">{2}{R}{W} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to red and white is less than seven, Iroas isn't a creature. | Creatures you control have menace. | Prevent all damage that would be dealt to attacking creatures you control.">Indestructible | As long as your devotion to red and white is less than seven, Iroas isn't a creature. | Creatures you control have menace. ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RW</span></td>
+      <td>4</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>3,100</strong></td>
+      <td>#1,448</td>
+      <td><span class="theme">aggro</span><span class="theme">tokens</span><span class="theme">extra-combats</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana" data-ci="GW" data-name="katilda, dawnhart prime" data-rank="74">
+      <td class="rank-col">#74</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/7/673cd775-d417-4652-a91d-825ad5c89e8a.jpg?1783925559" alt="Katilda, Dawnhart Prime" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mid/230/katilda-dawnhart-prime?utm_source=api" target="_blank" class="card-name">Katilda, Dawnhart Prime</a>
+            <div class="card-sub">{G}{W} &middot; Legendary Creature — Human Warlock</div>
+            <div class="oracle-preview" title="Protection from Werewolves | Human creatures you control have &quot;{T}: Add one mana of any of this creature's colors.&quot; | {4}{G}{W}, {T}: Put a +1/+1 counter on each creature you control.">Protection from Werewolves | Human creatures you control have &quot;{T}: Add one mana of any of this creature's colors.&quot; | {4}{G}{W}, {...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GW</span></td>
+      <td>2</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span></td>
+      <td class="decks-col"><strong>2,795</strong></td>
+      <td>#4,603</td>
+      <td><span class="theme">humans</span><span class="theme">plus-1-plus-1-counters</span><span class="theme">ramp</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="RW" data-name="aurelia, the law above" data-rank="75">
+      <td class="rank-col">#75</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/8/f/8f80c6e7-e9f9-4ca6-87f7-a52c96079e4a.jpg?1783912856" alt="Aurelia, the Law Above" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mkm/188/aurelia-the-law-above?utm_source=api" target="_blank" class="card-name">Aurelia, the Law Above</a>
+            <div class="card-sub">{3}{R}{W} &middot; Legendary Creature — Angel</div>
+            <div class="oracle-preview" title="Flying, vigilance, haste | Whenever a player attacks with three or more creatures, you draw a card. | Whenever a player attacks with five or more creatures, Aurelia deals 3 damage to each of your opponents and you gain 3 life.">Flying, vigilance, haste | Whenever a player attacks with three or more creatures, you draw a card. | Whenever a player attacks with five or...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RW</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>2,701</strong></td>
+      <td>#1,814</td>
+      <td><span class="theme">forced-combat</span><span class="theme">aggro</span><span class="theme">tokens</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage indestructible" data-ci="UW" data-name="ephara, god of the polis" data-rank="76">
+      <td class="rank-col">#76</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/8/6832e495-7ee9-43e0-94ea-03c88344080e.jpg?1783939528" alt="Ephara, God of the Polis" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/bng/145/ephara-god-of-the-polis?utm_source=api" target="_blank" class="card-name">Ephara, God of the Polis</a>
+            <div class="card-sub">{2}{W}{U} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to white and blue is less than seven, Ephara isn't a creature. | At the beginning of each upkeep, if you had another creature enter the battlefield under your control last turn, draw a card.">Indestructible | As long as your devotion to white and blue is less than seven, Ephara isn't a creature. | At the beginning of each upkeep, ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">UW</span></td>
+      <td>4</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>2,564</strong></td>
+      <td>#5,918</td>
+      <td><span class="theme">blink</span><span class="theme">control</span><span class="theme">flash</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BG" data-name="glissa sunslayer" data-rank="77">
+      <td class="rank-col">#77</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/8/682b1b62-338a-49d1-9d4e-2d8ee2e6fc76.jpg?1783904544" alt="Glissa Sunslayer" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/ecc/122/glissa-sunslayer?utm_source=api" target="_blank" class="card-name">Glissa Sunslayer</a>
+            <div class="card-sub">{1}{B}{G} &middot; Legendary Creature — Phyrexian Zombie Elf</div>
+            <div class="oracle-preview" title="First strike, deathtouch | Whenever Glissa Sunslayer deals combat damage to a player, choose one — | • You draw a card and lose 1 life. | • Destroy target enchantment. | • Remove up to three counters from target permanent.">First strike, deathtouch | Whenever Glissa Sunslayer deals combat damage to a player, choose one — | • You draw a card and lose 1 life. | • ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BG</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>2,477</strong></td>
+      <td>#1,386</td>
+      <td><span class="theme">infect</span><span class="theme">deathtouch</span><span class="theme">sagas</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GU" data-name="uro, titan of nature's wrath" data-rank="78">
+      <td class="rank-col">#78</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/a/0/a0b6a71e-56cb-4d25-8f2b-7a4f1b60900d.jpg?1783931516" alt="Uro, Titan of Nature's Wrath" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/thb/229/uro-titan-of-natures-wrath?utm_source=api" target="_blank" class="card-name">Uro, Titan of Nature's Wrath</a>
+            <div class="card-sub">{1}{G}{U} &middot; Legendary Creature — Elder Giant</div>
+            <div class="oracle-preview" title="When Uro enters, sacrifice it unless it escaped. | Whenever Uro enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield. | Escape—{G}{G}{U}{U}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)">When Uro enters, sacrifice it unless it escaped. | Whenever Uro enters or attacks, you gain 3 life and draw a card, then you may put a land ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>2,437</strong></td>
+      <td>#1,604</td>
+      <td><span class="theme">lands-matter</span><span class="theme">ramp</span><span class="theme">landfall</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="BW" data-name="athreos, shroud-veiled" data-rank="79">
+      <td class="rank-col">#79</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/f/5/f50ffa76-f704-4d53-a15c-8316b07c1d12.jpg?1783909597" alt="Athreos, Shroud-Veiled" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/dsc/212/athreos-shroud-veiled?utm_source=api" target="_blank" class="card-name">Athreos, Shroud-Veiled</a>
+            <div class="card-sub">{4}{W}{B} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to white and black is less than seven, Athreos isn't a creature. | At the beginning of your end step, put a coin counter on another target creature. | Whenever a creature with a coin counter on it dies or is put into exile, return that card to the battlefield under your control.">Indestructible | As long as your devotion to white and black is less than seven, Athreos isn't a creature. | At the beginning of your end st...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BW</span></td>
+      <td>6</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>2,411</strong></td>
+      <td>#3,373</td>
+      <td><span class="theme">reanimator</span><span class="theme">control</span><span class="theme">aristocrats</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="BGRUW" data-name="tazri, stalwart survivor" data-rank="80">
+      <td class="rank-col">#80</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/2/2/227d0d7d-544b-4736-914d-10d5d752eb42.jpg?1783916528" alt="Tazri, Stalwart Survivor" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mat/6/tazri-stalwart-survivor?utm_source=api" target="_blank" class="card-name">Tazri, Stalwart Survivor</a>
+            <div class="card-sub">{2}{W} &middot; Legendary Creature — Human Warrior</div>
+            <div class="oracle-preview" title="Each creature you control has &quot;{T}: Add one mana of any of this creature's colors. Spend this mana only to activate an ability of a creature. Activate only if this creature has another activated ability.&quot; | {W}{U}{B}{R}{G}, {T}: Mill five cards. Put all creature cards with activated abilities that aren't mana abilities from among the milled cards into your hand.">Each creature you control has &quot;{T}: Add one mana of any of this creature's colors. Spend this mana only to activate an ability of a cre...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGRUW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>2,306</strong></td>
+      <td>#18,294</td>
+      <td><span class="theme">zirda-companion</span><span class="theme">activated-abilities</span><span class="theme">combo</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="indestructible" data-ci="GR" data-name="klothys, god of destiny" data-rank="81">
+      <td class="rank-col">#81</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/5/b/5b3c393c-3596-4bd9-a553-e0b03c2eb950.jpg?1783931520" alt="Klothys, God of Destiny" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/thb/220/klothys-god-of-destiny?utm_source=api" target="_blank" class="card-name">Klothys, God of Destiny</a>
+            <div class="card-sub">{1}{R}{G} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to red and green is less than seven, Klothys isn't a creature. | At the beginning of your first main phase, exile target card from a graveyard. If it was a land card, add {R} or {G}. Otherwise, you gain 2 life and Klothys deals 2 damage to each opponent.">Indestructible | As long as your devotion to red and green is less than seven, Klothys isn't a creature. | At the beginning of your first ma...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GR</span></td>
+      <td>3</td>
+      <td><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>2,230</strong></td>
+      <td>#5,271</td>
+      <td><span class="theme">burn</span><span class="theme">enchantress</span><span class="theme">group-slug</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="BGRUW" data-name="jegantha, the wellspring" data-rank="82">
+      <td class="rank-col">#82</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/7/9/79ec30d9-daf7-4f1d-ac16-4d11e8160d97.jpg?1783904538" alt="Jegantha, the Wellspring" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/ecc/125/jegantha-the-wellspring?utm_source=api" target="_blank" class="card-name">Jegantha, the Wellspring</a>
+            <div class="card-sub">{4}{R/G} &middot; Legendary Creature — Elemental Elk</div>
+            <div class="oracle-preview" title="Companion — No card in your starting deck has more than one of the same mana symbol in its mana cost. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.) | {T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.">Companion — No card in your starting deck has more than one of the same mana symbol in its mana cost. (If this card is your chosen companion...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BGRUW</span></td>
+      <td>5</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>1,790</strong></td>
+      <td>#3,796</td>
+      <td><span class="theme">mutate</span><span class="theme">combo</span><span class="theme">keruga-companion</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GU" data-name="doc aurlock, grizzled genius" data-rank="83">
+      <td class="rank-col">#83</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/6/f/6fc27b30-8c8e-434c-a72c-e1d409efc1ae.jpg?1783911796" alt="Doc Aurlock, Grizzled Genius" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/otj/201/doc-aurlock-grizzled-genius?utm_source=api" target="_blank" class="card-name">Doc Aurlock, Grizzled Genius</a>
+            <div class="card-sub">{G}{U} &middot; Legendary Creature — Bear Druid</div>
+            <div class="oracle-preview" title="Spells you cast from your graveyard or from exile cost {2} less to cast. | Plotting cards from your hand costs {2} less.">Spells you cast from your graveyard or from exile cost {2} less to cast. | Plotting cards from your hand costs {2} less.</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>2</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>1,611</strong></td>
+      <td>#2,546</td>
+      <td><span class="theme">foretell</span><span class="theme">flashback</span><span class="theme">spellslinger</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="GRW" data-name="huatli, poet of unity // roar of the fifth people" data-rank="84">
+      <td class="rank-col">#84</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/5/7/57df2563-18d4-4526-a8bc-0c114e6fd4d9.jpg?1783913751" alt="Huatli, Poet of Unity // Roar of the Fifth People" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/lci/189/huatli-poet-of-unity-roar-of-the-fifth-people?utm_source=api" target="_blank" class="card-name">Huatli, Poet of Unity // Roar of the Fifth People</a>
+            <div class="card-sub">{2}{G} &middot; Legendary Creature — Human Warrior Bard // Enchantment — Saga</div>
+            <div class="oracle-preview" title="When Huatli enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle. | {3}{R/W}{R/W}: Exile Huatli, then return her to the battlefield transformed under her owner's control. Activate only as a sorcery. // (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.) | I — Create two 3/3 green Dinosaur creature tokens. | II — This Saga gains &quot;Creatures you control have '{T}: Add {R}, {G}, or {W}.'&quot; | III — Search your library for a Dinosaur card, reveal it, put it into your hand, then shuffle. | IV — Dinosaurs you control gain double strike and trample until end of turn.">When Huatli enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle. | {3}{R/W}{R/W}: Exile Huatli...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GRW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>1,530</strong></td>
+      <td>#9,589</td>
+      <td><span class="theme">dinosaurs</span><span class="theme">ramp</span><span class="theme">aggro</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="GU" data-name="inga and esika" data-rank="85">
+      <td class="rank-col">#85</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/0/a/0aa97506-b943-4443-96b1-1b49f57d80aa.jpg?1783916948" alt="Inga and Esika" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mom/229/inga-and-esika?utm_source=api" target="_blank" class="card-name">Inga and Esika</a>
+            <div class="card-sub">{2}{G}{U} &middot; Legendary Creature — Human God</div>
+            <div class="oracle-preview" title="Creatures you control have vigilance and &quot;{T}: Add one mana of any color. Spend this mana only to cast a creature spell.&quot; | Whenever you cast a creature spell, if three or more mana from creatures was spent to cast it, draw a card.">Creatures you control have vigilance and &quot;{T}: Add one mana of any color. Spend this mana only to cast a creature spell.&quot; | Whenev...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>4</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>1,467</strong></td>
+      <td>#2,547</td>
+      <td><span class="theme">ramp</span><span class="theme">keruga-companion</span><span class="theme">tokens</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="RW" data-name="akiri, fearless voyager" data-rank="86">
+      <td class="rank-col">#86</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/f/a/fa135775-abcd-4a21-abb7-3aeb5a39df28.jpg?1783915617" alt="Akiri, Fearless Voyager" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/cmm/335/akiri-fearless-voyager?utm_source=api" target="_blank" class="card-name">Akiri, Fearless Voyager</a>
+            <div class="card-sub">{1}{R}{W} &middot; Legendary Creature — Kor Warrior</div>
+            <div class="oracle-preview" title="Whenever you attack a player with one or more equipped creatures, draw a card. | {W}: You may unattach an Equipment from a creature you control. If you do, tap that creature and it gains indestructible until end of turn.">Whenever you attack a player with one or more equipped creatures, draw a card. | {W}: You may unattach an Equipment from a creature you cont...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>1,459</strong></td>
+      <td>#2,102</td>
+      <td><span class="theme">equipment</span><span class="theme">aggro</span><span class="theme">voltron</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="RU" data-name="niv-mizzet, the firemind" data-rank="87">
+      <td class="rank-col">#87</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/3/9/395465b8-f5ed-4668-9e6a-82257150c52c.jpg?1783931145" alt="Niv-Mizzet, the Firemind" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/c20/225/niv-mizzet-the-firemind?utm_source=api" target="_blank" class="card-name">Niv-Mizzet, the Firemind</a>
+            <div class="card-sub">{2}{U}{U}{R}{R} &middot; Legendary Creature — Dragon Wizard</div>
+            <div class="oracle-preview" title="Flying | Whenever you draw a card, Niv-Mizzet deals 1 damage to any target. | {T}: Draw a card.">Flying | Whenever you draw a card, Niv-Mizzet deals 1 damage to any target. | {T}: Draw a card.</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RU</span></td>
+      <td>6</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>1,252</strong></td>
+      <td>#2,643</td>
+      <td><span class="theme">spellslinger</span><span class="theme">card-draw</span><span class="theme">burn</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="UW" data-name="vega, the watcher" data-rank="88">
+      <td class="rank-col">#88</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/2/8/28fced7f-3078-4a54-8f76-0ef14c732e97.jpg?1783928189" alt="Vega, the Watcher" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/khm/233/vega-the-watcher?utm_source=api" target="_blank" class="card-name">Vega, the Watcher</a>
+            <div class="card-sub">{1}{W}{U} &middot; Legendary Creature — Bird Spirit</div>
+            <div class="oracle-preview" title="Flying | Whenever you cast a spell from anywhere other than your hand, draw a card.">Flying | Whenever you cast a spell from anywhere other than your hand, draw a card.</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">UW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>1,207</strong></td>
+      <td>#2,518</td>
+      <td><span class="theme">foretell</span><span class="theme">control</span><span class="theme">spellslinger</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage indestructible" data-ci="RU" data-name="keranos, god of storms" data-rank="89">
+      <td class="rank-col">#89</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/a/b/ab70c262-37a9-4dcd-80bb-d4422368eade.jpg?1783939404" alt="Keranos, God of Storms" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/jou/151/keranos-god-of-storms?utm_source=api" target="_blank" class="card-name">Keranos, God of Storms</a>
+            <div class="card-sub">{3}{U}{R} &middot; Legendary Enchantment Creature — God</div>
+            <div class="oracle-preview" title="Indestructible | As long as your devotion to blue and red is less than seven, Keranos isn't a creature. | Reveal the first card you draw on each of your turns. Whenever you reveal a land card this way, draw a card. Whenever you reveal a nonland card this way, Keranos deals 3 damage to any target.">Indestructible | As long as your devotion to blue and red is less than seven, Keranos isn't a creature. | Reveal the first card you draw on ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">RU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>1,121</strong></td>
+      <td>#7,128</td>
+      <td><span class="theme">spellslinger</span><span class="theme">burn</span><span class="theme">control</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BG" data-name="honest rutstein" data-rank="90">
+      <td class="rank-col">#90</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/2/5/259ddf66-76af-4857-83c3-c812327a6e23.jpg?1783911793" alt="Honest Rutstein" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/otj/207/honest-rutstein?utm_source=api" target="_blank" class="card-name">Honest Rutstein</a>
+            <div class="card-sub">{1}{B}{G} &middot; Legendary Creature — Human Warlock</div>
+            <div class="oracle-preview" title="When Honest Rutstein enters, return target creature card from your graveyard to your hand. | Creature spells you cast cost {1} less to cast.">When Honest Rutstein enters, return target creature card from your graveyard to your hand. | Creature spells you cast cost {1} less to cast.</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BG</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>1,048</strong></td>
+      <td>#1,890</td>
+      <td><span class="theme">umori-companion</span><span class="theme">reanimator</span><span class="theme">graveyard</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="GU" data-name="troyan, gutsy explorer" data-rank="91">
+      <td class="rank-col">#91</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/7/2/72968bfe-0fa4-432f-9599-4c32cb143716.jpg?1783903743" alt="Troyan, Gutsy Explorer" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/soc/334/troyan-gutsy-explorer?utm_source=api" target="_blank" class="card-name">Troyan, Gutsy Explorer</a>
+            <div class="card-sub">{1}{G}{U} &middot; Legendary Creature — Vedalken Scout</div>
+            <div class="oracle-preview" title="{T}: Add {G}{U}. Spend this mana only to cast spells with mana value 5 or greater or spells with {X} in their mana costs. | {U}, {T}: Draw a card, then discard a card.">{T}: Add {G}{U}. Spend this mana only to cast spells with mana value 5 or greater or spells with {X} in their mana costs. | {U}, {T}: Draw a...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>3</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>923</strong></td>
+      <td>#5,643</td>
+      <td><span class="theme">ramp</span><span class="theme">keruga-companion</span><span class="theme">big-mana</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage indestructible" data-ci="BRU" data-name="tresserhorn's lord, returned" data-rank="92">
+      <td class="rank-col">#92</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/d/5/d58e9893-c05d-4ab0-93b8-b2754ed24e5d.jpg?1792741790" alt="Tresserhorn's Lord, Returned" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mbc/52/tresserhorns-lord-returned?utm_source=api" target="_blank" class="card-name">Tresserhorn's Lord, Returned</a>
+            <div class="card-sub">{2}{U}{B}{R} &middot; Legendary Creature — Zombie Noble</div>
+            <div class="oracle-preview" title="Trample, indestructible | When Tresserhorn's Lord enters, sacrifice him unless you sacrifice three creatures, pay 3 life, and have target opponent draw three cards. | Whenever you sacrifice a creature, draw a card.">Trample, indestructible | When Tresserhorn's Lord enters, sacrifice him unless you sacrifice three creatures, pay 3 life, and have target op...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BRU</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>670</strong></td>
+      <td>#25,858</td>
+      <td><span class="theme">aristocrats</span><span class="theme">sacrifice</span><span class="theme">tokens</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="tap-for-mana card-advantage" data-ci="UW" data-name="lavinia, foil to conspiracy" data-rank="93">
+      <td class="rank-col">#93</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/d/5/d5435866-d48b-496a-ba07-438163b71ae8.jpg?1783912574" alt="Lavinia, Foil to Conspiracy" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/clu/36/lavinia-foil-to-conspiracy?utm_source=api" target="_blank" class="card-name">Lavinia, Foil to Conspiracy</a>
+            <div class="card-sub">{1}{W/U}{W/U} &middot; Legendary Creature — Human Detective</div>
+            <div class="oracle-preview" title="Vigilance | Whenever you cast your second spell each turn, investigate. (Create a Clue token. It's an artifact with &quot;{2}, Sacrifice this token: Draw a card.&quot;) | {T}: Add {C}{C}. Activate only during an opponent's turn.">Vigilance | Whenever you cast your second spell each turn, investigate. (Create a Clue token. It's an artifact with &quot;{2}, Sacrifice thi...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">UW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-tap-for-mana">Tap for Mana</span><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>659</strong></td>
+      <td>#10,386</td>
+      <td><span class="theme">clues</span><span class="theme">artifacts</span><span class="theme">control</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage indestructible" data-ci="BG" data-name="sapling of colfenor" data-rank="94">
+      <td class="rank-col">#94</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/3/3/33c19062-9e1c-4cae-bb97-7ca9e4523593.jpg?1783927520" alt="Sapling of Colfenor" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/c21/228/sapling-of-colfenor?utm_source=api" target="_blank" class="card-name">Sapling of Colfenor</a>
+            <div class="card-sub">{3}{B/G}{B/G} &middot; Legendary Creature — Treefolk Shaman</div>
+            <div class="oracle-preview" title="Indestructible | Whenever Sapling of Colfenor attacks, reveal the top card of your library. If it's a creature card, you gain life equal to that card's toughness, lose life equal to its power, then put it into your hand.">Indestructible | Whenever Sapling of Colfenor attacks, reveal the top card of your library. If it's a creature card, you gain life equal to ...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BG</span></td>
+      <td>5</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span><span class="tag tag-indestructible">Indestructible</span></td>
+      <td class="decks-col"><strong>491</strong></td>
+      <td>#6,716</td>
+      <td><span class="theme">lifegain</span><span class="theme">toughness-matters</span><span class="theme">treefolk</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GU" data-name="thrasios, triton hero" data-rank="95">
+      <td class="rank-col">#95</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/2/1/21e27b91-c7f1-4709-aa0d-8b5d81b22a0a.jpg?1783937081" alt="Thrasios, Triton Hero" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/c16/46/thrasios-triton-hero?utm_source=api" target="_blank" class="card-name">Thrasios, Triton Hero</a>
+            <div class="card-sub">{G}{U} &middot; Legendary Creature — Merfolk Wizard</div>
+            <div class="oracle-preview" title="{4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card. | Partner (You can have two commanders if both have partner.)">{4}: Scry 1, then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card. | Pa...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GU</span></td>
+      <td>2</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>233</strong></td>
+      <td>#2,584</td>
+      <td><span class="theme">combo</span><span class="theme">ramp</span><span class="theme">lands-matter</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="BW" data-name="tymna the weaver" data-rank="96">
+      <td class="rank-col">#96</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/b/c/bc7cbe9b-324e-42b8-94e2-36e91cb32163.jpg?1783937081" alt="Tymna the Weaver" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/c16/48/tymna-the-weaver?utm_source=api" target="_blank" class="card-name">Tymna the Weaver</a>
+            <div class="card-sub">{1}{W}{B} &middot; Legendary Creature — Human Cleric</div>
+            <div class="oracle-preview" title="Lifelink | At the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards. | Partner (You can have two commanders if both have partner.)">Lifelink | At the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt c...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">BW</span></td>
+      <td>3</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>184</strong></td>
+      <td>#4,148</td>
+      <td><span class="theme">lifegain</span><span class="theme">aggro</span><span class="theme">clerics</span></td>
+    </tr>
+    <tr class="cmd-row" data-tags="card-advantage" data-ci="GR" data-name="kogla and yidaro" data-rank="97">
+      <td class="rank-col">#97</td>
+      <td class="card-col">
+        <div class="card-cell">
+          <img src="https://cards.scryfall.io/normal/front/b/7/b760ebdf-bea6-4c43-a187-4a02ebf95ebf.jpg?1783916942" alt="Kogla and Yidaro" class="thumb" loading="lazy" />
+          <div>
+            <a href="https://scryfall.com/card/mom/244/kogla-and-yidaro?utm_source=api" target="_blank" class="card-name">Kogla and Yidaro</a>
+            <div class="card-sub">{2}{R}{R}{G}{G} &middot; Legendary Creature — Ape Dinosaur Turtle</div>
+            <div class="oracle-preview" title="When Kogla and Yidaro enters, choose one — | • It gains trample and haste until end of turn. | • It fights target creature you don't control. | {2}{R}{G}, Discard this card: Destroy up to one target artifact or enchantment. Shuffle this card into your library from your graveyard, then draw a card.">When Kogla and Yidaro enters, choose one — | • It gains trample and haste until end of turn. | • It fights target creature you don't control...</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="ci-badge">GR</span></td>
+      <td>6</td>
+      <td><span class="tag tag-card-advantage">Card Advantage</span></td>
+      <td class="decks-col"><strong>131</strong></td>
+      <td>#2,611</td>
+      <td><span class="theme">apes</span><span class="theme">dinosaurs</span><span class="theme">fight</span></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+let currentFilter = 'all';
+function filterRows(mode, btn) {
+  currentFilter = mode;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applySearch();
+}
+function applySearch() {
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  document.querySelectorAll('.cmd-row').forEach(row => {
+    const tags = row.dataset.tags;
+    const rank = parseInt(row.dataset.rank, 10);
+    const name = row.dataset.name;
+    const ci = row.dataset.ci.toLowerCase();
+    let show = true;
+    if (currentFilter === 'top20' && rank > 20) show = false;
+    else if (currentFilter !== 'all' && currentFilter !== 'top20' && !tags.includes(currentFilter)) show = false;
+    if (q && !name.includes(q) && !ci.includes(q)) show = false;
+    row.classList.toggle('hidden', !show);
+  });
+}
+</script>
+</body>
+</html>

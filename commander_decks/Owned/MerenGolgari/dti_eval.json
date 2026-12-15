@@ -1,17 +1,17 @@
 {
   "grades": {
-    "r1": "B",
+    "r1": "A",
     "r2": "A",
-    "a1": "B",
-    "a2": "B",
+    "a1": "S",
+    "a2": "A",
     "p1": "B",
     "p2": "B",
     "p3": "B",
-    "i1": "B",
-    "i2": "B",
+    "i1": "C",
+    "i2": "A",
     "s1": "B",
     "s2": "A",
-    "s3": "C"
+    "s3": "B"
   },
   "justifications": {
     "r1": "Green land ramp and sacrifice mana dorks (Sakura-Tribe Elder, Steve loop).",

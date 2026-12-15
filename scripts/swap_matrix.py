@@ -33,6 +33,11 @@ import re
 import time
 import json
 import argparse
+
+try:
+    from dti_evaluator import KNOWN_GAME_CHANGERS, PERMANENT_FAST_MANA_GCS
+except ImportError:
+    from scripts.dti_evaluator import KNOWN_GAME_CHANGERS, PERMANENT_FAST_MANA_GCS
 from pathlib import Path
 from typing import List, Dict, Tuple, Optional, Any
 
@@ -174,7 +179,8 @@ def get_card_info(name: str) -> Dict[str, Any]:
         "oracle_text": oracle,
         "colors": data.get("colors", []),
         "color_identity": data.get("color_identity", []),
-        "game_changer": bool(data.get("game_changer", False)),
+        "game_changer": data.get("name", name).lower().strip() in KNOWN_GAME_CHANGERS,
+        "is_fast_mana_gc": data.get("name", name).lower().strip() in PERMANENT_FAST_MANA_GCS,
         "usd": usd_str,
         "scryfall_uri": data.get("scryfall_uri", f"https://scryfall.com/search?q=!\"{name}\""),
         "image_uri": img or "https://cards.scryfall.io/back.jpg",
@@ -309,6 +315,7 @@ def calculate_metrics(cards_data: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
     game_changers = [c["name"] for c in cards_data if c["game_changer"]]
+    fast_mana_gcs = [c["name"] for c in cards_data if c.get("is_fast_mana_gc", False)]
 
     total_price = 0.0
     for c in cards_data:
@@ -325,6 +332,7 @@ def calculate_metrics(cards_data: List[Dict[str, Any]]) -> Dict[str, Any]:
         "pips": pips,
         "types": types,
         "game_changers": game_changers,
+        "fast_mana_gcs": fast_mana_gcs,
         "total_price": total_price
     }
 
@@ -381,6 +389,15 @@ def audit_rules(deck_data: List[Dict[str, Any]],
                 "message": "Filter mana rock (Signet) prohibited by permanent project rule in GEMINI.md."
             })
 
+        # 3b. Permanent Fast Mana Game Changer check (Dec 14, 2026)
+        if c.get("is_fast_mana_gc") and bracket <= 3:
+            notes.append({
+                "severity": "CRITICAL",
+                "card": c["name"],
+                "category": "Bracket Violation (Fast Mana GC)",
+                "message": "Permanent Fast Mana Game Changer is banned in Brackets 1-3 (requires Bracket 4+)."
+            })
+
         # 4. CR 302.6 Summoning sickness on tap abilities
         has_tap_ability = "{t}" in oracle_lower or "{t}:" in oracle_lower
         is_or_creates_creature = (c["is_creature"] or "becomes a creature" in oracle_lower or
@@ -432,7 +449,16 @@ def generate_html_matrix(output_path: Path,
 
     gc_pre_cnt = len(pre_metrics["game_changers"])
     gc_post_cnt = len(post_metrics["game_changers"])
-    gc_status = "PASS" if (bracket > 3 or gc_post_cnt <= 3) else "EXCEEDED"
+    fm_post_cnt = len(post_metrics.get("fast_mana_gcs", []))
+    if bracket <= 2:
+        gc_limit_str, gc_ok = "0", (gc_post_cnt == 0 and fm_post_cnt == 0)
+    elif bracket == 3:
+        gc_limit_str, gc_ok = "3", (gc_post_cnt <= 3 and fm_post_cnt == 0)
+    elif bracket == 4:
+        gc_limit_str, gc_ok = "6", (gc_post_cnt <= 6 and fm_post_cnt <= 3)
+    else:
+        gc_limit_str, gc_ok = "Unlimited", True
+    gc_status = "PASS" if gc_ok else "EXCEEDED"
     gc_class = "positive" if gc_status == "PASS" else "critical"
 
     price_diff = post_metrics["total_price"] - pre_metrics["total_price"]
@@ -754,8 +780,8 @@ def generate_html_matrix(output_path: Path,
       </div>
       <div class="metric-card">
         <div class="metric-title">Game Changers (Bracket {bracket})</div>
-        <div class="metric-value {gc_class}">{gc_post_cnt} / 3</div>
-        <div class="metric-sub">Status: {gc_status} (Pre: {gc_pre_cnt})</div>
+        <div class="metric-value {gc_class}">{gc_post_cnt} / {gc_limit_str}</div>
+        <div class="metric-sub">Fast Mana: {fm_post_cnt} | Status: {gc_status} (Pre: {gc_pre_cnt})</div>
       </div>
       <div class="metric-card">
         <div class="metric-title">Deck Size & Balance</div>
@@ -1032,12 +1058,21 @@ def main():
     cmc_diff = post_metrics["avg_cmc"] - pre_metrics["avg_cmc"]
     sign = "+" if cmc_diff > 0 else ""
     gc_cnt = len(post_metrics["game_changers"])
+    fm_cnt = len(post_metrics.get("fast_mana_gcs", []))
+    if bracket <= 2:
+        gc_cap, gc_pass = "0", (gc_cnt == 0 and fm_cnt == 0)
+    elif bracket == 3:
+        gc_cap, gc_pass = "3 (0 Fast Mana)", (gc_cnt <= 3 and fm_cnt == 0)
+    elif bracket == 4:
+        gc_cap, gc_pass = "6 (Max 3 Fast Mana)", (gc_cnt <= 6 and fm_cnt <= 3)
+    else:
+        gc_cap, gc_pass = "Unlimited", True
 
     print(f"\n#### 📊 Delta Dashboard")
     print(f"* **Avg CMC:** {pre_metrics['avg_cmc']:.2f} ➔ {post_metrics['avg_cmc']:.2f} ({sign}{cmc_diff:.2f})")
     print(f"* **Curve Shift:** 0-1: {pre_metrics['curve']['0-1']}➔{post_metrics['curve']['0-1']} | 2: {pre_metrics['curve']['2']}➔{post_metrics['curve']['2']} | 3: {pre_metrics['curve']['3']}➔{post_metrics['curve']['3']} | 4: {pre_metrics['curve']['4']}➔{post_metrics['curve']['4']} | 5: {pre_metrics['curve']['5']}➔{post_metrics['curve']['5']} | 6+: {pre_metrics['curve']['6+']}➔{post_metrics['curve']['6+']}")
     print(f"* **Type Balance:** Creatures: {pre_metrics['types']['Creature']}➔{post_metrics['types']['Creature']} | Artifacts: {pre_metrics['types']['Artifact']}➔{post_metrics['types']['Artifact']} | Lands: {post_metrics['types']['Land']}")
-    print(f"* **Game Changers:** {gc_cnt} / 3 ({', '.join(post_metrics['game_changers']) or 'None'}) — {'Bracket 3 Compliant' if gc_cnt <= 3 else 'EXCEEDS BRACKET 3 LIMIT'}")
+    print(f"* **Game Changers:** {gc_cnt} / {gc_cap} ({', '.join(post_metrics['game_changers']) or 'None'}) - {'Bracket ' + str(bracket) + ' Compliant' if gc_pass else 'EXCEEDS BRACKET ' + str(bracket) + ' LIMIT'}")
     price_diff = post_metrics["total_price"] - pre_metrics["total_price"]
     psign = "+" if price_diff > 0 else ""
     print(f"* **Est. Value Impact:** {psign}${price_diff:.2f} (${pre_metrics['total_price']:.2f} ➔ ${post_metrics['total_price']:.2f})")

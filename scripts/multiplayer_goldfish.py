@@ -1016,10 +1016,10 @@ BRACKET_TARGET_TURNS = {
 
 BRACKET_NAMES = {
     1: "Bracket 1 (Exhibition)",
-    2: "Bracket 2 (Core)",
-    3: "Bracket 3 (Upgraded)",
-    4: "Bracket 4 (Optimized)",
-    5: "Bracket 5 (cEDH)"
+    2: "Bracket 2 (Battlecruiser)",
+    3: "Bracket 3 (Clash)",
+    4: "Bracket 4 (High-Power)",
+    5: "Bracket 5 (Unlimited)"
 }
 
 def run_sims(deck_data: List[CardData], commander: CardData,

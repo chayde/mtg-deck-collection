@@ -110,8 +110,8 @@ In Commander, **initiative and the turn clock dominate passive insurance**. A de
 ├───────────────────────────────┬────┬───┬───┬───┬───┬───────────────────┤
 │ Group                         │ S  │ A │ B │ C │ F │ Max Contribution  │
 ├───────────────────────────────┼────┼───┼───┼───┼───┼───────────────────┤
-│ Terminal Clock (R1, A2, P1, P2│ 10 │ 5 │ 2 │ 1 │ 0 │ 4 × 10 = 40 pts   │
-│ Execution Modifiers (6)       │  8 │ 4 │ 2 │ 1 │ 0 │ 6 ×  8 = 48 pts   │
+│ Terminal Clock (R1, A2, P1, P2│ 10 │ 6 │ 3 │ 1 │ 0 │ 4 × 10 = 40 pts   │
+│ Execution Modifiers (6)       │  8 │ 5 │ 2 │ 1 │ 0 │ 6 ×  8 = 48 pts   │
 │   (R2, A1, P3, I1, I2, S1)    │    │   │   │   │   │                   │
 │ Contingency Buffers (S2, S3)  │  4 │ 2 │ 1 │ 0 │ 0 │ 2 ×  4 =  8 pts   │
 ├───────────────────────────────┴────┴───┴───┴───┴───┼───────────────────┤
@@ -142,18 +142,24 @@ $$\text{Suppression} = R1 + I2 + I1 + P1 + S3$$
 ## 6. Calibrated Bracket Thresholds & Hard Gates
 
 A deck's final bracket is determined by combining:
-1. **WotC Bracket Guidelines (Floor):** Game Changers count, Mass Land Denial, and chaining extra turns define the statutory floor. **DTI can only push a deck UP, never down.**
+1. **WotC Statutory Bracket Gates (Floor - Updated Dec 14, 2026):**
+   - **Any Game Changer:** Minimum **Bracket 3 (Clash)**.
+   - **Any Permanent Fast Mana Game Changer** (Ancient Tomb, Chrome Mox, Gaea's Cradle, Gemstone Caverns, Grim Monolith, Lion's Eye Diamond, Mana Vault, Mishra's Workshop, Mox Amber, Mox Diamond, Mox Opal, Serra's Sanctum): Minimum **Bracket 4 (High-Power)**.
+   - **Any 2-Card Combo or Intentional Multiple Extra Turns:** Minimum **Bracket 4 (High-Power)**.
+   - **4-6 Game Changers or 2-3 Permanent Fast Mana Game Changers:** Minimum **Bracket 4 (High-Power)**.
+   - **7+ Game Changers, 4+ Permanent Fast Mana Game Changers, or Mass Land Denial (MLD):** Minimum **Bracket 5 (Unlimited)**.
+   - **Rule:** **DTI can only push a deck UP, never down.**
 2. **Overall Threat Score Thresholds:**
    * **Bracket 1 (Exhibition):** `< 16` *(Requires deliberate thematic restriction or self-imposed handicap)*
-   * **Bracket 2 (Core / Precon):** `16 – 31`
-   * **Bracket 3 (Upgraded Casual):** `32 – 51`
-   * **Bracket 4 (Optimized):** `52 – 67`
-   * **Bracket 5 (cEDH):** `68 – 96` *(Requires supported competitive construction)*
-3. **The 4 Hard Gates (Mechanical Overrides):**
-   * **The Velocity Gate ($\ge 28 \rightarrow$ Min Bracket 4):** Any deck with a Velocity Vector $\ge 28$ is promoted to Bracket 4 regardless of its total score. A clock this fast breaks casual tables.
-   * **The Early Finish Gate (Zero-Untap Override / Early Combo Finish $\rightarrow$ Min Bracket 4):** Promotes to Bracket 4 if a deck eliminates all opponents or establishes a game-ending lockout by **Turn 5** ($P1 = S$, or $P1/A2 \in \{S, A\}$ paired with $P2 = S$), OR if an Aggro-Combo deck achieves Turn 5 onset ($P1: A$) with 1 response cycle ($P2: A$) using compact infinite loops to close the game on Turn 5–6 (violating WotC Bracket 3's Turn 7 earliest win ceiling). Decks with Turn 5 onset that rely on fair combat damage without infinite combos (*TheHive*) afford interactive blocks and remain in Bracket 3.
-   * **The Suppression Gate (Oppression Quarantine $\rightarrow$ Min Bracket 4):** Any deck deploying hard asymmetric locks or total resource denial ($I2 = S$, such as *Winter Orb*, *Static Orb*, *Stasis*, or early hard lockouts) is quarantined to Bracket 4. High-powered recurring attrition ($I2: A$, such as *Maha, Its Feathers Night* + sweepers, *Archon of Cruelty*, or *Grave Pact* engines) contributes 4 points to Threat Score and elevates the Suppression Vector (e.g. 20/40), but remains 100% legal in Bracket 3 as long as the deck's aggregate Threat Score stays within the Bracket 3 band ($\le 51/96$).
-   * **The cEDH Gate ($\rightarrow$ Min Bracket 5):** If Peak Vector ($\text{Velocity}$ or $\text{Suppression}$) $\ge 40$, threat onset $P1 \in \{S, A\}$, and completion $P2 = S$ (0 opponent untap steps), the deck is promoted to Bracket 5 even if its aggregate score is under 68.
+   * **Bracket 2 (Battlecruiser):** `16 - 31`
+   * **Bracket 3 (Clash):** `32 - 41`
+   * **Bracket 4 (High-Power):** `42 - 67` *(Confirmed Bracket 4 line = 42 in Threat Index 7.0)*
+   * **Bracket 5 (Unlimited):** `68 - 96` *(Includes cEDH and any unrestricted build-to-win lists)*
+3. **The 4 Mechanical Hard Gates (DTI Overrides):**
+   * **The Velocity Gate (>= 28 -> Min Bracket 4):** Any deck with a Velocity Vector >= 28 is promoted to Bracket 4 regardless of its total score. A clock this fast breaks casual tables.
+   * **The Early Finish Gate (Zero-Untap Override / Early Combo Finish -> Min Bracket 4):** Promotes to Bracket 4 if a deck eliminates all opponents or establishes a game-ending lockout by **Turn 5** (`P1 = S`, or `P1/A2 in {S, A}` paired with `P2 = S`), OR if an Aggro-Combo deck achieves Turn 5 onset (`P1: A`) with 1 response cycle (`P2: A`) using compact infinite loops to close the game on Turn 5-6.
+   * **The Suppression Gate (Oppression Quarantine -> Min Bracket 4):** Any deck deploying hard asymmetric locks or total resource denial (`I2 = S`, such as *Winter Orb*, *Static Orb*, *Stasis*, or early hard lockouts) is quarantined to at least Bracket 4 (and Bracket 5 if classified as MLD). High-powered recurring attrition (`I2: A`, such as *Maha, Its Feathers Night* + sweepers, *Archon of Cruelty*, or *Grave Pact* engines) contributes 4 points to Threat Score and elevates the Suppression Vector, remaining legal in Bracket 3 as long as the aggregate Threat Score stays `<= 41/96`.
+   * **The Unlimited / cEDH Gate (-> Min Bracket 5):** If Peak Vector (`Velocity` or `Suppression`) >= 40, threat onset `P1 in {S, A}`, and completion `P2 = S` (0 opponent untap steps), the deck is promoted to Bracket 5 even if its aggregate score is under 68.
 
 ---
 

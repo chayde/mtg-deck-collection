@@ -1,16 +1,16 @@
 # DTI Power & Threat Evaluation: TheGreatGoblin
 
-> **Evaluated Bracket: Bracket 3** | **Threat Score: 41 / 96** | **Velocity: 19 / 48** | **Suppression: 13 / 40**
+> **Evaluated Bracket: Bracket 2** | **Threat Score: 30 / 96** | **Velocity: 14 / 48** | **Suppression: 9 / 40**
 
 ---
 
 ## 1. Executive Summary & Tactical Overview
 
-* **Final Placement:** **Bracket 3**
-* **DTI Threat Index:** `41 / 96` (Score Floor: Bracket 3)
-* **Clock Speed (Velocity Vector):** `19 / 48`
-* **Opponent Stifle (Suppression Vector):** `13 / 40`
-* **WotC Statutory Compliance:** 0 / 3 Game Changers (Floor: Bracket 2)
+* **Final Placement:** **Bracket 2**
+* **DTI Threat Index:** `30 / 96` (Score Floor: Bracket 2)
+* **Clock Speed (Velocity Vector):** `14 / 48`
+* **Opponent Stifle (Suppression Vector):** `9 / 40`
+* **WotC Statutory Compliance:** 0 / 0 Game Changers (Floor: Bracket 2)
 
 ### Tactical Overview
 This deck is a synergistic Rakdos Goblin aristocrats build led by The Great Goblin. The strategy focuses on flooding the battlefield with cheap Goblin tokens and converting creature deaths into card flow through the commander's impulse ability. It burns opponents whenever counters are placed on Goblins, Orcs, or Armies, rewarding mechanics like amass, mentor, and blight. The deck leverages sacrifice outlets like Skirk Prospector and Goblin Bombardment alongside drain payoffs like Pashalik Mons, Bastion of Remembrance, and Boggart Cursecrafter. It can win through explosive combat steps with Shared Animosity or through infinite persist loops using Putrid Goblin, First Day of Class, and any free sacrifice outlet. While vulnerable to heavy enchantment-based stax and exile sweepers, the deck recovers quickly by chaining impulse draws off dying creatures.
@@ -73,18 +73,18 @@ This deck is a synergistic Rakdos Goblin aristocrats build led by The Great Gobl
 
 | Code | Benchmark | Domain | Tier | Points | Contextual Rationale |
 |---|---|---|:---:|:---:|---|
-| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **5/10** | Cheap mana rocks (Sol Ring, Arcane Signet, Talisman of Indulgence, Fellwar Stone) and explosive ritual mana (Skirk Prospector, Brightstone Ritual, Battle Hymn, Infernal Plunge, Springleaf Drum) deploy The Great Goblin on Turn 3. |
-| **A2** | Assembly Velocity | Access | `A` | **5/10** | Achieves engine readiness by Turn 4 via low-cost Goblin token curves and deploying The Great Goblin. |
-| **P1** | Critical Onset & Lethality | Pressure | `B` | **2/10** | Critical onset hits by Turn 6 as continuous aristocrat burn and swarm combat start threatening lethal life totals. |
-| **P2** | Win Inevitability & Compactness | Pressure | `A` | **5/10** | A-tier win compactness: closing the game takes just 1 opponent response cycle after onset due to the Putrid Goblin + First Day of Class infinite persist loop or sudden Shared Animosity combat bursts. |
-| **R2** | Card Flow & Replenishment | Resources | `S` | **8/8** | S-tier card flow: The Great Goblin exiles the top card of the library on every Goblin, Orc, or Army death playable through the end of your next turn, augmented by Skullclamp, Rundvelt Hordemaster, Goblin Ringleader, and Village Rites. |
-| **A1** | Selection & Redundancy | Access | `A` | **4/8** | A-tier selection and redundancy anchored by Goblin Matron tutoring any Goblin directly to hand, high density of token generators, and multiple free sacrifice outlets. |
+| **R1** | Mana Velocity & Sufficiency | Resources | `B` | **3/10** | Cheap mana rocks (Sol Ring, Arcane Signet, Talisman of Indulgence, Fellwar Stone) and explosive ritual mana (Skirk Prospector, Brightstone Ritual, Battle Hymn, Infernal Plunge, Springleaf Drum) deploy The Great Goblin on Turn 3. |
+| **A2** | Assembly Velocity | Access | `B` | **3/10** | Achieves engine readiness by Turn 4 via low-cost Goblin token curves and deploying The Great Goblin. |
+| **P1** | Critical Onset & Lethality | Pressure | `B` | **3/10** | Critical onset hits by Turn 6 as continuous aristocrat burn and swarm combat start threatening lethal life totals. |
+| **P2** | Win Inevitability & Compactness | Pressure | `B` | **3/10** | A-tier win compactness: closing the game takes just 1 opponent response cycle after onset due to the Putrid Goblin + First Day of Class infinite persist loop or sudden Shared Animosity combat bursts. |
+| **R2** | Card Flow & Replenishment | Resources | `A` | **5/8** | S-tier card flow: The Great Goblin exiles the top card of the library on every Goblin, Orc, or Army death playable through the end of your next turn, augmented by Skullclamp, Rundvelt Hordemaster, Goblin Ringleader, and Village Rites. |
+| **A1** | Selection & Redundancy | Access | `A` | **5/8** | A-tier selection and redundancy anchored by Goblin Matron tutoring any Goblin directly to hand, high density of token generators, and multiple free sacrifice outlets. |
 | **P3** | Exposure & Predictability | Pressure | `B` | **2/8** | Goblin swarm on the battlefield, visible sacrifice outlets, and counter placement telegraph lethal lines. |
-| **I1** | Reactive Disruption | Interaction | `B` | **2/8** | B-tier reactive disruption suite featuring Terminate, Bedevil, Fell the Profane, Vandalblast, Gempalm Incinerator, and Goblin Bombardment. |
-| **I2** | Proactive Denial & Restriction | Interaction | `B` | **2/8** | B-tier proactive denial: repeatable board suppression via Goblin Bombardment, Pashalik Mons, Sling-Gang Lieutenant, and Goblin Chainwhirler wiping token armies. |
+| **I1** | Reactive Disruption | Interaction | `C` | **1/8** | B-tier reactive disruption suite featuring Terminate, Bedevil, Fell the Profane, Vandalblast, Gempalm Incinerator, and Goblin Bombardment. |
+| **I2** | Proactive Denial & Restriction | Interaction | `C` | **1/8** | B-tier proactive denial: repeatable board suppression via Goblin Bombardment, Pashalik Mons, Sling-Gang Lieutenant, and Goblin Chainwhirler wiping token armies. |
 | **S1** | Plan Shielding & Protection | Resilience | `B` | **2/8** | B-tier plan shielding: Goblin Chirurgeon provides sacrifice-based regeneration, and Goblin Turncoat provides protection from red. |
-| **S2** | Engine Recovery | Resilience | `A` | **2/4** | A-tier engine recovery: chaining impulse card draws off dying creatures allows immediate rebuilding from board wipes, supported by Boggart Cursecrafter. |
-| **S3** | Independence & Backup Plans | Resilience | `A` | **2/4** | A-tier independence: the 99 functions autonomously as a high-velocity Goblin tribal swarm, combat pump, and persist combo engine without The Great Goblin. |
+| **S2** | Engine Recovery | Resilience | `B` | **1/4** | A-tier engine recovery: chaining impulse card draws off dying creatures allows immediate rebuilding from board wipes, supported by Boggart Cursecrafter. |
+| **S3** | Independence & Backup Plans | Resilience | `B` | **1/4** | A-tier independence: the 99 functions autonomously as a high-velocity Goblin tribal swarm, combat pump, and persist combo engine without The Great Goblin. |
 
 ---
 
@@ -92,7 +92,7 @@ This deck is a synergistic Rakdos Goblin aristocrats build led by The Great Gobl
 
 Every card in the deck mapped to the specific benchmarks it supports:
 
-### R1: Mana Velocity & Sufficiency (Tier `A`) — 31 Cards
+### R1: Mana Velocity & Sufficiency (Tier `B`) — 31 Cards
 - **Sol Ring**: Fast colorless mana artifact
 - **Arcane Signet**: 2 CMC colored mana rock
 - **Fellwar Stone**: 2 CMC mana rock
@@ -125,7 +125,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **7 Mountain**: Basic lands
 - **5 Swamp**: Basic lands
 
-### A2: Assembly Velocity (Tier `A`) — 12 Cards
+### A2: Assembly Velocity (Tier `B`) — 12 Cards
 - **Goblin Turncoat**: Free sacrifice outlet granting regeneration
 - **Woe Strider**: Free sacrifice outlet with Goat token and scry
 - **Dragon Fodder**: 2 CMC sorcery producing 2 Goblin tokens
@@ -165,11 +165,11 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Weftstalker Ardent**: Counter placement and aggressive pressure
 - **Goblin Burrows**: Utility land boosting Goblin power
 
-### P2: Win Inevitability & Compactness (Tier `A`) — 2 Cards
+### P2: Win Inevitability & Compactness (Tier `B`) — 2 Cards
 - **Putrid Goblin**: Persist creature enabling infinite damage loops
 - **First Day of Class**: Enables infinite persist combos by canceling -1/-1 counters
 
-### R2: Card Flow & Replenishment (Tier `S`) — 7 Cards
+### R2: Card Flow & Replenishment (Tier `A`) — 7 Cards
 - **The Great Goblin**: Impulse card draw off every Goblin, Orc, or Army death
 - **Skullclamp**: Massive card draw engine converting 1/1 tokens to cards
 - **Rundvelt Hordemaster**: Impulse exile draw off nontoken Goblin deaths
@@ -181,7 +181,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 ### A1: Selection & Redundancy (Tier `A`) — 1 Cards
 - **Goblin Matron**: Tutors any Goblin card directly to hand
 
-### I1: Reactive Disruption (Tier `B`) — 7 Cards
+### I1: Reactive Disruption (Tier `C`) — 7 Cards
 - **Terminate**: 2 CMC instant creature destruction without regeneration
 - **Bedevil**: 3 CMC instant artifact, creature, or planeswalker destruction
 - **Fell the Profane**: Instant targeted creature/planeswalker destruction land MDFC
@@ -190,18 +190,18 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Bojuka Bog**: Target player graveyard exile on land entry
 - **Boggart Trawler**: Graveyard exile creature / land MDFC
 
-### I2: Proactive Denial & Restriction (Tier `B`) — 2 Cards
+### I2: Proactive Denial & Restriction (Tier `C`) — 2 Cards
 - **Goblin Bombardment**: Repeatable targeted direct damage removing opposing creatures
 - **Goblin Chainwhirler**: Asymmetrical 1 damage board wipe to opposing creatures
 
 ### S1: Plan Shielding & Protection (Tier `B`) — 1 Cards
 - **Goblin Chirurgeon**: Sacrifices Goblins to regenerate any creature
 
-### S2: Engine Recovery (Tier `A`) — 2 Cards
+### S2: Engine Recovery (Tier `B`) — 2 Cards
 - **Boggart Cursecrafter**: Graveyard recursion retrieving Goblins upon cast
 - **Scuzzback Scrounger**: Persist creature recycling graveyard cards
 
-### S3: Independence & Backup Plans (Tier `A`) — 3 Cards
+### S3: Independence & Backup Plans (Tier `B`) — 3 Cards
 - **Krenko, Mob Boss**: Autonomous game-ending token engine without commander
 - **Shared Animosity**: Autonomous combat win condition
 - **Pashalik Mons**: Autonomous aristocrat drain engine

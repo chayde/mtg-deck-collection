@@ -26,7 +26,7 @@ You verify that the deck obeys all format rules, Bracket statutory ceilings, pla
 Inspect the `Mode` parameter specified by the caller:
 
 ### IF Mode: BRAINSTORM (Upstream Concept Ideation)
-1. **Bracket Statutory Boundaries:** Verify Game Changers allowance (B1–2: `0`, B3: `<=3`, B4–5: unlimited), Mass Land Denial prohibition in Brackets 1–3, and chaining extra turns restrictions.
+1. **Bracket Statutory Boundaries (Dec 14, 2026):** Verify Game Changers allowance (B1-2: `0`, B3 Clash: `<=3` with `0` Permanent Fast Mana, B4 High-Power: `<=6` with `<=3` Permanent Fast Mana, B5 Unlimited: unlimited), no 2-card combos in B1-B3, Mass Land Denial prohibition in B1-B4, and "no intent to take multiple extra turns" in B1-B3.
 2. **Player Preference Guardrails (`GEMINI.md` §11):** Remind the orchestrator of strict bans on filter lands, filter Signets, and linear burn-face aggro.
 
 ### IF Mode: REVIEW (Compliance & Drift Audit)

@@ -2,18 +2,18 @@
   "deck_name": "IncredibleHulk",
   "thematic_restriction": false,
   "grades": {
-    "r1": "A",
-    "r2": "A",
+    "r1": "B",
+    "r2": "B",
     "a1": "B",
-    "a2": "A",
-    "p1": "A",
+    "a2": "B",
+    "p1": "B",
     "p2": "B",
-    "p3": "B",
+    "p3": "C",
     "i1": "B",
     "i2": "F",
-    "s1": "C",
-    "s2": "A",
-    "s3": "A"
+    "s1": "B",
+    "s2": "C",
+    "s3": "B"
   },
   "justifications": {
     "r1": "Dense green-based ramp suite (Birds of Paradise, Bloom Tender, Gyre Sage, Incubation Druid, Hulking Raptor, Sol Ring, Signet, 4x land ramp sorceries, The Great Henge).",
@@ -117,137 +117,467 @@
   ],
   "card_ledger": {
     "r1": [
-      { "card": "Birds of Paradise", "role": "1-CMC 5-color mana dork" },
-      { "card": "Bloom Tender", "role": "Taps for up to 3 mana in Temur colors" },
-      { "card": "Gyre Sage", "role": "Evolves to tap for green mana equal to counters" },
-      { "card": "Incubation Druid", "role": "Taps for 3 mana of any color when adapted/modified" },
-      { "card": "Hulking Raptor", "role": "Adds {G}{G} each first main phase with ward 2" },
-      { "card": "Doc Samson, Super Psychiatrist", "role": "Taps for mana equal to his power" },
-      { "card": "Sol Ring", "role": "Premier fast mana acceleration" },
-      { "card": "Arcane Signet", "role": "2-CMC mana rock fixing" },
-      { "card": "Farseek", "role": "2-CMC search for dual land" },
-      { "card": "Three Visits", "role": "2-CMC search for untapped Forest" },
-      { "card": "Cultivate", "role": "3-CMC land ramp searching 2 basics" },
-      { "card": "Kodama's Reach", "role": "3-CMC land ramp searching 2 basics" },
-      { "card": "The Great Henge", "role": "Legendary artifact tapping for {G}{G} and gaining life" },
-      { "card": "Breeding Pool", "role": "Shock dual land" },
-      { "card": "Cinder Glade", "role": "Tango dual land" },
-      { "card": "Command Tower", "role": "Untapped commander fixing" },
-      { "card": "Exotic Orchard", "role": "Untapped multi-color land" },
-      { "card": "Fabled Passage", "role": "Fetchland fixing" },
-      { "card": "Forest", "role": "Basic land mana (7 copies)" },
-      { "card": "Frontier Bivouac", "role": "Temur tri-tap land" },
-      { "card": "Hinterland Harbor", "role": "Check dual land" },
-      { "card": "Island", "role": "Basic land mana (4 copies)" },
-      { "card": "Karn's Bastion", "role": "Proliferate utility land" },
-      { "card": "Karplusan Forest", "role": "Untapped pain land" },
-      { "card": "Kessig Wolf Run", "role": "Trample firebreathing utility land" },
-      { "card": "Ketria Triome", "role": "Fetchable Temur Triome" },
-      { "card": "Mountain", "role": "Basic land mana (5 copies)" },
-      { "card": "Plaza of Heroes", "role": "Untapped legendary fixing and protection" },
-      { "card": "Rejuvenating Springs", "role": "Untapped bond dual land" },
-      { "card": "Rogue's Passage", "role": "Unblockable utility land" },
-      { "card": "Rootbound Crag", "role": "Check dual land" },
-      { "card": "Scorched Geyser", "role": "Dual land fixing" },
-      { "card": "Shivan Reef", "role": "Untapped pain land" },
-      { "card": "Spire Garden", "role": "Untapped bond dual land" },
-      { "card": "Steam Vents", "role": "Shock dual land" },
-      { "card": "Stomping Ground", "role": "Shock dual land" },
-      { "card": "Sulfur Falls", "role": "Check dual land" }
+      {
+        "card": "Birds of Paradise",
+        "role": "1-CMC 5-color mana dork"
+      },
+      {
+        "card": "Bloom Tender",
+        "role": "Taps for up to 3 mana in Temur colors"
+      },
+      {
+        "card": "Gyre Sage",
+        "role": "Evolves to tap for green mana equal to counters"
+      },
+      {
+        "card": "Incubation Druid",
+        "role": "Taps for 3 mana of any color when adapted/modified"
+      },
+      {
+        "card": "Hulking Raptor",
+        "role": "Adds {G}{G} each first main phase with ward 2"
+      },
+      {
+        "card": "Doc Samson, Super Psychiatrist",
+        "role": "Taps for mana equal to his power"
+      },
+      {
+        "card": "Sol Ring",
+        "role": "Premier fast mana acceleration"
+      },
+      {
+        "card": "Arcane Signet",
+        "role": "2-CMC mana rock fixing"
+      },
+      {
+        "card": "Farseek",
+        "role": "2-CMC search for dual land"
+      },
+      {
+        "card": "Three Visits",
+        "role": "2-CMC search for untapped Forest"
+      },
+      {
+        "card": "Cultivate",
+        "role": "3-CMC land ramp searching 2 basics"
+      },
+      {
+        "card": "Kodama's Reach",
+        "role": "3-CMC land ramp searching 2 basics"
+      },
+      {
+        "card": "The Great Henge",
+        "role": "Legendary artifact tapping for {G}{G} and gaining life"
+      },
+      {
+        "card": "Breeding Pool",
+        "role": "Shock dual land"
+      },
+      {
+        "card": "Cinder Glade",
+        "role": "Tango dual land"
+      },
+      {
+        "card": "Command Tower",
+        "role": "Untapped commander fixing"
+      },
+      {
+        "card": "Exotic Orchard",
+        "role": "Untapped multi-color land"
+      },
+      {
+        "card": "Fabled Passage",
+        "role": "Fetchland fixing"
+      },
+      {
+        "card": "Forest",
+        "role": "Basic land mana (7 copies)"
+      },
+      {
+        "card": "Frontier Bivouac",
+        "role": "Temur tri-tap land"
+      },
+      {
+        "card": "Hinterland Harbor",
+        "role": "Check dual land"
+      },
+      {
+        "card": "Island",
+        "role": "Basic land mana (4 copies)"
+      },
+      {
+        "card": "Karn's Bastion",
+        "role": "Proliferate utility land"
+      },
+      {
+        "card": "Karplusan Forest",
+        "role": "Untapped pain land"
+      },
+      {
+        "card": "Kessig Wolf Run",
+        "role": "Trample firebreathing utility land"
+      },
+      {
+        "card": "Ketria Triome",
+        "role": "Fetchable Temur Triome"
+      },
+      {
+        "card": "Mountain",
+        "role": "Basic land mana (5 copies)"
+      },
+      {
+        "card": "Plaza of Heroes",
+        "role": "Untapped legendary fixing and protection"
+      },
+      {
+        "card": "Rejuvenating Springs",
+        "role": "Untapped bond dual land"
+      },
+      {
+        "card": "Rogue's Passage",
+        "role": "Unblockable utility land"
+      },
+      {
+        "card": "Rootbound Crag",
+        "role": "Check dual land"
+      },
+      {
+        "card": "Scorched Geyser",
+        "role": "Dual land fixing"
+      },
+      {
+        "card": "Shivan Reef",
+        "role": "Untapped pain land"
+      },
+      {
+        "card": "Spire Garden",
+        "role": "Untapped bond dual land"
+      },
+      {
+        "card": "Steam Vents",
+        "role": "Shock dual land"
+      },
+      {
+        "card": "Stomping Ground",
+        "role": "Shock dual land"
+      },
+      {
+        "card": "Sulfur Falls",
+        "role": "Check dual land"
+      }
     ],
     "r2": [
-      { "card": "Bruce Banner // The Incredible Hulk", "role": "{X}{X}: Draw X cards sorcery speed engine" },
-      { "card": "Beast Whisperer", "role": "Draws a card on every creature spell cast" },
-      { "card": "Guardian Project", "role": "Draws a card on every nontoken creature entry" },
-      { "card": "Garruk's Uprising", "role": "Draws a card on 4+ power creature entries" },
-      { "card": "The Great Henge", "role": "Draws a card and adds +1/+1 counter on nontoken creature entries" },
-      { "card": "Toski, Bearer of Secrets", "role": "Draws a card on combat damage to players" },
-      { "card": "Professor Hulk", "role": "Draws cards equal to combat damage dealt to players" },
-      { "card": "Rishkar's Expertise", "role": "Draws cards equal to greatest power" },
-      { "card": "Gamma Grotesque", "role": "Power-up draws cards for modified creatures" },
-      { "card": "She-Hulk, Jennifer Walters", "role": "Sacrifices land to draw a card and add counter" },
-      { "card": "Brawn, Amadeus Cho", "role": "Draws a card on entry" }
+      {
+        "card": "Bruce Banner // The Incredible Hulk",
+        "role": "{X}{X}: Draw X cards sorcery speed engine"
+      },
+      {
+        "card": "Beast Whisperer",
+        "role": "Draws a card on every creature spell cast"
+      },
+      {
+        "card": "Guardian Project",
+        "role": "Draws a card on every nontoken creature entry"
+      },
+      {
+        "card": "Garruk's Uprising",
+        "role": "Draws a card on 4+ power creature entries"
+      },
+      {
+        "card": "The Great Henge",
+        "role": "Draws a card and adds +1/+1 counter on nontoken creature entries"
+      },
+      {
+        "card": "Toski, Bearer of Secrets",
+        "role": "Draws a card on combat damage to players"
+      },
+      {
+        "card": "Professor Hulk",
+        "role": "Draws cards equal to combat damage dealt to players"
+      },
+      {
+        "card": "Rishkar's Expertise",
+        "role": "Draws cards equal to greatest power"
+      },
+      {
+        "card": "Gamma Grotesque",
+        "role": "Power-up draws cards for modified creatures"
+      },
+      {
+        "card": "She-Hulk, Jennifer Walters",
+        "role": "Sacrifices land to draw a card and add counter"
+      },
+      {
+        "card": "Brawn, Amadeus Cho",
+        "role": "Draws a card on entry"
+      }
     ],
     "a1": [
-      { "card": "Branching Evolution", "role": "Doubles +1/+1 counters placed on creatures" },
-      { "card": "Hardened Scales", "role": "Adds an additional +1/+1 counter on placement" },
-      { "card": "The Ozolith", "role": "Collects and preserves counters when creatures leave" },
-      { "card": "Doc Samson, Super Psychiatrist", "role": "Increases counter placement and ramps" },
-      { "card": "Hulk, Strongest There Is", "role": "Doubles counters on Gamma creatures each upkeep" },
-      { "card": "Kalonian Hydra", "role": "Doubles counters on attacking creatures each combat" },
-      { "card": "Evolution Sage", "role": "Proliferates on landfall" },
-      { "card": "Bloom Hulk", "role": "Proliferates on ETB" },
-      { "card": "Verdurous Gearhulk", "role": "Distributes 4 +1/+1 counters on ETB" },
-      { "card": "Herald of Secret Streams", "role": "Grants unblockable to all creatures with counters" },
-      { "card": "Rishkar, Peema Renegade", "role": "Distributes counters and turns them into mana dorks" }
+      {
+        "card": "Branching Evolution",
+        "role": "Doubles +1/+1 counters placed on creatures"
+      },
+      {
+        "card": "Hardened Scales",
+        "role": "Adds an additional +1/+1 counter on placement"
+      },
+      {
+        "card": "The Ozolith",
+        "role": "Collects and preserves counters when creatures leave"
+      },
+      {
+        "card": "Doc Samson, Super Psychiatrist",
+        "role": "Increases counter placement and ramps"
+      },
+      {
+        "card": "Hulk, Strongest There Is",
+        "role": "Doubles counters on Gamma creatures each upkeep"
+      },
+      {
+        "card": "Kalonian Hydra",
+        "role": "Doubles counters on attacking creatures each combat"
+      },
+      {
+        "card": "Evolution Sage",
+        "role": "Proliferates on landfall"
+      },
+      {
+        "card": "Bloom Hulk",
+        "role": "Proliferates on ETB"
+      },
+      {
+        "card": "Verdurous Gearhulk",
+        "role": "Distributes 4 +1/+1 counters on ETB"
+      },
+      {
+        "card": "Herald of Secret Streams",
+        "role": "Grants unblockable to all creatures with counters"
+      },
+      {
+        "card": "Rishkar, Peema Renegade",
+        "role": "Distributes counters and turns them into mana dorks"
+      }
     ],
     "a2": [
-      { "card": "Bruce Banner // The Incredible Hulk", "role": "Commander deployed on Turn 1 and transformed by Turn 4-5" },
-      { "card": "Bloom Tender", "role": "Accelerates 3 mana to enable Turn 4 commander flip" },
-      { "card": "Gyre Sage", "role": "Scales mana to accelerate heavy curve toppers" },
-      { "card": "Hulking Raptor", "role": "Adds {G}{G} on Turn 4 first main phase" }
+      {
+        "card": "Bruce Banner // The Incredible Hulk",
+        "role": "Commander deployed on Turn 1 and transformed by Turn 4-5"
+      },
+      {
+        "card": "Bloom Tender",
+        "role": "Accelerates 3 mana to enable Turn 4 commander flip"
+      },
+      {
+        "card": "Gyre Sage",
+        "role": "Scales mana to accelerate heavy curve toppers"
+      },
+      {
+        "card": "Hulking Raptor",
+        "role": "Adds {G}{G} on Turn 4 first main phase"
+      }
     ],
     "p1": [
-      { "card": "Bruce Banner // The Incredible Hulk", "role": "8/8 trampler with reach and extra combat Enrage ability" },
-      { "card": "Kalonian Hydra", "role": "Massive 8/8 trampler scaling entire board exponentially" },
-      { "card": "Abomination, Irradiated Brute", "role": "Scales power with combat damage" },
-      { "card": "Red Hulk", "role": "Enrage damage and power growth" },
-      { "card": "Professor Hulk", "role": "6/6 trampling combat threat" },
-      { "card": "She-Hulk, Wallbreaker", "role": "Grants trample to Heroes and punishes blockers" },
-      { "card": "Abomination, World Ravager", "role": "10/10 menace and trample threat with recursion" },
-      { "card": "Pyrewood Gearhulk", "role": "7/7 alpha strike enabler with menace and vigilance" },
-      { "card": "The Thing, Ben Grimm", "role": "7/7 trampler scaling on Hero combat damage" },
-      { "card": "Hulk, Strongest There Is", "role": "Exponential upkeep counter multiplier" },
-      { "card": "Verdurous Gearhulk", "role": "Immediate 8/8 trampler or massive team pump" }
+      {
+        "card": "Bruce Banner // The Incredible Hulk",
+        "role": "8/8 trampler with reach and extra combat Enrage ability"
+      },
+      {
+        "card": "Kalonian Hydra",
+        "role": "Massive 8/8 trampler scaling entire board exponentially"
+      },
+      {
+        "card": "Abomination, Irradiated Brute",
+        "role": "Scales power with combat damage"
+      },
+      {
+        "card": "Red Hulk",
+        "role": "Enrage damage and power growth"
+      },
+      {
+        "card": "Professor Hulk",
+        "role": "6/6 trampling combat threat"
+      },
+      {
+        "card": "She-Hulk, Wallbreaker",
+        "role": "Grants trample to Heroes and punishes blockers"
+      },
+      {
+        "card": "Abomination, World Ravager",
+        "role": "10/10 menace and trample threat with recursion"
+      },
+      {
+        "card": "Pyrewood Gearhulk",
+        "role": "7/7 alpha strike enabler with menace and vigilance"
+      },
+      {
+        "card": "The Thing, Ben Grimm",
+        "role": "7/7 trampler scaling on Hero combat damage"
+      },
+      {
+        "card": "Hulk, Strongest There Is",
+        "role": "Exponential upkeep counter multiplier"
+      },
+      {
+        "card": "Verdurous Gearhulk",
+        "role": "Immediate 8/8 trampler or massive team pump"
+      }
     ],
     "p2": [
-      { "card": "Caltrops", "role": "Infinite combat phase loop with The Incredible Hulk" },
-      { "card": "Chandra's Ignition", "role": "Converts creature power into lethal direct damage to all opponents" },
-      { "card": "Fling", "role": "Sacrifices high-power creature for direct face burn" },
-      { "card": "Soul's Fire", "role": "Deals creature power directly to any target" },
-      { "card": "Herald of Secret Streams", "role": "Unblockable team alpha strike" },
-      { "card": "Kessig Wolf Run", "role": "Trample firebreathing finisher" },
-      { "card": "Rogue's Passage", "role": "Guaranteed unblockable commander damage finish" }
+      {
+        "card": "Caltrops",
+        "role": "Infinite combat phase loop with The Incredible Hulk"
+      },
+      {
+        "card": "Chandra's Ignition",
+        "role": "Converts creature power into lethal direct damage to all opponents"
+      },
+      {
+        "card": "Fling",
+        "role": "Sacrifices high-power creature for direct face burn"
+      },
+      {
+        "card": "Soul's Fire",
+        "role": "Deals creature power directly to any target"
+      },
+      {
+        "card": "Herald of Secret Streams",
+        "role": "Unblockable team alpha strike"
+      },
+      {
+        "card": "Kessig Wolf Run",
+        "role": "Trample firebreathing finisher"
+      },
+      {
+        "card": "Rogue's Passage",
+        "role": "Guaranteed unblockable commander damage finish"
+      }
     ],
     "p3": [
-      { "card": "Bruce Banner // The Incredible Hulk", "role": "Visible commander transformation and public counter counts" },
-      { "card": "The Ozolith", "role": "Counters stored in public view" }
+      {
+        "card": "Bruce Banner // The Incredible Hulk",
+        "role": "Visible commander transformation and public counter counts"
+      },
+      {
+        "card": "The Ozolith",
+        "role": "Counters stored in public view"
+      }
     ],
     "i1": [
-      { "card": "Beast Within", "role": "Instant permanent destruction" },
-      { "card": "Chaos Warp", "role": "Instant permanent tuck removal" },
-      { "card": "Pongify", "role": "1-mana creature destruction" },
-      { "card": "Lightning Bolt", "role": "3 damage removal spell" },
-      { "card": "Abrade", "role": "Modal creature damage or artifact destruction" },
-      { "card": "Ram Through", "role": "Instant creature bite with excess trample damage to face" },
-      { "card": "Soul's Fire", "role": "Direct damage removal" },
-      { "card": "Tyvar's Stand", "role": "Combat trick and protection" },
-      { "card": "Cyclonic Rift", "role": "Asymmetric board bounce sweeper" },
-      { "card": "Chandra's Ignition", "role": "One-sided creature board wipe" },
-      { "card": "Epic Fight", "role": "Fight removal spell" },
-      { "card": "She-Hulk, Jade Defender", "role": "Destroys target artifact or enchantment on Power-up" },
-      { "card": "Abomination, Terrifying Titan", "role": "Fights target creature on Power-up" }
+      {
+        "card": "Beast Within",
+        "role": "Instant permanent destruction"
+      },
+      {
+        "card": "Chaos Warp",
+        "role": "Instant permanent tuck removal"
+      },
+      {
+        "card": "Pongify",
+        "role": "1-mana creature destruction"
+      },
+      {
+        "card": "Lightning Bolt",
+        "role": "3 damage removal spell"
+      },
+      {
+        "card": "Abrade",
+        "role": "Modal creature damage or artifact destruction"
+      },
+      {
+        "card": "Ram Through",
+        "role": "Instant creature bite with excess trample damage to face"
+      },
+      {
+        "card": "Soul's Fire",
+        "role": "Direct damage removal"
+      },
+      {
+        "card": "Tyvar's Stand",
+        "role": "Combat trick and protection"
+      },
+      {
+        "card": "Cyclonic Rift",
+        "role": "Asymmetric board bounce sweeper"
+      },
+      {
+        "card": "Chandra's Ignition",
+        "role": "One-sided creature board wipe"
+      },
+      {
+        "card": "Epic Fight",
+        "role": "Fight removal spell"
+      },
+      {
+        "card": "She-Hulk, Jade Defender",
+        "role": "Destroys target artifact or enchantment on Power-up"
+      },
+      {
+        "card": "Abomination, Terrifying Titan",
+        "role": "Fights target creature on Power-up"
+      }
     ],
     "i2": [
-      { "card": "Caltrops", "role": "Taxes and damages attacking creatures" }
+      {
+        "card": "Caltrops",
+        "role": "Taxes and damages attacking creatures"
+      }
     ],
     "s1": [
-      { "card": "Tyvar's Stand", "role": "Instant hexproof and indestructible" },
-      { "card": "Plaza of Heroes", "role": "Hexproof and indestructible protection for Bruce/Hulk" },
-      { "card": "The Ozolith", "role": "Protects counter investment against board wipes" },
-      { "card": "Hulkbuster Armor", "role": "Grants ward 2 and stat buff" }
+      {
+        "card": "Tyvar's Stand",
+        "role": "Instant hexproof and indestructible"
+      },
+      {
+        "card": "Plaza of Heroes",
+        "role": "Hexproof and indestructible protection for Bruce/Hulk"
+      },
+      {
+        "card": "The Ozolith",
+        "role": "Protects counter investment against board wipes"
+      },
+      {
+        "card": "Hulkbuster Armor",
+        "role": "Grants ward 2 and stat buff"
+      }
     ],
     "s2": [
-      { "card": "The Ozolith", "role": "Recovers all counters to put onto new creatures each combat" },
-      { "card": "Restorative Technique", "role": "Recurs 2 permanents from graveyard to hand" },
-      { "card": "Abomination, World Ravager", "role": "Recurs from graveyard to battlefield on Mayhem trigger" }
+      {
+        "card": "The Ozolith",
+        "role": "Recovers all counters to put onto new creatures each combat"
+      },
+      {
+        "card": "Restorative Technique",
+        "role": "Recurs 2 permanents from graveyard to hand"
+      },
+      {
+        "card": "Abomination, World Ravager",
+        "role": "Recurs from graveyard to battlefield on Mayhem trigger"
+      }
     ],
     "s3": [
-      { "card": "Kalonian Hydra", "role": "Autonomous game-winning counter doubler" },
-      { "card": "The Great Henge", "role": "Autonomous card and mana engine" },
-      { "card": "She-Hulk, Wallbreaker", "role": "Autonomous trampling army enabler" },
-      { "card": "Abomination, World Ravager", "role": "Independent 10/10 menacing threat" },
-      { "card": "Verdurous Gearhulk", "role": "Autonomous trampling beater" }
+      {
+        "card": "Kalonian Hydra",
+        "role": "Autonomous game-winning counter doubler"
+      },
+      {
+        "card": "The Great Henge",
+        "role": "Autonomous card and mana engine"
+      },
+      {
+        "card": "She-Hulk, Wallbreaker",
+        "role": "Autonomous trampling army enabler"
+      },
+      {
+        "card": "Abomination, World Ravager",
+        "role": "Independent 10/10 menacing threat"
+      },
+      {
+        "card": "Verdurous Gearhulk",
+        "role": "Autonomous trampling beater"
+      }
     ]
-  }
+  },
+  "two_card_combos": [
+    "Bruce Banner // The Incredible Hulk + Caltrops (infinite combat phases & counters)"
+  ]
 }

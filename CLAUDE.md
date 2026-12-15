@@ -106,11 +106,12 @@ Before adding any card:
 1. Consult **`BRACKETS.md`** to confirm the deck's bracket, its philosophy, and all applicable restrictions (Game Changers, MLD, extra turns, 2-card combos).
 2. Cross-reference the "Game Changers" list in `COMMANDER_DECKBUILDING_RULES.md` to check if the card appears there.
 
-| Bracket | Game Changers Allowed |
-|---|---|
-| 1–2 | Zero |
-| 3 | Up to three |
-| 4–5 | No restriction |
+| Bracket | Label | Game Changers Allowed | Permanent Fast Mana | 2-Card Combos | MLD |
+|---|---|---|---|---|---|
+| 1-2 | Exhibition / Battlecruiser | Zero | Zero | No | No |
+| 3 | Clash | Up to 3 | Zero (banned in B3) | No | No |
+| 4 | High-Power | Up to 6 | Up to 3 | Yes | No |
+| 5 | Unlimited | Unlimited | Unlimited | Yes | Yes |
 
 **Bracket is a holistic assessment, not a checklist.** Passing the restriction checklist (no Game Changers, no combos, no MLD) is necessary but not sufficient to classify a deck at a given bracket. A deck's true bracket is determined by its overall optimization level, construction philosophy, and how it will play at the table. A tightly built deck with an efficient mana base, 10 ramp pieces, 12 draw engines, and maximally synergistic card choices is a Bracket 3 deck even if it contains zero Game Changers. When in doubt, ask: *does this deck's power feel match what players at this bracket expect to face?* If the honest answer is no, assign the higher bracket.
 

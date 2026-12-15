@@ -9,9 +9,10 @@ deck_status: main
 ## Commander Strategy
 **Henzie "Toolbox" Torre**
 *   **Archetype:** Jund ({B}{R}{G}) Blitz / Sacrifice / Value Reanimation Midrange
-*   **Bracket:** 3 (Upgraded Casual · Apex Combat & Value Reanimator)
-*   **DTI Threat Index:** **50 / 96** (Bracket 3 [32–51] · Solid Upgraded Casual | Velocity: **24/48** | Suppression: **20/40** | Gates: All Passed | [DTI Report](dti_report.html))
-*   **Game Changers (0/3):** None *(Runs [Emeritus of Woe](https://scryfall.com/search?q=!%22Emeritus%20of%20Woe%22) and [Grave Researcher](https://scryfall.com/search?q=!%22Grave%20Researcher%22) as blitzable adventure creatures to maximize creature synergy while remaining at 0/3 Game Changers).*
+*   **Bracket:** 4 (High-Power - 0/6 Game Changers)
+*   **Bracket Determination Notes (Dec 14, 2026):** Reclassified from Bracket 3 to **Bracket 4 (High-Power)** under the Dec 14, 2026 Commander Brackets Beta Update. The new Bracket 4 (High-Power) tier absorbs former "Bracket 3 Apex / 3.5" lists, and DeckCheck.co's Threat Index 7.0 Omni-Score places this list at **42 / 96** (right on the Bracket 4 line at `42`).
+*   **DTI Threat Index:** Local DTI **56 / 96** (Bracket 4) | DeckCheck.co Threat Index 7.0 Omni-Score: **42 / 96** (Bracket 4 - low 4 | Velocity: **27/48** | Suppression: **24/40** | Gates: All Passed | [DTI Report](dti_report.html))
+*   **Game Changers (0/6):** None *(Runs [Emeritus of Woe](https://scryfall.com/search?q=!%22Emeritus%20of%20Woe%22) and [Grave Researcher](https://scryfall.com/search?q=!%22Grave%20Researcher%22) as blitzable adventure creatures while remaining at 0/6 Game Changers).*
 *   **Core Goal:** Exploit high 1-drop mana dork density to reliably cast Henzie on Turn 2. Beginning on Turn 3, chain discounted Blitz creature spells with haste, immediate attack triggers, and death draws. Feed high-impact threats into continuous sacrifice engines (*Birthing Ritual*, *Greater Good*, *Industrial Advancement*), refueling the hand and filling the graveyard to resolve backbreaking mass reanimation (*Living Death*, *Victimize*, *Phyrexian Delver*) for lethal non-combat damage and overwhelming combat swings.
 
 ### 🏎️ Piloting the Engine

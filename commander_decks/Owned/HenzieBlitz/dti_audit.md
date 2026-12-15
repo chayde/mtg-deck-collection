@@ -1,17 +1,17 @@
 # DTI Power & Threat Evaluation: HenzieBlitz
 
-> **Evaluated Bracket: Bracket 3** | **Threat Score: 50 / 96** | **Velocity: 24 / 48** | **Suppression: 20 / 40**
+> **Evaluated Bracket: Bracket 4** | **Threat Score: 42 / 96** | **Velocity: 23 / 48** | **Suppression: 17 / 40**
 > **Archetype:** Jund Blitz Reanimator · **Threat Onset:** turn 4 · **Engine Ready:** turn 3 · **Response Cycles:** 2
 
 ---
 
 ## 1. Executive Summary & Tactical Overview
 
-* **Final Placement:** **Bracket 3**
-* **DTI Threat Index:** `50 / 96` (Score Floor: Bracket 3)
-* **Clock Speed (Velocity Vector):** `24 / 48`
-* **Opponent Stifle (Suppression Vector):** `20 / 40`
-* **WotC Statutory Compliance:** 0 / 3 Game Changers (Floor: Bracket 2)
+* **Final Placement:** **Bracket 4**
+* **DTI Threat Index:** `42 / 96` (Score Floor: Bracket 4)
+* **Clock Speed (Velocity Vector):** `23 / 48`
+* **Opponent Stifle (Suppression Vector):** `17 / 40`
+* **WotC Statutory Compliance:** 0 / 6 Game Changers (Floor: Bracket 2)
 
 ### Tactical Overview
 This deck is a high-powered Jund blitz reanimator strategy helmed by Henzie "Toolbox" Torre. The primary game plan uses dense one-mana acceleration to cast Henzie on Turn 2, enabling high-mana-value creatures to enter with haste, discount, and on-death card draw on Turn 3. The deck transitions quickly into overwhelming mid-game pressure by blitzing disruptive heavy hitters like Archon of Cruelty, Massacre Wurm, and Terror of the Peaks. These creatures attack immediately, generate massive enter-the-battlefield value, and fill the graveyard upon dying at the end step. The deck converts this graveyard setup into a decisive win using mass reanimation spells like Living Death and Bringer of the Last Gift, or repeated burst damage via Moraug, Fury of Akoum. Free interaction like Deflecting Swat and Deadly Rollick safeguards the engine during critical development turns.
@@ -74,18 +74,18 @@ This deck is a high-powered Jund blitz reanimator strategy helmed by Henzie "Too
 
 | Code | Benchmark | Domain | Tier | Points | Contextual Rationale |
 |---|---|---|:---:|:---:|---|
-| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **5/10** | Dense suite of eight 1-CMC dorks guarantees Turn 2 Henzie deployment followed by compounding land-ramp creatures. |
-| **A2** | Assembly Velocity | Access | `S` | **10/10** | The primary engine is ready and active on Turn 3, deploying discounted haste threats ahead of curve. |
-| **P1** | Critical Onset & Lethality | Pressure | `A` | **5/10** | Presents overwhelming must-answer lethal combat and ETB pressure starting on Turn 4. |
-| **P2** | Win Inevitability & Compactness | Pressure | `B` | **2/10** | Requires 2 opponent response cycles to conclude the game via repeated combat and reanimation burst. |
-| **R2** | Card Flow & Replenishment | Resources | `S` | **8/8** | Every blitzed creature automatically replaces itself upon death, augmented by Greater Good, Skullclamp, and Vaultborn Tyrant. |
-| **A1** | Selection & Redundancy | Access | `A` | **4/8** | Birthing Ritual, Timeless Witness, and dense redundancy of interchangeable ETB/death creatures eliminate variance. |
+| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **6/10** | Dense suite of eight 1-CMC dorks guarantees Turn 2 Henzie deployment followed by compounding land-ramp creatures. |
+| **A2** | Assembly Velocity | Access | `A` | **6/10** | The primary engine is ready and active on Turn 3, deploying discounted haste threats ahead of curve. |
+| **P1** | Critical Onset & Lethality | Pressure | `A` | **6/10** | Presents overwhelming must-answer lethal combat and ETB pressure starting on Turn 4. |
+| **P2** | Win Inevitability & Compactness | Pressure | `B` | **3/10** | Requires 2 opponent response cycles to conclude the game via repeated combat and reanimation burst. |
+| **R2** | Card Flow & Replenishment | Resources | `A` | **5/8** | Every blitzed creature automatically replaces itself upon death, augmented by Greater Good, Skullclamp, and Vaultborn Tyrant. |
+| **A1** | Selection & Redundancy | Access | `A` | **5/8** | Birthing Ritual, Timeless Witness, and dense redundancy of interchangeable ETB/death creatures eliminate variance. |
 | **P3** | Exposure & Predictability | Pressure | `B` | **2/8** | Telegraphs attacks via creature deployments; passing priority into combat gives opponents standard interaction windows (blocking, instant-speed removal, fogs) to respond. |
-| **I1** | Reactive Disruption | Interaction | `A` | **4/8** | Free interaction (Deflecting Swat, Deadly Rollick) alongside creature ETB removal (Druid of Purification, Necron Deathmark, Tear Asunder). |
-| **I2** | Proactive Denial & Restriction | Interaction | `A` | **4/8** | Maha + Massacre Wurm, Balefire Dragon, Archon of Cruelty, Kardur, Druid of Purification, Bane of Progress, and Toxic Deluge provide devastating repeatable asymmetric wipes and combat denial. |
+| **I1** | Reactive Disruption | Interaction | `B` | **2/8** | Free interaction (Deflecting Swat, Deadly Rollick) alongside creature ETB removal (Druid of Purification, Necron Deathmark, Tear Asunder). |
+| **I2** | Proactive Denial & Restriction | Interaction | `B` | **2/8** | Maha + Massacre Wurm, Balefire Dragon, Archon of Cruelty, Kardur, Druid of Purification, Bane of Progress, and Toxic Deluge provide devastating repeatable asymmetric wipes and combat denial. |
 | **S1** | Plan Shielding & Protection | Resilience | `B` | **2/8** | Heroic Intervention, Deflecting Swat, and Delighted Halfling protect the engine; blitz creatures bypass spot removal by dying profitably. |
 | **S2** | Engine Recovery | Resilience | `A` | **2/4** | Living Death, Bringer of the Last Gift, and Victimize turn board wipes directly into instant-win states. |
-| **S3** | Independence & Backup Plans | Resilience | `A` | **2/4** | High-CMC threats can be hardcast independently; mass reanimation operates effectively even without Henzie on the field. |
+| **S3** | Independence & Backup Plans | Resilience | `B` | **1/4** | High-CMC threats can be hardcast independently; mass reanimation operates effectively even without Henzie on the field. |
 
 ---
 
@@ -133,7 +133,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Mana Confluence**: 5-color rainbow land
 - **City of Brass**: 5-color rainbow land
 
-### A2: Assembly Velocity (Tier `S`) — 9 Cards
+### A2: Assembly Velocity (Tier `A`) — 9 Cards
 - **Birds of Paradise**: Enables Turn 2 commander deployment
 - **Delighted Halfling**: Enables Turn 2 commander deployment
 - **Ignoble Hierarch**: Enables Turn 2 commander deployment
@@ -159,7 +159,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Moraug, Fury of Akoum**: Closes out tables within 1-2 combat steps
 - **Kokusho, the Evening Star**: Drains 15 life from opponents upon death trigger
 
-### R2: Card Flow & Replenishment (Tier `S`) — 8 Cards
+### R2: Card Flow & Replenishment (Tier `A`) — 8 Cards
 - **Henzie "Toolbox" Torre**: Grants death card draw trigger to all blitzed creatures
 - **Greater Good**: Burst card draw sacrifice outlet for large blitz creatures
 - **Vaultborn Tyrant**: Draws on entry, combat damage, and creates death tokens
@@ -181,7 +181,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Henzie "Toolbox" Torre**: Inherent haste removes summoning sickness vulnerability window
 - **Mikaeus, the Unhallowed**: Grants undying to bypass single-removal answers
 
-### I1: Reactive Disruption (Tier `A`) — 6 Cards
+### I1: Reactive Disruption (Tier `B`) — 6 Cards
 - **Deflecting Swat**: Free spell redirection interaction
 - **Deadly Rollick**: Free creature exile interaction
 - **Assassin's Trophy**: Universal cheap instant permanent removal
@@ -189,7 +189,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Windgrace's Judgment**: Multi-target instant-speed permanent removal
 - **Necron Deathmark**: Flash creature removal and self-mill
 
-### I2: Proactive Denial & Restriction (Tier `A`) — 8 Cards
+### I2: Proactive Denial & Restriction (Tier `B`) — 8 Cards
 - **Maha, Its Feathers Night**: Reduces all opposing creature toughness to 1 permanently
 - **Massacre Wurm**: Asymmetrical wipe clearing opposing small creatures and life totals
 - **Archon of Cruelty**: Systematic sacrifice and discard pressure on opponents
@@ -213,7 +213,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Phyrexian Delver**: Creature-based reanimation on entry
 - **Chainer, Nightmare Adept**: Casts creatures directly from graveyard with haste
 
-### S3: Independence & Backup Plans (Tier `A`) — 4 Cards
+### S3: Independence & Backup Plans (Tier `B`) — 4 Cards
 - **Bringer of the Last Gift**: Hardcast mass reanimation finisher without commander
 - **Living Death**: Graveyard reanimation functions without Henzie
 - **Vaultborn Tyrant**: Self-contained card engine and high-power threat

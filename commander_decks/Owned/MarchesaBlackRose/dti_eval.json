@@ -2,18 +2,18 @@
   "deck_name": "MarchesaBlackRose",
   "thematic_restriction": false,
   "grades": {
-    "r1": "A",
-    "r2": "A",
-    "a1": "A",
-    "a2": "A",
+    "r1": "B",
+    "r2": "B",
+    "a1": "B",
+    "a2": "B",
     "p1": "B",
-    "p2": "A",
+    "p2": "B",
     "p3": "B",
-    "i1": "B",
+    "i1": "C",
     "i2": "B",
     "s1": "B",
-    "s2": "A",
-    "s3": "A"
+    "s2": "B",
+    "s3": "B"
   },
   "justifications": {
     "r1": "10 cheap two-mana mana rocks and talismans plus Sol Ring accelerate Marchesa onto the battlefield consistently by Turn 3.",
@@ -124,120 +124,402 @@
   ],
   "card_ledger": {
     "r1": [
-      { "card": "Sol Ring", "role": "Fast colorless mana artifact" },
-      { "card": "Arcane Signet", "role": "2 CMC colored mana rock" },
-      { "card": "Mind Stone", "role": "2 CMC mana rock with draw utility" },
-      { "card": "Fellwar Stone", "role": "2 CMC mana rock" },
-      { "card": "Dimir Signet", "role": "2 CMC guild signet" },
-      { "card": "Izzet Signet", "role": "2 CMC guild signet" },
-      { "card": "Rakdos Signet", "role": "2 CMC guild signet" },
-      { "card": "Talisman of Indulgence", "role": "2 CMC colored talisman" },
-      { "card": "Talisman of Creativity", "role": "2 CMC colored talisman" },
-      { "card": "Talisman of Dominance", "role": "2 CMC colored talisman" },
-      { "card": "Solemn Simulacrum", "role": "Land fetch ramp and death draw" },
-      { "card": "Goblin Assault", "role": "Turn-by-turn goblin token fodder" },
-      { "card": "Ophiomancer", "role": "Upkeep 1/1 deathtouch snake fodder" },
-      { "card": "Canyon Slough", "role": "Dual cycling land" },
-      { "card": "Choked Estuary", "role": "Shadow dual land" },
-      { "card": "Crumbling Necropolis", "role": "Tri-color land" },
-      { "card": "Dragonskull Summit", "role": "Check dual land" },
-      { "card": "Dismal Backwater", "role": "Gainland dual land" },
-      { "card": "Drowned Catacomb", "role": "Check dual land" },
-      { "card": "Evolving Wilds", "role": "Fetchland basic search" },
-      { "card": "Exotic Orchard", "role": "Multiplayer rainbow land" },
-      { "card": "Fetid Pools", "role": "Dual cycling land" },
-      { "card": "Foreboding Ruins", "role": "Shadow dual land" },
-      { "card": "Path of Ancestry", "role": "Tribal rainbow land with scry" },
-      { "card": "Command Tower", "role": "Rainbow commander land" },
-      { "card": "Shivan Reef", "role": "Pain dual land" },
-      { "card": "Smoldering Marsh", "role": "Dual land" },
-      { "card": "Sulfur Falls", "role": "Check dual land" },
-      { "card": "Sulfurous Springs", "role": "Pain dual land" },
-      { "card": "Sunken Hollow", "role": "Dual land" },
-      { "card": "Temple of Deceit", "role": "Scry dual land" },
-      { "card": "Temple of Epiphany", "role": "Scry dual land" },
-      { "card": "Underground River", "role": "Pain dual land" },
-      { "card": "6 Swamp", "role": "Basic lands" },
-      { "card": "4 Mountain", "role": "Basic lands" },
-      { "card": "3 Island", "role": "Basic lands" }
+      {
+        "card": "Sol Ring",
+        "role": "Fast colorless mana artifact"
+      },
+      {
+        "card": "Arcane Signet",
+        "role": "2 CMC colored mana rock"
+      },
+      {
+        "card": "Mind Stone",
+        "role": "2 CMC mana rock with draw utility"
+      },
+      {
+        "card": "Fellwar Stone",
+        "role": "2 CMC mana rock"
+      },
+      {
+        "card": "Dimir Signet",
+        "role": "2 CMC guild signet"
+      },
+      {
+        "card": "Izzet Signet",
+        "role": "2 CMC guild signet"
+      },
+      {
+        "card": "Rakdos Signet",
+        "role": "2 CMC guild signet"
+      },
+      {
+        "card": "Talisman of Indulgence",
+        "role": "2 CMC colored talisman"
+      },
+      {
+        "card": "Talisman of Creativity",
+        "role": "2 CMC colored talisman"
+      },
+      {
+        "card": "Talisman of Dominance",
+        "role": "2 CMC colored talisman"
+      },
+      {
+        "card": "Solemn Simulacrum",
+        "role": "Land fetch ramp and death draw"
+      },
+      {
+        "card": "Goblin Assault",
+        "role": "Turn-by-turn goblin token fodder"
+      },
+      {
+        "card": "Ophiomancer",
+        "role": "Upkeep 1/1 deathtouch snake fodder"
+      },
+      {
+        "card": "Canyon Slough",
+        "role": "Dual cycling land"
+      },
+      {
+        "card": "Choked Estuary",
+        "role": "Shadow dual land"
+      },
+      {
+        "card": "Crumbling Necropolis",
+        "role": "Tri-color land"
+      },
+      {
+        "card": "Dragonskull Summit",
+        "role": "Check dual land"
+      },
+      {
+        "card": "Dismal Backwater",
+        "role": "Gainland dual land"
+      },
+      {
+        "card": "Drowned Catacomb",
+        "role": "Check dual land"
+      },
+      {
+        "card": "Evolving Wilds",
+        "role": "Fetchland basic search"
+      },
+      {
+        "card": "Exotic Orchard",
+        "role": "Multiplayer rainbow land"
+      },
+      {
+        "card": "Fetid Pools",
+        "role": "Dual cycling land"
+      },
+      {
+        "card": "Foreboding Ruins",
+        "role": "Shadow dual land"
+      },
+      {
+        "card": "Path of Ancestry",
+        "role": "Tribal rainbow land with scry"
+      },
+      {
+        "card": "Command Tower",
+        "role": "Rainbow commander land"
+      },
+      {
+        "card": "Shivan Reef",
+        "role": "Pain dual land"
+      },
+      {
+        "card": "Smoldering Marsh",
+        "role": "Dual land"
+      },
+      {
+        "card": "Sulfur Falls",
+        "role": "Check dual land"
+      },
+      {
+        "card": "Sulfurous Springs",
+        "role": "Pain dual land"
+      },
+      {
+        "card": "Sunken Hollow",
+        "role": "Dual land"
+      },
+      {
+        "card": "Temple of Deceit",
+        "role": "Scry dual land"
+      },
+      {
+        "card": "Temple of Epiphany",
+        "role": "Scry dual land"
+      },
+      {
+        "card": "Underground River",
+        "role": "Pain dual land"
+      },
+      {
+        "card": "6 Swamp",
+        "role": "Basic lands"
+      },
+      {
+        "card": "4 Mountain",
+        "role": "Basic lands"
+      },
+      {
+        "card": "3 Island",
+        "role": "Basic lands"
+      }
     ],
     "r2": [
-      { "card": "Skullclamp", "role": "Massive burst draw engine on creature death" },
-      { "card": "Grim Haruspex", "role": "Continuous card draw on nontoken creature deaths" },
-      { "card": "Mulldrifter", "role": "ETB 2-card draw engine looped on end steps" },
-      { "card": "Baleful Strix", "role": "Cantrip deathtouch blocker looped on end steps" },
-      { "card": "Deadly Dispute", "role": "Instant sacrifice draw and treasure generation" },
-      { "card": "Scorn-Blade Berserker", "role": "Backup sacrifice outlet and card draw" },
-      { "card": "Reliquary Tower", "role": "No maximum hand size utility land" }
+      {
+        "card": "Skullclamp",
+        "role": "Massive burst draw engine on creature death"
+      },
+      {
+        "card": "Grim Haruspex",
+        "role": "Continuous card draw on nontoken creature deaths"
+      },
+      {
+        "card": "Mulldrifter",
+        "role": "ETB 2-card draw engine looped on end steps"
+      },
+      {
+        "card": "Baleful Strix",
+        "role": "Cantrip deathtouch blocker looped on end steps"
+      },
+      {
+        "card": "Deadly Dispute",
+        "role": "Instant sacrifice draw and treasure generation"
+      },
+      {
+        "card": "Scorn-Blade Berserker",
+        "role": "Backup sacrifice outlet and card draw"
+      },
+      {
+        "card": "Reliquary Tower",
+        "role": "No maximum hand size utility land"
+      }
     ],
     "a1": [
-      { "card": "Viscera Seer", "role": "1 CMC free sacrifice outlet and scry filtering" },
-      { "card": "Carrion Feeder", "role": "1 CMC free sacrifice outlet with scaling counters" },
-      { "card": "Woe Strider", "role": "Free sacrifice outlet with Goat token and scry filtering" },
-      { "card": "Goblin Bombardment", "role": "Free sacrifice outlet with direct damage output" },
-      { "card": "Blood Artist", "role": "Drain engine on creature deaths" },
-      { "card": "Zulaport Cutthroat", "role": "Drain engine on creature deaths" },
-      { "card": "Bastion of Remembrance", "role": "Enchantment drain engine on creature deaths" }
+      {
+        "card": "Viscera Seer",
+        "role": "1 CMC free sacrifice outlet and scry filtering"
+      },
+      {
+        "card": "Carrion Feeder",
+        "role": "1 CMC free sacrifice outlet with scaling counters"
+      },
+      {
+        "card": "Woe Strider",
+        "role": "Free sacrifice outlet with Goat token and scry filtering"
+      },
+      {
+        "card": "Goblin Bombardment",
+        "role": "Free sacrifice outlet with direct damage output"
+      },
+      {
+        "card": "Blood Artist",
+        "role": "Drain engine on creature deaths"
+      },
+      {
+        "card": "Zulaport Cutthroat",
+        "role": "Drain engine on creature deaths"
+      },
+      {
+        "card": "Bastion of Remembrance",
+        "role": "Enchantment drain engine on creature deaths"
+      }
     ],
     "a2": [
-      { "card": "Marchesa, the Black Rose", "role": "Commander assembly engine and end-step reanimation" },
-      { "card": "Unspeakable Symbol", "role": "Instant-speed +1/+1 counter placement at the cost of life" },
-      { "card": "Thran Vigil", "role": "Passive +1/+1 counter placement on reanimation" },
-      { "card": "Metallic Mimic", "role": "Automatic +1/+1 counter placement on chosen creature type" },
-      { "card": "Madame Null, Power Broker", "role": "Passive +1/+1 counter placement on entering creatures" },
-      { "card": "Vigean Graftmage", "role": "Graft counter distribution on creature entry" },
-      { "card": "Forge of Heroes", "role": "Utility land granting +1/+1 counter to commander" },
-      { "card": "Guildmages' Forum", "role": "Utility land entering creatures with +1/+1 counters" },
-      { "card": "High Market", "role": "Land-based free sacrifice outlet" },
-      { "card": "Opal Palace", "role": "Utility land granting commander counters on cast" }
+      {
+        "card": "Marchesa, the Black Rose",
+        "role": "Commander assembly engine and end-step reanimation"
+      },
+      {
+        "card": "Unspeakable Symbol",
+        "role": "Instant-speed +1/+1 counter placement at the cost of life"
+      },
+      {
+        "card": "Thran Vigil",
+        "role": "Passive +1/+1 counter placement on reanimation"
+      },
+      {
+        "card": "Metallic Mimic",
+        "role": "Automatic +1/+1 counter placement on chosen creature type"
+      },
+      {
+        "card": "Madame Null, Power Broker",
+        "role": "Passive +1/+1 counter placement on entering creatures"
+      },
+      {
+        "card": "Vigean Graftmage",
+        "role": "Graft counter distribution on creature entry"
+      },
+      {
+        "card": "Forge of Heroes",
+        "role": "Utility land granting +1/+1 counter to commander"
+      },
+      {
+        "card": "Guildmages' Forum",
+        "role": "Utility land entering creatures with +1/+1 counters"
+      },
+      {
+        "card": "High Market",
+        "role": "Land-based free sacrifice outlet"
+      },
+      {
+        "card": "Opal Palace",
+        "role": "Utility land granting commander counters on cast"
+      }
     ],
     "p1": [
-      { "card": "Flayer of the Hatebound", "role": "High-damage finisher on reanimation ETB" },
-      { "card": "Gray Merchant of Asphodel", "role": "Mass life drain finisher looped across end steps" },
-      { "card": "Massacre Wurm", "role": "One-sided creature wipe and life loss burn" },
-      { "card": "Juri, Master of the Revue", "role": "Scales power rapidly on sacs and deals burst damage" },
-      { "card": "Thundering Raiju", "role": "Modified creature damage burn on combat attack" },
-      { "card": "Exava, Rakdos Blood Witch", "role": "Grants haste to all modified creatures" },
-      { "card": "Uncivil Unrest", "role": "Doubles damage dealt by creatures with +1/+1 counters" },
-      { "card": "Tainted Adversary", "role": "Deathtouch threat that creates decayed zombie army" },
-      { "card": "Syr Konrad, the Grim", "role": "Passive life drain on creature deaths and graveyard movement" }
+      {
+        "card": "Flayer of the Hatebound",
+        "role": "High-damage finisher on reanimation ETB"
+      },
+      {
+        "card": "Gray Merchant of Asphodel",
+        "role": "Mass life drain finisher looped across end steps"
+      },
+      {
+        "card": "Massacre Wurm",
+        "role": "One-sided creature wipe and life loss burn"
+      },
+      {
+        "card": "Juri, Master of the Revue",
+        "role": "Scales power rapidly on sacs and deals burst damage"
+      },
+      {
+        "card": "Thundering Raiju",
+        "role": "Modified creature damage burn on combat attack"
+      },
+      {
+        "card": "Exava, Rakdos Blood Witch",
+        "role": "Grants haste to all modified creatures"
+      },
+      {
+        "card": "Uncivil Unrest",
+        "role": "Doubles damage dealt by creatures with +1/+1 counters"
+      },
+      {
+        "card": "Tainted Adversary",
+        "role": "Deathtouch threat that creates decayed zombie army"
+      },
+      {
+        "card": "Syr Konrad, the Grim",
+        "role": "Passive life drain on creature deaths and graveyard movement"
+      }
     ],
     "p2": [
-      { "card": "Murderous Redcap", "role": "Persist creature enabling infinite damage loops" }
+      {
+        "card": "Murderous Redcap",
+        "role": "Persist creature enabling infinite damage loops"
+      }
     ],
     "p3": [],
     "i1": [
-      { "card": "Toxic Deluge", "role": "Modal low-cost -X/-X creature sweeper" },
-      { "card": "Blasphemous Act", "role": "Cheap high-damage creature sweeper" },
-      { "card": "Terminate", "role": "Instant creature destruction without regeneration" },
-      { "card": "Bedevil", "role": "Instant destruction of artifact, creature, or planeswalker" },
-      { "card": "Feed the Swarm", "role": "Enchantment or creature targeted removal" },
-      { "card": "Imprisoned in the Moon", "role": "Permanent neutralizer transforming commander to land" },
-      { "card": "An Offer You Can't Refuse", "role": "1 CMC instant noncreature counterspell" },
-      { "card": "Arcane Denial", "role": "2 CMC flexible universal counterspell" },
-      { "card": "Ravenous Chupacabra", "role": "Targeted creature destruction on ETB" },
-      { "card": "Mayhem Devil", "role": "Direct damage trigger on any player sacrifice" }
+      {
+        "card": "Toxic Deluge",
+        "role": "Modal low-cost -X/-X creature sweeper"
+      },
+      {
+        "card": "Blasphemous Act",
+        "role": "Cheap high-damage creature sweeper"
+      },
+      {
+        "card": "Terminate",
+        "role": "Instant creature destruction without regeneration"
+      },
+      {
+        "card": "Bedevil",
+        "role": "Instant destruction of artifact, creature, or planeswalker"
+      },
+      {
+        "card": "Feed the Swarm",
+        "role": "Enchantment or creature targeted removal"
+      },
+      {
+        "card": "Imprisoned in the Moon",
+        "role": "Permanent neutralizer transforming commander to land"
+      },
+      {
+        "card": "An Offer You Can't Refuse",
+        "role": "1 CMC instant noncreature counterspell"
+      },
+      {
+        "card": "Arcane Denial",
+        "role": "2 CMC flexible universal counterspell"
+      },
+      {
+        "card": "Ravenous Chupacabra",
+        "role": "Targeted creature destruction on ETB"
+      },
+      {
+        "card": "Mayhem Devil",
+        "role": "Direct damage trigger on any player sacrifice"
+      }
     ],
     "i2": [
-      { "card": "Kardur, Doomscourge", "role": "Goads all opposing creatures on ETB preventing attacks" },
-      { "card": "Puppeteer Clique", "role": "Steals opposing creatures with haste and persist" },
-      { "card": "Zealous Conscripts", "role": "Steals any opposing permanent on ETB" },
-      { "card": "Mark of Mutiny", "role": "Steals creature with +1/+1 counter for permanent Marchesa reanimation" },
-      { "card": "Mass Mutiny", "role": "Steals one creature from each opponent with haste" }
+      {
+        "card": "Kardur, Doomscourge",
+        "role": "Goads all opposing creatures on ETB preventing attacks"
+      },
+      {
+        "card": "Puppeteer Clique",
+        "role": "Steals opposing creatures with haste and persist"
+      },
+      {
+        "card": "Zealous Conscripts",
+        "role": "Steals any opposing permanent on ETB"
+      },
+      {
+        "card": "Mark of Mutiny",
+        "role": "Steals creature with +1/+1 counter for permanent Marchesa reanimation"
+      },
+      {
+        "card": "Mass Mutiny",
+        "role": "Steals one creature from each opponent with haste"
+      }
     ],
     "s1": [
-      { "card": "Swiftfoot Boots", "role": "Hexproof and haste equipment protection" },
-      { "card": "Yahenni, Undying Partisan", "role": "Free sac outlet with self-indestructible protection" },
-      { "card": "Immersturm Predator", "role": "Free sac outlet with self-indestructible and graveyard exile" }
+      {
+        "card": "Swiftfoot Boots",
+        "role": "Hexproof and haste equipment protection"
+      },
+      {
+        "card": "Yahenni, Undying Partisan",
+        "role": "Free sac outlet with self-indestructible protection"
+      },
+      {
+        "card": "Immersturm Predator",
+        "role": "Free sac outlet with self-indestructible and graveyard exile"
+      }
     ],
     "s2": [
-      { "card": "Living Death", "role": "Mass graveyard resurrection and opposing board wipe" },
-      { "card": "Cormela, Glamour Thief", "role": "Recurs instant or sorcery on death" }
+      {
+        "card": "Living Death",
+        "role": "Mass graveyard resurrection and opposing board wipe"
+      },
+      {
+        "card": "Cormela, Glamour Thief",
+        "role": "Recurs instant or sorcery on death"
+      }
     ],
     "s3": [
-      { "card": "Murderous Redcap", "role": "Autonomous infinite combo win condition" },
-      { "card": "Gray Merchant of Asphodel", "role": "Autonomous life drain win condition" },
-      { "card": "Kardur, Doomscourge", "role": "Autonomous combat redirection and board survival" }
+      {
+        "card": "Murderous Redcap",
+        "role": "Autonomous infinite combo win condition"
+      },
+      {
+        "card": "Gray Merchant of Asphodel",
+        "role": "Autonomous life drain win condition"
+      },
+      {
+        "card": "Kardur, Doomscourge",
+        "role": "Autonomous combat redirection and board survival"
+      }
     ]
-  }
+  },
+  "two_card_combos": [
+    "Persist / +1/+1 counter loop (Murderous Redcap + Metallic Mimic / Thran Vigil / Uncivil Unrest + sac outlet)"
+  ]
 }

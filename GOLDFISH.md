@@ -21,7 +21,7 @@ python scripts/multiplayer_goldfish.py <deck_file> --bracket <1-5> [--sims N] [-
 | Argument | Default | Description |
 |----------|---------|-------------|
 | `deck_file` | required | Path to the deck's `moxfield_import.txt` file |
-| `--bracket X` | **required** | Target Commander Bracket: `1` (Exhibition, T10), `2` (Core, T9), `3` (Upgraded, T7), `4` (Optimized, T5), `5` (cEDH, T1-3). |
+| `--bracket X` | **required** | Target Commander Bracket: `1` (Exhibition, T10), `2` (Battlecruiser, T9), `3` (Clash, T7), `4` (High-Power, T5), `5` (Unlimited, T1-3). |
 | `--sims N` | 1 | Number of simulations to run (use 20+ for meaningful statistics) |
 | `--turns N` | 15 | Number of turns to simulate per game |
 | `--tapped F` | 0.60 | Fraction of opponent lands assumed tapped (for Mana Geyser-style cards) |

@@ -1,16 +1,18 @@
 # DTI Power & Threat Evaluation: RoccoStreetChef
 
-> **Evaluated Bracket: Bracket 3** | **Threat Score: 46 / 96** | **Velocity: 24 / 48** | **Suppression: 16 / 40**
+> **Evaluated Bracket: Bracket 4** | **Threat Score: 35 / 96** | **Velocity: 20 / 48** | **Suppression: 12 / 40**
 
 ---
 
 ## 1. Executive Summary & Tactical Overview
 
-* **Final Placement:** **Bracket 3**
-* **DTI Threat Index:** `46 / 96` (Score Floor: Bracket 3)
-* **Clock Speed (Velocity Vector):** `24 / 48`
-* **Opponent Stifle (Suppression Vector):** `16 / 40`
-* **WotC Statutory Compliance:** 0 / 3 Game Changers (Floor: Bracket 2)
+* **Final Placement:** **Bracket 4**
+* **DTI Threat Index:** `35 / 96` (Score Floor: Bracket 3)
+* **Clock Speed (Velocity Vector):** `20 / 48`
+* **Opponent Stifle (Suppression Vector):** `12 / 40`
+* **WotC Statutory Compliance:** 1 / 6 Game Changers (Floor: Bracket 4)
+  * *Game Changers detected:* Farewell
+  * *2-Card Combos (Min Bracket 4):* Peregrin Took + Nuka-Cola Vending Machine (infinite draw / tapped Treasures)
 
 ### Tactical Overview
 This Rocco, Street Chef deck is an aggressive Naya Food and exile-matters midrange strategy. It establishes its primary engine early by casting Rocco on Turn 2 or 3, generating continuous card advantage and token creation whenever cards are played from exile. The deck converts Food tokens and +1/+1 counters into explosive mana and card flow using key enablers like Jaheira, Friend of the Forest, Academy Manufactor, and Baylen, the Haymaker. Without relying on infinite combos, it closes games through overwhelming combat damage and burn, utilizing overrun effects like Night of the Sweets' Revenge alongside direct damage engines such as Shalai and Hallar and All Will Be One. The deck features robust removal and high card velocity, though it remains vulnerable to mass exile wipes and provides symmetrical card access to opponents.
@@ -72,18 +74,18 @@ This Rocco, Street Chef deck is an aggressive Naya Food and exile-matters midran
 
 | Code | Benchmark | Domain | Tier | Points | Contextual Rationale |
 |---|---|---|:---:|:---:|---|
-| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **5/10** | Dense 1- and 2-CMC ramp suite (dorks, Nature's Lore, Talismans) paired with token mana engines (Jaheira, Inspiring Statuary, Ninja Pizza). |
-| **A2** | Assembly Velocity | Access | `S` | **10/10** | Engine comes online consistently by Turn 3 with a Turn 2 or 3 Rocco deployment. |
-| **P1** | Critical Onset & Lethality | Pressure | `A` | **5/10** | Presents lethal combat overruns or machine-gun burn by Turn 5 via Night of the Sweets' Revenge, Shalai and Hallar, and All Will Be One. |
-| **P2** | Win Inevitability & Compactness | Pressure | `B` | **2/10** | Requires 2 opponent response cycles to close out games through combat damage or incremental counter burn. |
-| **R2** | Card Flow & Replenishment | Resources | `S` | **8/8** | Continuous symmetrical exile card flow on every player's end step via Rocco, supported by Peregrin Took, Baylen, and Inspiring Call. |
-| **A1** | Selection & Redundancy | Access | `B` | **2/8** | High redundancy of Food creators and exile-matters payoffs, though lacking dedicated creature tutors. |
+| **R1** | Mana Velocity & Sufficiency | Resources | `A` | **6/10** | Dense 1- and 2-CMC ramp suite (dorks, Nature's Lore, Talismans) paired with token mana engines (Jaheira, Inspiring Statuary, Ninja Pizza). |
+| **A2** | Assembly Velocity | Access | `A` | **6/10** | Engine comes online consistently by Turn 3 with a Turn 2 or 3 Rocco deployment. |
+| **P1** | Critical Onset & Lethality | Pressure | `B` | **3/10** | Presents lethal combat overruns or machine-gun burn by Turn 5 via Night of the Sweets' Revenge, Shalai and Hallar, and All Will Be One. |
+| **P2** | Win Inevitability & Compactness | Pressure | `B` | **3/10** | Requires 2 opponent response cycles to close out games through combat damage or incremental counter burn. |
+| **R2** | Card Flow & Replenishment | Resources | `A` | **5/8** | Continuous symmetrical exile card flow on every player's end step via Rocco, supported by Peregrin Took, Baylen, and Inspiring Call. |
+| **A1** | Selection & Redundancy | Access | `A` | **5/8** | High redundancy of Food creators and exile-matters payoffs, though lacking dedicated creature tutors. |
 | **P3** | Exposure & Predictability | Pressure | `B` | **2/8** | Impulse exile plays reveal drawn cards to the entire table, giving opponents advance telegraphing. |
-| **I1** | Reactive Disruption | Interaction | `A` | **4/8** | Premier instant-speed removal suite (Swords, Path, Beast Within, Chaos Warp, Delayed Blast Fireball, Blasphemous Act, Farewell). |
+| **I1** | Reactive Disruption | Interaction | `B` | **2/8** | Premier instant-speed removal suite (Swords, Path, Beast Within, Chaos Warp, Delayed Blast Fireball, Blasphemous Act, Farewell). |
 | **I2** | Proactive Denial & Restriction | Interaction | `F` | **0/8** | Completely devoid of stax, taxing effects, or resource denial (F tier). |
 | **S1** | Plan Shielding & Protection | Resilience | `B` | **2/8** | Moderate protection suite including Inspiring Call, Bolt Bend, Deflecting Palm, and Plaza of Heroes. |
-| **S2** | Engine Recovery | Resilience | `S` | **4/4** | Food tokens remain on the battlefield through board wipes, allowing instant re-activation of engines and life buffer. |
-| **S3** | Independence & Backup Plans | Resilience | `A` | **2/4** | Engine pieces like Baylen, Jaheira, Academy Manufactor, and Killer Service operate effectively without Rocco on board. |
+| **S2** | Engine Recovery | Resilience | `C` | **0/4** | Food tokens remain on the battlefield through board wipes, allowing instant re-activation of engines and life buffer. |
+| **S3** | Independence & Backup Plans | Resilience | `B` | **1/4** | Engine pieces like Baylen, Jaheira, Academy Manufactor, and Killer Service operate effectively without Rocco on board. |
 
 ---
 
@@ -142,7 +144,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Three Visits**: 2-CMC untapped forest ramp
 - **Tireless Provisioner**: Landfall Food / Treasure generation
 
-### A2: Assembly Velocity (Tier `S`) — 19 Cards
+### A2: Assembly Velocity (Tier `A`) — 19 Cards
 - **Rocco, Street Chef**: Commander ready Turn 2–3 to deploy primary engine
 - **Academy Manufactor**: Triples token generation
 - **Baylen, the Haymaker**: Instant engine acceleration via token tapping
@@ -163,7 +165,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Treebeard, Gracious Host**: 2 Foods on ETB + counter distribution
 - **Wild-Magic Sorcerer**: Cascade engine on first exile spell each turn
 
-### P1: Critical Onset & Lethality (Tier `A`) — 21 Cards
+### P1: Critical Onset & Lethality (Tier `B`) — 21 Cards
 - **Rocco, Street Chef**: Grows creatures with +1/+1 counters on exile plays
 - **All Will Be One**: Machine-guns direct burn whenever counters are placed
 - **Banquet Guests**: Massive trampling affinity threat with double counters
@@ -194,7 +196,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Motivated Pony**: Combat overrun requiring combat steps
 - **Campsite Cuisine**: Combat overrun requiring combat steps
 
-### R2: Card Flow & Replenishment (Tier `S`) — 10 Cards
+### R2: Card Flow & Replenishment (Tier `A`) — 10 Cards
 - **Rocco, Street Chef**: Exiles cards on each player's end step for continuous card flow
 - **Academy Manufactor**: Generates Clue tokens on every Food creation
 - **Baylen, the Haymaker**: Taps 3 tokens to draw a card
@@ -206,7 +208,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Tireless Tracker**: Creates Clue tokens on landfall to draw cards
 - **Valakut Exploration**: Exiles cards on landfall for impulse card flow
 
-### A1: Selection & Redundancy (Tier `B`) — 6 Cards
+### A1: Selection & Redundancy (Tier `A`) — 6 Cards
 - **Path of Ancestry**: Scry selection on casting creature types
 - **Farseek**: Land selection / type fixing
 - **Nature's Lore**: Forest selection
@@ -219,7 +221,7 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Valakut Exploration**: Exiled cards are known before being played
 - **Laelia, the Blade Reforged**: Exiled card is public information
 
-### I1: Reactive Disruption (Tier `A`) — 14 Cards
+### I1: Reactive Disruption (Tier `B`) — 14 Cards
 - **Austere Command**: Modular mass artifact/creature/enchantment sweeper
 - **Beast Within**: Instant-speed universal permanent removal
 - **Blasphemous Act**: 1-mana creature board wipe
@@ -242,14 +244,14 @@ Every card in the deck mapped to the specific benchmarks it supports:
 - **Inspiring Call**: Grants team indestructible at instant speed
 - **Plaza of Heroes**: Instant hexproof and indestructible protection for Rocco
 
-### S2: Engine Recovery (Tier `S`) — 5 Cards
+### S2: Engine Recovery (Tier `C`) — 5 Cards
 - **Rocco, Street Chef**: Low 3-CMC commander easily recast to restart engine
 - **Samwise Gamgee**: Graveyard recursion for any historic card via 3 Foods
 - **High Market**: Sacrifice outlet to prevent exile and buffer life
 - **Syr Ginger, the Meal Ender**: Massive life gain buffer
 - **Inspiring Call**: Refills hand with fresh cards to rebuild after wipes
 
-### S3: Independence & Backup Plans (Tier `A`) — 7 Cards
+### S3: Independence & Backup Plans (Tier `B`) — 7 Cards
 - **Baylen, the Haymaker**: Autonomous token draw and mana engine
 - **Academy Manufactor**: Independent value engine
 - **Jaheira, Friend of the Forest**: Independent mana acceleration
