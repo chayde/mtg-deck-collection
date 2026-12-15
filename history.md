@@ -2,6 +2,11 @@
 
 ## 🗓️ December 2026: Commander Brackets Beta Update & Planning Audits
 
+### 2026-12-14: Massimo, the Magician ("Jeskai Combat-Trigger Storm") - Planning Harness & MTG Forge Sync
+*   **Planning Import (`commander_decks/Planning/MassimoMagician/`):**
+    *   Harnessed 100-card Jeskai list (`massimo_magician.md`, `moxfield_import.txt`, `order_tracking.md`) and synced `MassimoMagician.dck` to `%APPDATA%\Forge\decks\commander\`.
+    *   **DTI Threat Audit (`33 / 96` - Bracket 3 Clash, low 3):** `0/3` Game Changers, `0` Permanent Fast Mana, `0` 2-card combos, Velocity `17/48`, Suppression `9/40`, all 4 Gatekeepers passed ([`dti_audit.md`](commander_decks/Planning/MassimoMagician/dti_audit.md)).
+
 ### 2026-12-14: Commander Brackets Beta Update (Dec 14, 2026) - Rules, DTI, Scripts & Owned Deck Sweep
 *   **Official WotC Ruleset Migration (`BRACKETS.md`, `COMMANDER_DECKBUILDING_RULES.md`, `DTI_FRAMEWORK.md`, `GEMINI.md`, `CLAUDE.md`, `GOLDFISH.md`):**
     *   Updated bracket taxonomy: **B1 Exhibition**, **B2 Battlecruiser** (was Core), **B3 Clash** (was Upgraded), **B4 High-Power** (new tier, max 6 Game Changers / max 3 Permanent Fast Mana, no MLD), and **B5 Unlimited** (merged old B4 + B5).

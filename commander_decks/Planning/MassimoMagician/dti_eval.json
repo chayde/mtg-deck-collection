@@ -1,0 +1,58 @@
+{
+  "deck_name": "MassimoMagician",
+  "thematic_restriction": false,
+  "archetype": "Jeskai Evasive Spellslinger / Combat-Trigger Storm",
+  "threat_onset": "turn 5",
+  "engine_ready": "turn 4",
+  "response_cycles": 2,
+  "grades": {
+    "r1": "B",
+    "r2": "A",
+    "a1": "A",
+    "a2": "A",
+    "p1": "B",
+    "p2": "B",
+    "p3": "B",
+    "i1": "B",
+    "i2": "F",
+    "s1": "B",
+    "s2": "B",
+    "s3": "B"
+  },
+  "justifications": {
+    "r1": "Untapped 35-land Jeskai mana base (fetches, shocks, Battlebond, Verges) with ultra-low curve, though minimal traditional ramp.",
+    "r2": "High cantrip/loot density paired with Vega, the Watcher and Ledger Shredder.",
+    "a1": "Strong functional redundancy across ~24 one-mana spells, unblockable bodies, and token makers, with zero nonland tutors.",
+    "a2": "Low curve lands Massimo and early evasive threats by Turns 3-4.",
+    "p1": "Applies incremental spellslinger burn and combat-trigger pressure around Turns 5-6.",
+    "p2": "Requires 2+ combat/burn cycles to close out a 4-player table.",
+    "p3": "Combat-step triggers and board state are visible to opponents.",
+    "i1": "Efficient 1-MV spot removal (Swords, Path, Bolt, Pongify, Into the Flood Maw) and Three Steps Ahead.",
+    "i2": "No stax or proactive resource denial.",
+    "s1": "Light protection via Slip Out the Back, Siren Stormtamer, and Three Steps Ahead.",
+    "s2": "Token makers and graveyard recursion (Helping Hand, Jolted Awake) aid post-wipe recovery.",
+    "s3": "Spellslinger burn and token generators function even if Massimo is removed, though ceiling drops."
+  },
+  "card_ledger": {
+    "r1": [
+      {"card": "Arid Mesa", "role": "Untapped Jeskai fetchland"},
+      {"card": "Flooded Strand", "role": "Untapped Jeskai fetchland"},
+      {"card": "Scalding Tarn", "role": "Untapped Jeskai fetchland"},
+      {"card": "Strike It Rich", "role": "1-MV Treasure ramp / Massimo imprint"},
+      {"card": "Storm-Kiln Artist", "role": "Treasure generation on spell casts/copies"}
+    ],
+    "r2": [
+      {"card": "Vega, the Watcher", "role": "Draws on every Massimo exile copy"},
+      {"card": "Ledger Shredder", "role": "Repeatable connive looting"},
+      {"card": "Brainstorm", "role": "1-MV cantrip & Massimo fuel"}
+    ],
+    "a1": [
+      {"card": "Delney, Streetwise Lookout", "role": "Doubles Massimo ETB and combat triggers"}
+    ],
+    "i1": [
+      {"card": "Swords to Plowshares", "role": "1-MV instant exile"},
+      {"card": "Path to Exile", "role": "1-MV instant exile"},
+      {"card": "Lightning Bolt", "role": "1-MV instant burn/removal"}
+    ]
+  }
+}
