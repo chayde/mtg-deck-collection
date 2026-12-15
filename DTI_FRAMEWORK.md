@@ -209,3 +209,25 @@ When evaluating, tuning, or creating decks in this repository:
 3. **Contextual Evaluation:** Assign qualitative tiers ($S$–$F$) to all 12 benchmarks, map the Card Ledger, and formulate the primer/weaknesses schema.
 4. **Deterministic Audit:** Run `python scripts/dti_evaluator.py "<deck_dir>"` to calculate the Threat Score, verify all 4 Gates, check against WotC baseline rules, and generate `dti_report.html`.
 5. **Visual Swaps:** Use `python scripts/swap_matrix.py` to adjust cards if the deck violates its target bracket.
+
+---
+
+## 10. Bracket Power-Up Playbooks (Threat Index 7.0 Patterns)
+
+When upgrading a deck from one bracket to the next, apply these empirically observed patterns while honoring `GEMINI.md` player preferences (zero filter lands, zero filter Signets) and preserving user-locked identity cards:
+
+1. **Bracket 2 -> Bracket 3 (Clash):** *(0-3 Non-Fast-Mana Game Changers; no 2-card combos)*
+   - Cut unconditional tapped lands (tri-lands, gain/scry/bounce lands) for untapped fixing (Battlebond lands, shocks, fetches, typal lands like *Cavern of Souls* / *Secluded Courtyard*).
+   - Replace 3+ MV ramp and clunky 6-8 MV top-end cards with 1-MV dorks/auras, 2-MV untapped rocks, and haste-enabled mana engines (*Goldspan Dragon*, *Klauth*).
+   - Replace 3-MV removal (*Bedevil*, *Generous Gift*) with 1-2 MV instant interaction (*Swords to Plowshares*, *Assassin's Trophy*, 1-MV counterspells) and 1-2 MV board protection (*Heroic Intervention*, *Boros Charm*, *Veil of Summer*).
+   - Add non-GC tutors (*Eladamri's Call*) before spending Game Changer slots.
+
+2. **Bracket 3 -> Bracket 4 (High-Power):** *(<= 6 Game Changers, <= 3 Permanent Fast Mana, no MLD)*
+   - **Maximize Non-GC Tutors & Free Interaction First:** Cards like *Whir of Invention*, *Transmute Artifact*, *Beseech the Mirror*, *Fabricate*, *Force of Negation*, *Pact of Negation*, *Mindbreak Trap*, *Deadly Rollick*, *Snuff Out*, *Flawless Maneuver*, and *Silence* boost `A1`, `I1`, and `S1` without consuming Game Changer slots.
+   - **Use Non-Permanent Burst Mana:** *Lotus Petal*, *Dark Ritual*, and *Cabal Ritual* accelerate Turn 2-3 engines without counting toward the 3-card Permanent Fast Mana Game Changer cap.
+   - **Spend the 6-GC / 3-Fast-Mana Budget Deliberately:** Add *Ancient Tomb*, *Mox Opal*, or *Mana Vault* (up to 3) alongside high-leverage tutors/engines (*Demonic Tutor*, *Vampiric Tutor*, *Necropotence*, *The One Ring*, *Cyclonic Rift*).
+   - **Unlock Compact 2-Card Combos & Non-Combat Finishers:** Complete existing 2-card loops (e.g., *Enduring Tenacity* + *Bloodthirsty Conqueror*) or add non-combat drain/extra-turn engines (*Tezzeret, Master of the Bridge*, *Time Sieve*) to compress `P2` response cycles.
+
+3. **Bracket 4 -> Bracket 5 (Unlimited):** *(No restrictions; cEDH / build-to-win)*
+   - Unlock 4+ Permanent Fast Mana (*Chrome Mox*, *Mox Diamond*, *Mana Vault*, *Ancient Tomb*) and 7+ total Game Changers (*Demonic Tutor*, *Vampiric Tutor*, *Entomb*, *Necropotence*).
+   - Replace remaining 4-7 MV fair payoffs and 3-MV removal with compact cEDH win lines (*Protean Hulk*, *Warren Soultrader* + *Gravecrawler*, *Mikaeus* + *Triskelion*) and 0-2 MV stack interaction (*Veil of Summer*, *Autumn's Veil*, *Force of Vigor*).
