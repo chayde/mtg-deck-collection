@@ -9,7 +9,7 @@ deck_status: main
 ![Marchesa, the Black Rose](https://cards.scryfall.io/normal/front/3/2/3242a9f0-2ba3-4852-ac8f-366772ac1c62.jpg?1673148917)
 
 ## Commander Strategy
-**Marchesa, the Black Rose**
+**Marchesa, the Black Rose** *(Physical printing: Secret Lair alternate-art "Miracle Max" edition; tracked in MTG Forge alongside `MiracleMax.dck`)*
 *   **Archetype:** Grixis Aristocrats / "Entry-Insured" Loops
 *   **Bracket:** 4 (High-Power - 0/6 Game Changers; Combo Rules Triggered)
 *   **Bracket Determination Notes (Dec 14, 2026):** Reclassified from Bracket 3 to **Bracket 4 (High-Power)** under the Dec 14, 2026 Commander Brackets Beta Update and DeckCheck.co's bracket card rules check (triggered by the deck's persist / +1/+1 counter sacrifice loop with **Murderous Redcap** + **Metallic Mimic** / **Thran Vigil** / **Uncivil Unrest** + free sac outlets).

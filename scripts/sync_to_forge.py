@@ -71,7 +71,7 @@ KNOWN_FORGE_ALIASES: Dict[str, str] = {
     "ZangiefJundAttritron": "Zangief",
     "YidrisChaos": "YidrisCascade",
     "EdgarMarkov": "Vampires",
-    "IncredibleHulk": "Incredible Hulk",
+    "IncredibleHulk": "The Incredible Hulk",
     "CaptainAmerica": "Captain America",
     "QuantumQuandrix": "Quantum Quandrix",
     "ChainerDementiaMaster": "Chainer",
@@ -84,6 +84,7 @@ KNOWN_FORGE_ALIASES: Dict[str, str] = {
     "GisaTheHellraiser": "Gisa The Hellraiser",
     "KrenkoBracket3": "Krenko Bracket 3",
     "ValgavothEndlessPunishment": "Valgavoth",
+    "ObekaSplitterOfSeconds": "Obeka Splitter of Seconds",
 }
 
 

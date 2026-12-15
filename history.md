@@ -2,6 +2,16 @@
 
 ## 🗓️ December 2026: Commander Brackets Beta Update & Planning Audits
 
+### 2026-12-15: Forge Library Audit, Owned Reconciliations & Planning Cleanup
+*   **Forge & Owned Reconciliations:**
+    *   Removed duplicate `Gamma Smash.dck` from Forge (`The Incredible Hulk.dck` retained) and updated `sync_to_forge.py` aliases for `IncredibleHulk` and `ObekaSplitterOfSeconds`.
+    *   Cleaned `Sideboard` blocks from `SauronGrixis/moxfield_import.txt` (7 cards) and `TheHive/moxfield_import.txt` (18 cards) so both match their 100-card Forge `.dck` lists.
+    *   Documented `MiracleMax.dck` in `MarchesaBlackRose/marchesa_budget_main.md` (Secret Lair alternate-art printing of **Marchesa, the Black Rose**).
+    *   Retained `UrDragon.dck` ABUR Duals in Forge for playtesting while paper/repo retains the 10 Triomes.
+*   **Planning Cleanup & Full Forge Sync:**
+    *   Deleted 9 retired `Planning/` folders (`AtraxaPraetorsVoice`, `AzlaskExpFarm`, `CaesarLegionsEmperor`, `GrolnokFrogs`, `MahadiEmporium`, `RamsesAssassinLord`, `SauronArmyFling`, `SyggRiverCutthroat`, `YidrisChaos`).
+    *   Synced all remaining 9 `Planning/` decks (`CaptainNghathrod`, `ChainerDementiaMaster`, `EdgarMarkov`, `GreenGoblin`, `KrenkoMobBoss`, `Morophon`, `OmnathLocusOfCreation`, `ThaliaGitrog`, `TheNecrobloom`) to MTG Forge.
+
 ### 2026-12-14: Massimo, the Magician ("Jeskai Combat-Trigger Storm") - Planning Harness & MTG Forge Sync
 *   **Planning Import (`commander_decks/Planning/MassimoMagician/`):**
     *   Harnessed 100-card Jeskai list (`massimo_magician.md`, `moxfield_import.txt`, `order_tracking.md`) and synced `MassimoMagician.dck` to `%APPDATA%\Forge\decks\commander\`.

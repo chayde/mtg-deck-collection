@@ -92,12 +92,3 @@ Deck
 6 Swamp
 4 Island
 2 Mountain
-
-Sideboard
-1 Treasure Cruise
-1 Ring of Evos Isle
-1 Grishnákh, Brash Instigator
-1 Gollum, Patient Plotter
-1 Languish
-1 Soothing of Smeagol
-1 Orcish Medicine

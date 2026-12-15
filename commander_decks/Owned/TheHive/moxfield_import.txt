@@ -96,23 +96,3 @@ Deck
 1 Wooded Foothills
 1 Zagoth Triome
 1 Ziatora's Proving Ground
-
-Sideboard
-1 Dragonskull Summit
-1 Dromar's Cavern
-1 Orzhov Basilica
-1 Spiteful Sliver
-1 Training Grounds
-1 Symmetry Matrix
-1 Swan Song
-1 Profane Tutor
-1 Heartstone
-1 Door of Destinies
-1 Distant Melody
-1 Coat of Arms
-1 Biomancer's Familiar
-1 Beast Whisperer
-1 Aphetto Dredging
-1 An Offer You Can't Refuse
-1 Amoeboid Changeling
-1 Virulent Sliver
